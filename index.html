@@ -634,6 +634,8 @@
       .choice-btn.correct::after { content: "✓"; color: var(--crimson-sobr); }
       body.dark .diagram-box svg { filter: none; }
       .wrong-note { display: none !important; }
+      body.recall-mode .choices-box { display: block !important; }
+      .recall-box, .lvl-chip { display: none !important; }
       .quiz-q, .choice-btn { break-inside: avoid; page-break-inside: avoid; }
 
       .no-print, .tool-palette, .triband-footer { display: none !important; }
@@ -781,8 +783,8 @@
       box-shadow: 0 2px 4px rgba(13, 14, 18, 0.08);
       background: linear-gradient(180deg, #E8EAF0 0%, #D8DBE2 100%);
     }
-    /* 오답 재도전 배너 */
-    .wrong-banner {
+    /* 오답 재도전 / 복습 배너 */
+    .mode-banner {
       position: relative;
       z-index: 1;
       max-width: 940px;
@@ -800,8 +802,8 @@
       font-family: 'Silkscreen', 'Noto Sans KR', monospace;
       font-size: 11px;
     }
-    .wrong-banner .btn { background: var(--bg-pure); color: var(--ink-black); }
-    .wrong-banner .btn:hover { background: var(--grad-gold); }
+    .mode-banner .btn { background: var(--bg-pure); color: var(--ink-black); }
+    .mode-banner .btn:hover { background: var(--grad-gold); }
 
     /* ============ 1-BIT 인버트 (다크모드) ============ */
     body.dark {
@@ -852,6 +854,54 @@
     body.dark .wrong-note { color: #E88A8F; background: rgba(158, 11, 15, 0.16); }
     body.dark.notes-mode .choice-btn.correct-option::after { color: #E05A60; }
 
+    /* ============ 암기 레벨 칩 & 주관식 능동회상 ============ */
+    .lvl-chip {
+      position: absolute;
+      top: 9px;
+      right: 12px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 9px;
+      color: var(--ink-muted);
+      border: 1.5px solid var(--ink-black);
+      background: var(--bg-pure);
+      padding: 2px 7px;
+      box-shadow: 0 2px 4px rgba(13, 14, 18, 0.08);
+      white-space: nowrap;
+    }
+    .lvl-chip.due {
+      color: var(--oxblood-state);
+      border-color: var(--gold-sovereign);
+      background: linear-gradient(180deg, rgba(254, 203, 0, 0.12) 0%, rgba(254, 203, 0, 0.26) 100%);
+    }
+    body.dark .lvl-chip { background: #151821; }
+    body.dark .lvl-chip.due { color: var(--gold-sovereign); }
+    .q-stem { padding-right: 52px; }
+
+    /* 주관식 능동회상 모드 */
+    .recall-box { display: none; margin-top: 4px; }
+    body.recall-mode .choices-box { display: none; }
+    body.recall-mode .recall-box { display: block; }
+    body.recall-mode .quiz-q[data-answered="1"] .recall-box { display: none; }
+    .recall-input {
+      width: 100%;
+      background: var(--bg-pure);
+      border: 1.5px dashed var(--ink-black);
+      color: var(--ink-black);
+      padding: 9px 12px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: calc(14px * var(--fs-scale));
+      line-height: 1.6;
+      resize: vertical;
+      margin-bottom: 8px;
+      outline: none;
+    }
+    .recall-input:focus { border-style: solid; border-color: var(--cobalt-diagonal); }
+    .recall-reveal-btn { margin-bottom: 8px; }
+    .recall-grade { display: none; gap: 8px; flex-wrap: wrap; }
+    body.recall-mode .quiz-q.recall-revealed .recall-grade { display: flex; }
+    body.recall-mode .quiz-q.recall-revealed .recall-reveal-btn { display: none; }
+    body.recall-mode .quiz-q.recall-revealed .quiz-answer { display: block; }
+
     /* ============ 가독성 & 상단바 접기 ============ */
     :root { --fs-scale: 1; }
     body { font-size: 15px; line-height: 1.75; letter-spacing: 0.012em; }
@@ -897,12 +947,14 @@
       <button class="btn" id="darkBtn" onclick="toggleDark()">🌙 1-BIT 인버트</button>
       <button class="btn" id="fsMinusBtn" onclick="setFs(-0.1)">A−</button>
       <button class="btn" id="fsPlusBtn" onclick="setFs(0.1)">A+</button>
+      <button class="btn" id="recallBtn" onclick="toggleRecall()">✍️ 주관식 모드</button>
 
       <button class="btn btn-nav active" onclick="filterPart('all', this)">전체 보기</button>
       <button class="btn btn-nav" onclick="filterPart('part1', this)">1편 네트워크 기초 (1~25)</button>
       <button class="btn btn-nav" onclick="filterPart('part2', this)">2편 네트워크 진단 (7~13)</button>
       <button class="btn btn-nav" onclick="filterPart('part3', this)">3편 편의장치정비 (1~16)</button>
-      <button class="btn" id="wrongRetryBtn" onclick="enterWrongMode()" disabled>📕 오답 재도전 (0)</button>
+      <button class="btn" id="wrongRetryBtn" onclick="enterPending('wrong')" disabled>📕 오답 재도전 (0)</button>
+      <button class="btn" id="reviewBtn" onclick="enterPending('review')" disabled>🔁 오늘 복습 (0)</button>
       <button class="btn btn-toggle" id="blindBtn" onclick="toggleBlindMode()">🙈 정답 가리기 (암기모드)</button>
       <button class="btn btn-pdf" onclick="window.print()">🖨️ PDF 저장 / 인쇄하기</button>
     </div>
@@ -932,9 +984,13 @@
     💡 <strong>PDF 저장 안내:</strong> 상단의 <strong>[🖨️ PDF 저장 / 인쇄하기]</strong> 버튼을 클릭하고 인쇄 창 대상에서 <strong>'PDF로 저장'</strong>을 선택하시면, 모든 실제 문항·정답·해설·원리·암기팁과 회로도가 A4 규격으로 깔끔하게 저장됩니다. (암기모드에서는 가려진 정답 박스를 클릭하면 개별 정답을 확인할 수 있습니다.)
   </div>
 
-  <div class="wrong-banner no-print" id="wrongBanner" style="display:none;">
+  <div class="mode-banner no-print" id="wrongBanner" style="display:none;">
     📕 오답 재도전 모드 — 남은 문제 <span id="wrongLeft">0</span>개
-    <button class="btn" onclick="exitWrongMode()">✕ 종료</button>
+    <button class="btn" onclick="exitPending()">✕ 종료</button>
+  </div>
+  <div class="mode-banner no-print" id="reviewBanner" style="display:none;">
+    🔁 오늘 복습 모드 — 남은 문제 <span id="reviewLeft">0</span>개
+    <button class="btn" onclick="exitPending()">✕ 종료</button>
   </div>
 
   <div class="document-wrapper">
@@ -971,12 +1027,20 @@
           <span class="q-tag">1선식 통신 기준전압</span>
         </div>
       <div class="quiz-q" data-correct="2" data-answered="0" data-qid="0">
-        <div class="q-stem">문제1] LIN통신, KWP 2000, K-line의 기준 전압으로 옳은 것은?</div>
+        <div class="q-stem">문제1] LIN통신, KWP 2000, K-line의 기준 전압으로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="5V는 대부분 센서의 기준 전압이지 통신선 대기 전압이 아니다"><span class="opt-num">①</span><span class="opt-text">5V</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="2.5V는 C-CAN(고속 CAN)의 기준전압이다"><span class="opt-num">②</span><span class="opt-text">2.5V</span></button>
           <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">12V</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="24V는 대형 상용차 전원이며 승용차 통신 기준이 아니다"><span class="opt-num">④</span><span class="opt-text">24V</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">12V</span></div>
         <div class="wrong-note"></div>
@@ -1031,12 +1095,20 @@
           <span class="q-tag">광통신 멀티미디어 네트워크</span>
         </div>
       <div class="quiz-q" data-correct="2" data-answered="0" data-qid="1">
-        <div class="q-stem">문제2] 외부잡음에 강하고 멀티미디어에 주로 사용되는 통신 방법으로 옳은 것은?</div>
+        <div class="q-stem">문제2] 외부잡음에 강하고 멀티미디어에 주로 사용되는 통신 방법으로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="LIN은 저가·저속 제어용 1선 통신이다"><span class="opt-num">①</span><span class="opt-text">LIN 통신</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="CAN은 구리 꼬임선(2선) 통신이며 멀티미디어 전용이 아니다"><span class="opt-num">②</span><span class="opt-text">CAN 통신</span></button>
           <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">MOST 통신</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="K-line은 구형 진단용 1선 통신이다"><span class="opt-num">④</span><span class="opt-text">K-line 통신</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">MOST 통신</span></div>
         <div class="wrong-note"></div>
@@ -1080,12 +1152,20 @@
           <span class="q-tag">이종 네트워크 중계 모듈</span>
         </div>
       <div class="quiz-q" data-correct="1" data-answered="0" data-qid="2">
-        <div class="q-stem">문제3] 서로 다른 통신 네트워크를 연결해 주는 모듈로 옳은 것은?</div>
+        <div class="q-stem">문제3] 서로 다른 통신 네트워크를 연결해 주는 모듈로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="CAN 컨트롤러는 ECU 내부에서 규약을 변환·해석하는 장치다"><span class="opt-num">①</span><span class="opt-text">CAN 컨트롤러</span></button>
           <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">게이트웨이 모듈 (Gateway Module)</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="CAN 트랜시버는 물리적 송·수신 단말기다"><span class="opt-num">③</span><span class="opt-text">CAN 트랜시버</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="종단저항은 반사파 방지용 저항이다"><span class="opt-num">④</span><span class="opt-text">종단저항</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">게이트웨이 모듈 (Gateway Module)</span></div>
         <div class="wrong-note"></div>
@@ -1135,12 +1215,20 @@
           <span class="q-tag">ECU 내부 CAN 로직</span>
         </div>
       <div class="quiz-q" data-correct="2" data-answered="0" data-qid="3">
-        <div class="q-stem">문제4] 전송 및 수신되는 데이터를 CAN 규약(프로토콜)에 맞게 변환 및 해석하는 장치로 옳은 것은?</div>
+        <div class="q-stem">문제4] 전송 및 수신되는 데이터를 CAN 규약(프로토콜)에 맞게 변환 및 해석하는 장치로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="트랜시버는 파형을 실제로 주고받는 물리 단말이다"><span class="opt-num">①</span><span class="opt-text">CAN 트랜시버</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="게이트웨이는 서로 다른 네트워크를 연결하는 중계 모듈이다"><span class="opt-num">②</span><span class="opt-text">게이트웨이 모듈</span></button>
           <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">CAN Controller 또는 CAN 컨트롤러</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="멀티마스터는 통신주체 방식이지 장치 이름이 아니다"><span class="opt-num">④</span><span class="opt-text">멀티마스터</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">CAN Controller 또는 CAN 컨트롤러</span></div>
         <div class="wrong-note"></div>
@@ -1161,12 +1249,20 @@
           <span class="q-tag">ECU 내부 물리적 송·수신 단말기</span>
         </div>
       <div class="quiz-q" data-correct="1" data-answered="0" data-qid="4">
-        <div class="q-stem">문제5] 데이터 송·수신이 가능한 단말장치로 옳은 것은?</div>
+        <div class="q-stem">문제5] 데이터 송·수신이 가능한 단말장치로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="컨트롤러는 데이터를 규약에 맞게 변환·해석하는 로직이다"><span class="opt-num">①</span><span class="opt-text">CAN Controller (CAN 컨트롤러)</span></button>
           <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">CAN Transceiver 또는 CAN 트랜시버</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="게이트웨이는 이종 네트워크 간 중계 모듈이다"><span class="opt-num">③</span><span class="opt-text">게이트웨이 모듈</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="종단저항은 라인 양 끝의 반사파 방지 저항이다"><span class="opt-num">④</span><span class="opt-text">종단저항</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">CAN Transceiver 또는 CAN 트랜시버</span></div>
         <div class="wrong-note"></div>
@@ -1219,12 +1315,20 @@
           <span class="q-tag">반사파 방지 종단저항</span>
         </div>
       <div class="quiz-q" data-correct="1" data-answered="0" data-qid="5">
-        <div class="q-stem">문제6] CAN 통신 라인 양 끝단의 저항으로 옳은 것은?</div>
+        <div class="q-stem">문제6] CAN 통신 라인 양 끝단의 저항으로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="풀업 저항은 LIN·K-line 등 1선식에서 12V를 걸어두는 저항이다"><span class="opt-num">①</span><span class="opt-text">풀업 저항</span></button>
           <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">종단저항 (각 120Ω, 병렬 합성 시 60Ω)</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="가변저항은 값을 조절하는 용도로 라인 끝단 고정 저항이 아니다"><span class="opt-num">③</span><span class="opt-text">가변저항</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="제너 다이오드는 전압 클램프 소자로 저항이 아니다"><span class="opt-num">④</span><span class="opt-text">제너 다이오드</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">종단저항 (각 120Ω, 병렬 합성 시 60Ω)</span></div>
         <div class="wrong-note"></div>
@@ -1245,23 +1349,39 @@
           <span class="q-tag">통신 주체 아키텍처 비교</span>
         </div>
       <div class="quiz-q" data-correct="1" data-answered="0" data-qid="6">
-        <div class="q-stem">문제7] CAN 통신의 통신주체로 옳은 것은?</div>
+        <div class="q-stem">문제7] CAN 통신의 통신주체로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="마스터/슬레이브는 K-line, LIN의 방식이다"><span class="opt-num">①</span><span class="opt-text">마스터 / 슬레이브 (Master / Slave)</span></button>
           <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">멀티마스터 또는 multi master</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="CAN은 모든 제어기가 동등하게 송신할 수 있다"><span class="opt-num">③</span><span class="opt-text">마스터 1개 전용</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="CAN 제어기는 각자 메시지를 보낼 수 있다"><span class="opt-num">④</span><span class="opt-text">슬레이브 전용</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">멀티마스터 또는 multi master</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="2" data-answered="0" data-qid="7">
-        <div class="q-stem">문제8] K-line, LIN 통신의 통신주체로 옳은 것은?</div>
+        <div class="q-stem">문제8] K-line, LIN 통신의 통신주체로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="멀티마스터는 CAN의 통신주체다"><span class="opt-num">①</span><span class="opt-text">멀티마스터</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="K-line/LIN은 마스터가 통신을 관장하는 주종 구조다"><span class="opt-num">②</span><span class="opt-text">피어 투 피어 (Peer to Peer)</span></button>
           <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">master / slave (마스터 / 슬레이브)</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="K-line/LIN은 링(Ring)이 아닌 1선 버스 구조다"><span class="opt-num">④</span><span class="opt-text">링 구조 단일 마스터</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">master / slave (마스터 / 슬레이브)</span></div>
         <div class="wrong-note"></div>
@@ -1323,22 +1443,38 @@
           <span class="q-tag">열성(1)과 우성(0) 판별 및 트랜지스터 회로</span>
         </div>
       <div class="quiz-q" data-correct="0" data-answered="0" data-qid="8">
-        <div class="q-stem">문제9] 다음 내용이 옳으면 O, 틀리면 X를 고르시오.</div>
+        <div class="q-stem">문제9] 다음 내용이 옳으면 O, 틀리면 X를 고르시오.<span class="lvl-chip"></span></div>
         <div class="q-desc">통상적으로 전압이 존재하면 열성(1), 전압이 존재하지 않으면 우성(0)이라 한다</div>
         <div class="choices-box">
           <button class="choice-btn correct-option" data-c="0" onclick="choose(this)"><span class="opt-num">①</span><span class="opt-text">O</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="전압이 존재하면 열성(1), 없으면 우성(0)이므로 내용은 옳다"><span class="opt-num">②</span><span class="opt-text">X</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">O</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="1" data-answered="0" data-qid="9">
-        <div class="q-stem">문제10] 다음 트랜지스터 회로에서 열성·우성의 전압 조건으로 옳은 것은?</div>
+        <div class="q-stem">문제10] 다음 트랜지스터 회로에서 열성·우성의 전압 조건으로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="순서가 반대다 — TR OFF면 12V 유지(열성), ON이면 0V 강하(우성)다"><span class="opt-num">①</span><span class="opt-text">열성[1] = 0V 강하 / 우성[0] = 12V 유지</span></button>
           <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">열성[1] = 12V 유지 (TR OFF) / 우성[0] = 0V 강하 (TR ON)</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="2.5V/3.5V는 C-CAN의 파형 레벨이다"><span class="opt-num">③</span><span class="opt-text">열성[1] = 2.5V / 우성[0] = 3.5V</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="5V/0V는 B-CAN의 기준전압 쌍이다"><span class="opt-num">④</span><span class="opt-text">열성[1] = 5V / 우성[0] = 0V</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">조건1) 열성[1] (12V 유지) / 조건2) 우성[0] (0V 강하)</span></div>
         <div class="wrong-note"></div>
@@ -1395,23 +1531,39 @@
           <span class="q-tag">차량 계통별 적합 통신 방식</span>
         </div>
       <div class="quiz-q" data-correct="3" data-answered="0" data-qid="10">
-        <div class="q-stem">문제11] 엔진, 변속기, VDC 등 주행 안전 관련 제어기와 에어백 ECU 등 통신 속도가 높은 경우 적합한 통신은?</div>
+        <div class="q-stem">문제11] 엔진, 변속기, VDC 등 주행 안전 관련 제어기와 에어백 ECU 등 통신 속도가 높은 경우 적합한 통신은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="저속 CAN은 편의·멀티미디어 계통용이다"><span class="opt-num">①</span><span class="opt-text">저속 CAN</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="LIN은 단순 액추에이터 제어용 저속 1선 통신이다"><span class="opt-num">②</span><span class="opt-text">LIN 통신</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="MOST는 멀티미디어 광통신이며 주행 안전 제어에는 부적합하다"><span class="opt-num">③</span><span class="opt-text">MOST 통신</span></button>
           <button class="choice-btn correct-option" data-c="3" onclick="choose(this)"><span class="opt-num">④</span><span class="opt-text">고속 CAN</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">고속 CAN</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="1" data-answered="0" data-qid="11">
-        <div class="q-stem">문제12] 비디오, 오디오, 앰프와 같은 멀티미디어 장치의 경우에 적합한 통신은?</div>
+        <div class="q-stem">문제12] 비디오, 오디오, 앰프와 같은 멀티미디어 장치의 경우에 적합한 통신은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="고속 CAN은 주행 안전(엔진·변속기·VDC) 계통용이다"><span class="opt-num">①</span><span class="opt-text">고속 CAN</span></button>
           <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">저속 CAN</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="MOST는 광섬유 멀티미디어 링이지만 이 문제의 규격상 정답은 저속 CAN이다"><span class="opt-num">③</span><span class="opt-text">MOST 통신</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="K-line은 구형 진단 통신이다"><span class="opt-num">④</span><span class="opt-text">K-line 통신</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">저속 CAN</span></div>
         <div class="wrong-note"></div>
@@ -1432,23 +1584,39 @@
           <span class="q-tag">네트워크 속도 순위 및 고속 CAN 규격</span>
         </div>
       <div class="quiz-q" data-correct="0" data-answered="0" data-qid="12">
-        <div class="q-stem">문제13] 다음 네트워크를 속도가 빠른 순서부터 바르게 나열한 것은? [보기: 저속 CAN, 고속 CAN, K-line, LIN, MOST]</div>
+        <div class="q-stem">문제13] 다음 네트워크를 속도가 빠른 순서부터 바르게 나열한 것은? [보기: 저속 CAN, 고속 CAN, K-line, LIN, MOST]<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn correct-option" data-c="0" onclick="choose(this)"><span class="opt-num">①</span><span class="opt-text">MOST > 고속 CAN > 저속 CAN > K-line, LIN</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="MOST(22.5~150Mbps)가 고속 CAN보다 빠르다"><span class="opt-num">②</span><span class="opt-text">고속 CAN > MOST > 저속 CAN > K-line, LIN</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="저속 CAN은 고속 CAN보다 느리다"><span class="opt-num">③</span><span class="opt-text">MOST > 저속 CAN > 고속 CAN > K-line, LIN</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="FlexRay는 보기 외 통신이며 실제 서열은 MOST 다음이다"><span class="opt-num">④</span><span class="opt-text">FlexRay > MOST > 고속 CAN > 저속 CAN</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">MOST > 고속 CAN > 저속 CAN > K-line, LIN (전체 서열: MOST > FlexRay > 고속 CAN > 저속 CAN > LIN > K-line)</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="1" data-answered="0" data-qid="13">
-        <div class="q-stem">문제14] 고속 CAN의 통신 속도로 옳은 것은?</div>
+        <div class="q-stem">문제14] 고속 CAN의 통신 속도로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="10~125K는 저속 CAN(B-CAN) 영역이다"><span class="opt-num">①</span><span class="opt-text">10 ~ 125 Kbit/s</span></button>
           <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">125 Kbit/s ~ 1 Mbit/s</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="1M 이상은 MOST나 FlexRay 영역이다"><span class="opt-num">③</span><span class="opt-text">1 ~ 10 Mbit/s</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="22.5~150Mbps는 MOST의 속도다"><span class="opt-num">④</span><span class="opt-text">22.5 ~ 150 Mbit/s</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">125Kbit/s ~ 1Mbit/s (양산차 표준 500Kbit/s)</span></div>
         <div class="wrong-note"></div>
@@ -1484,45 +1652,77 @@
           <span class="q-tag">K-line 진단·이모빌라이저 인증·임계 전압</span>
         </div>
       <div class="quiz-q" data-correct="3" data-answered="0" data-qid="14">
-        <div class="q-stem">문제15] ISO9141에서 정의한 프로토콜을 기반으로 차량고장진단(OBD)에 사용하며 구형 차종에 주로 사용한 통신 방법은?</div>
+        <div class="q-stem">문제15] ISO9141에서 정의한 프로토콜을 기반으로 차량고장진단(OBD)에 사용하며 구형 차종에 주로 사용한 통신 방법은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="CAN은 2선 차동 통신으로 구형 진단용 1선 통신이 아니다"><span class="opt-num">①</span><span class="opt-text">CAN 통신</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="LIN은 저가 편의 사양 제어용 통신이다"><span class="opt-num">②</span><span class="opt-text">LIN 통신</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="MOST는 광섬유 멀티미디어 통신이다"><span class="opt-num">③</span><span class="opt-text">MOST 통신</span></button>
           <button class="choice-btn correct-option" data-c="3" onclick="choose(this)"><span class="opt-num">④</span><span class="opt-text">K-line 통신</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">K-line 통신</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="2" data-answered="0" data-qid="15">
-        <div class="q-stem">문제16] K-line 통신의 기준 전압으로 옳은 것은?</div>
+        <div class="q-stem">문제16] K-line 통신의 기준 전압으로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="2.5V는 C-CAN 기준전압이다"><span class="opt-num">①</span><span class="opt-text">2.5V</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="5V는 센서 기준 전압이다"><span class="opt-num">②</span><span class="opt-text">5V</span></button>
           <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">12V</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="0V/5V는 B-CAN 기준전압이다"><span class="opt-num">④</span><span class="opt-text">0V / 5V</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">12V</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="3" data-answered="0" data-qid="16">
-        <div class="q-stem">문제17] 스마트키 & 버튼 시동 또는 이모빌라이저 적용 차량에서 EMS와 이모빌라이저 인증 통신에 사용되는 통신 방법은?</div>
+        <div class="q-stem">문제17] 스마트키 & 버튼 시동 또는 이모빌라이저 적용 차량에서 EMS와 이모빌라이저 인증 통신에 사용되는 통신 방법은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="CAN은 2선 차동 통신으로 이모빌라이저 인증 라인이 아니다"><span class="opt-num">①</span><span class="opt-text">CAN 통신</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="LIN은 저가 편의 사양 제어용 통신이다"><span class="opt-num">②</span><span class="opt-text">LIN 통신</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="MOST는 광섬유 멀티미디어 통신이다"><span class="opt-num">③</span><span class="opt-text">MOST 통신</span></button>
           <button class="choice-btn correct-option" data-c="3" onclick="choose(this)"><span class="opt-num">④</span><span class="opt-text">K-line 통신</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">K-line 통신</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="1" data-answered="0" data-qid="17">
-        <div class="q-stem">문제18] K-line의 12V 기준으로 열성 전압과 우성 전압으로 옳은 것은?</div>
+        <div class="q-stem">문제18] K-line의 12V 기준으로 열성 전압과 우성 전압으로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="12V/0V는 LIN·KWP의 스위칭 레벨이며 K-line의 임계 규격이 아니다"><span class="opt-num">①</span><span class="opt-text">열성 12V / 우성 0V</span></button>
           <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">열성 9.6V 이상 (80% 이상) / 우성 2.4V 이하 (20% 이하)</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="열성과 우성이 반대로 적혀 있다 (열성이 9.6V 이상)"><span class="opt-num">③</span><span class="opt-text">열성 2.4V 이하 / 우성 9.6V 이상</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="K-line 임계는 80%/20% 기준인 9.6V/2.4V다"><span class="opt-num">④</span><span class="opt-text">열성 6V 이상 / 우성 4V 이하</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">열성전압 9.6V 이상 (80% 이상) / 우성전압 2.4V 이하 (20% 이하)</span></div>
         <div class="wrong-note"></div>
@@ -1548,34 +1748,58 @@
           <span class="q-tag">C-CAN vs B-CAN 파형 및 기준전압</span>
         </div>
       <div class="quiz-q" data-correct="1" data-answered="0" data-qid="18">
-        <div class="q-stem">문제19] 2.5V 기준, 열성 1 = 3.5V High / 우성 0 = 1.5V Low 파형이 표시되는 통신 방법은?</div>
+        <div class="q-stem">문제19] 2.5V 기준, 열성 1 = 3.5V High / 우성 0 = 1.5V Low 파형이 표시되는 통신 방법은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="B-CAN은 0V/5V 기준 파형이다"><span class="opt-num">①</span><span class="opt-text">B-CAN (저속 CAN)</span></button>
           <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">C-CAN (고속 CAN)</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="LIN은 12V 기준 1선 파형이다"><span class="opt-num">③</span><span class="opt-text">LIN 통신</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="K-line도 12V 기준 1선 파형이다"><span class="opt-num">④</span><span class="opt-text">K-line 통신</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">C-CAN (고속 CAN)</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="2" data-answered="0" data-qid="19">
-        <div class="q-stem">문제20] C-CAN의 기준전압으로 옳은 것은?</div>
+        <div class="q-stem">문제20] C-CAN의 기준전압으로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="12V는 LIN·K-line 계열 기준전압이다"><span class="opt-num">①</span><span class="opt-text">12V</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="5V는 B-CAN의 High 레벨이다"><span class="opt-num">②</span><span class="opt-text">5V</span></button>
           <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">2.5V</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="0V는 B-CAN의 Low 레벨이다"><span class="opt-num">④</span><span class="opt-text">0V</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">2.5V</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="2" data-answered="0" data-qid="20">
-        <div class="q-stem">문제21] B-CAN의 기준전압으로 옳은 것은?</div>
+        <div class="q-stem">문제21] B-CAN의 기준전압으로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="2.5V는 C-CAN 기준전압이다"><span class="opt-num">①</span><span class="opt-text">2.5V</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="12V는 LIN·K-line 계열 기준전압이다"><span class="opt-num">②</span><span class="opt-text">12V</span></button>
           <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">0V / 5V</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="1.5V/3.5V는 C-CAN의 우성/열성 파형 레벨이다"><span class="opt-num">④</span><span class="opt-text">1.5V / 3.5V</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">0V / 5V</span></div>
         <div class="wrong-note"></div>
@@ -1635,7 +1859,7 @@
           <span class="q-tag">LIN 통신 적용 사양 및 통신주체 총정리</span>
         </div>
       <div class="quiz-q" data-correct="2" data-answered="0" data-qid="21">
-        <div class="q-stem">문제22] 다음은 무엇에 대한 설명인지 고르시오.</div>
+        <div class="q-stem">문제22] 다음은 무엇에 대한 설명인지 고르시오.<span class="lvl-chip"></span></div>
         <div class="q-desc">네트워크 망상에서 센서 및 액추에이터와 같은 간단한 기능의 ECU를 컨트롤 할 때 사용되며, 적은 개발 비용으로 네트워크를 구성할 수 있다. LIN 통신은 에탁스 제어, 세이프티 파워 윈도 제어, 리모컨 시동 제어, 도난 방지 기능, IMS 기능 등 많은 편의 사양에 적용되고 있다</div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="MOST는 광섬유 멀티미디어 통신이며 저비용 편의 사양용이 아니다"><span class="opt-num">①</span><span class="opt-text">MOST 통신</span></button>
@@ -1643,38 +1867,70 @@
           <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">LIN 통신</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="FlexRay는 샤시 제어용 고속 통신이며 저비용 네트워크가 아니다"><span class="opt-num">④</span><span class="opt-text">FlexRay 통신</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">LIN 통신</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="3" data-answered="0" data-qid="22">
-        <div class="q-stem">문제23] LIN 통신의 기준전압으로 옳은 것은?</div>
+        <div class="q-stem">문제23] LIN 통신의 기준전압으로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="2.5V는 C-CAN 기준전압이다"><span class="opt-num">①</span><span class="opt-text">2.5V</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="5V는 B-CAN High 레벨이다"><span class="opt-num">②</span><span class="opt-text">5V</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="0V/5V는 B-CAN 기준전압이다"><span class="opt-num">③</span><span class="opt-text">0V / 5V</span></button>
           <button class="choice-btn correct-option" data-c="3" onclick="choose(this)"><span class="opt-num">④</span><span class="opt-text">12V</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">12V</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="1" data-answered="0" data-qid="23">
-        <div class="q-stem">문제24] C-CAN, B-CAN의 통신주체로 옳은 것은?</div>
+        <div class="q-stem">문제24] C-CAN, B-CAN의 통신주체로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="마스터/슬레이브는 LIN·K-line 방식이다"><span class="opt-num">①</span><span class="opt-text">마스터 / 슬레이브</span></button>
           <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">멀티마스터 (Multi-master)</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="C/B-CAN은 모든 노드가 동등하게 송신한다"><span class="opt-num">③</span><span class="opt-text">마스터 1개 전용</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="C/B-CAN 노드는 각자 송신 가능하다"><span class="opt-num">④</span><span class="opt-text">슬레이브 전용</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">멀티마스터 (Multi-master)</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="2" data-answered="0" data-qid="24">
-        <div class="q-stem">문제25] LIN통신, KWP 2000, K-line의 통신주체로 옳은 것은?</div>
+        <div class="q-stem">문제25] LIN통신, KWP 2000, K-line의 통신주체로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="멀티마스터는 C/B-CAN 방식이다"><span class="opt-num">①</span><span class="opt-text">멀티마스터</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="이 통신들은 마스터가 주도하는 주종 구조다"><span class="opt-num">②</span><span class="opt-text">피어 투 피어</span></button>
           <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">마스터 / 슬레이브 (Master / Slave)</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="슬레이브는 여러 개일 수 있다 (마스터 1 + 슬레이브 다수)"><span class="opt-num">④</span><span class="opt-text">단일 슬레이브</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">마스터 / 슬레이브 (Master / Slave)</span></div>
         <div class="wrong-note"></div>
@@ -1707,23 +1963,39 @@
           <span class="q-tag">진단기 고장 검출 조건 3가지 및 타임아웃</span>
         </div>
       <div class="quiz-q" data-correct="0" data-answered="0" data-qid="25">
-        <div class="q-stem">문제7] 차량 네트워크 계통 에러 발생 시 진단 장비로 분석하는 고장 검출 조건 3가지로 옳은 것은?</div>
+        <div class="q-stem">문제7] 차량 네트워크 계통 에러 발생 시 진단 장비로 분석하는 고장 검출 조건 3가지로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn correct-option" data-c="0" onclick="choose(this)"><span class="opt-num">①</span><span class="opt-text">① CAN bus off  ② CAN time out  ③ CAN 통신 불량</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="고장 검출 3조건은 전원 불량이 아닌 통신 상태 분류다"><span class="opt-num">②</span><span class="opt-text">① CAN bus off  ② CAN time out  ③ 전원 불량</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="접지 불량은 고장 검출 3조건에 포함되지 않는다"><span class="opt-num">③</span><span class="opt-text">① CAN time out  ② CAN 통신 불량  ③ 접지 불량</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="센서 불량은 고장 검출 3조건에 포함되지 않는다"><span class="opt-num">④</span><span class="opt-text">① CAN bus off  ② CAN 통신 불량  ③ 센서 불량</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">① CAN bus off  ② CAN time out  ③ CAN 통신 불량</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="3" data-answered="0" data-qid="26">
-        <div class="q-stem">문제8] 제어기가 상대편 제어기로부터 원하는 메시지를 수신하지 못할 경우 띄우는 것으로 옳은 것은?</div>
+        <div class="q-stem">문제8] 제어기가 상대편 제어기로부터 원하는 메시지를 수신하지 못할 경우 띄우는 것으로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="bus off는 제어기 자신이 통신망에서 차단된 상태다"><span class="opt-num">①</span><span class="opt-text">CAN bus off</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="통신 불량은 선로·신호 이상으로 분류되는 항목이다"><span class="opt-num">②</span><span class="opt-text">CAN 통신 불량</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="게이트웨이 고장은 별개의 항목이다"><span class="opt-num">③</span><span class="opt-text">게이트웨이 고장</span></button>
           <button class="choice-btn correct-option" data-c="3" onclick="choose(this)"><span class="opt-num">④</span><span class="opt-text">CAN time out</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">CAN time out</span></div>
         <div class="wrong-note"></div>
@@ -1771,23 +2043,39 @@
           <span class="q-tag">종단저항 병렬 계산 및 주선 단선 측정값</span>
         </div>
       <div class="quiz-q" data-correct="3" data-answered="0" data-qid="27">
-        <div class="q-stem">문제9] 주선이 단선된 경우 다기능체크 커넥터에서 종단저항 측정값으로 옳은 것은? (PCM 120Ω — 다기능 체크커넥터 — 주선 단선 — 자가진단 점검단자 — SJB 120Ω)</div>
+        <div class="q-stem">문제9] 주선이 단선된 경우 다기능체크 커넥터에서 종단저항 측정값으로 옳은 것은? (PCM 120Ω — 다기능 체크커넥터 — 주선 단선 — 자가진단 점검단자 — SJB 120Ω)<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="단선이어도 한쪽 120Ω은 살아 있어 0Ω이 될 수 없다"><span class="opt-num">①</span><span class="opt-text">0 Ω</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="60Ω은 종단저항 2개가 모두 연결됐을 때의 병렬 합성값이다"><span class="opt-num">②</span><span class="opt-text">60 Ω</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="다기능체크 커넥터 기준으로는 PCM 쪽 120Ω이 그대로 측정된다"><span class="opt-num">③</span><span class="opt-text">∞ Ω (무한대)</span></button>
           <button class="choice-btn correct-option" data-c="3" onclick="choose(this)"><span class="opt-num">④</span><span class="opt-text">120 Ω</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">120 Ω</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="2" data-answered="0" data-qid="28">
-        <div class="q-stem">문제10] 120Ω 저항 2개를 병렬 연결한 회로의 종단저항으로 옳은 것은?</div>
+        <div class="q-stem">문제10] 120Ω 저항 2개를 병렬 연결한 회로의 종단저항으로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="직렬이 아니라 병렬이므로 합성값은 더 작아진다"><span class="opt-num">①</span><span class="opt-text">240 Ω</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="120Ω은 저항 1개의 값이며 병렬이면 절반이 된다"><span class="opt-num">②</span><span class="opt-text">120 Ω</span></button>
           <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">60 Ω</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="30Ω은 120Ω 4개를 병렬했을 때의 값이다"><span class="opt-num">④</span><span class="opt-text">30 Ω</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">60 Ω (풀이: (120 × 120) / (120 + 120) = 14400 / 240 = 60Ω)</span></div>
         <div class="wrong-note"></div>
@@ -1848,22 +2136,38 @@
           <span class="q-tag">CAN 통신 개발 배경 및 BUS 파형 형성 과정</span>
         </div>
       <div class="quiz-q" data-correct="0" data-answered="0" data-qid="29">
-        <div class="q-stem">문제11] 다음 내용이 옳으면 O, 틀리면 X를 고르시오.</div>
+        <div class="q-stem">문제11] 다음 내용이 옳으면 O, 틀리면 X를 고르시오.<span class="lvl-chip"></span></div>
         <div class="q-desc">-CAN 통신은 배기가스 규제가 강화되면서 정밀한 제어를 위해 데이터의 공유가 필요하게 되어 개발된 통신 방법이다</div>
         <div class="choices-box">
           <button class="choice-btn correct-option" data-c="0" onclick="choose(this)"><span class="opt-num">①</span><span class="opt-text">O</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="배기가스 규제 강화 → 정밀 제어용 데이터 공유 필요 → CAN 개발은 사실이다"><span class="opt-num">②</span><span class="opt-text">X</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">O</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="0" data-answered="0" data-qid="30">
-        <div class="q-stem">문제12] BUS 파형 형성 과정의 빈칸 [ 1 ] ⇔ [ 2 ] ⇔ [ 3 ]에 들어갈 순서로 옳은 것은?</div>
+        <div class="q-stem">문제12] BUS 파형 형성 과정의 빈칸 [ 1 ] ⇔ [ 2 ] ⇔ [ 3 ]에 들어갈 순서로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn correct-option" data-c="0" onclick="choose(this)"><span class="opt-num">①</span><span class="opt-text">마이크로컴퓨터 ⇔ CAN 컨트롤러 ⇔ CAN 트랜시버</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="컨트롤러가 규약 변환을 마친 뒤 트랜시버가 파형을 내보낸다"><span class="opt-num">②</span><span class="opt-text">마이크로컴퓨터 ⇔ CAN 트랜시버 ⇔ CAN 컨트롤러</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="연산을 담당하는 마이크로컴퓨터가 가장 앞이다"><span class="opt-num">③</span><span class="opt-text">CAN 컨트롤러 ⇔ 마이크로컴퓨터 ⇔ CAN 트랜시버</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="트랜시버는 가장 마지막의 물리 계층이다"><span class="opt-num">④</span><span class="opt-text">CAN 트랜시버 ⇔ 마이크로컴퓨터 ⇔ CAN 컨트롤러</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">마이크로컴퓨터 ⇔ CAN 컨트롤러 ⇔ CAN 트랜시버</span></div>
         <div class="wrong-note"></div>
@@ -1885,12 +2189,20 @@
           <span class="q-tag">다중 배선 구간(A, B, C선) 단선 고장 진단</span>
         </div>
       <div class="quiz-q" data-correct="0" data-answered="0" data-qid="31">
-        <div class="q-stem">문제13] 다음 그림(A, C선 정상, B선 단선)에서 종단저항 측정값으로 옳은 것은?</div>
+        <div class="q-stem">문제13] 다음 그림(A, C선 정상, B선 단선)에서 종단저항 측정값으로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn correct-option" data-c="0" onclick="choose(this)"><span class="opt-num">①</span><span class="opt-text">다기능체크 커넥터 ∞ Ω / 자가진단 커넥터 120 Ω</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="순서가 반대다 — 체크커넥터 쪽이 ∞Ω, 자가진단 쪽이 120Ω이다"><span class="opt-num">②</span><span class="opt-text">다기능체크 커넥터 120 Ω / 자가진단 커넥터 ∞ Ω</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="60Ω은 120Ω 2개 병렬 합성값으로 B선 단선 회로에서는 나올 수 없다"><span class="opt-num">③</span><span class="opt-text">다기능체크 커넥터 60 Ω / 자가진단 커넥터 60 Ω</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="자가진단 커넥터에서는 클러스터 쪽 120Ω이 살아 있어 ∞Ω가 아니다"><span class="opt-num">④</span><span class="opt-text">다기능체크 커넥터 ∞ Ω / 자가진단 커넥터 ∞ Ω</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">다기능체크 커넥터: ∞ Ω (무한대) / 자가진단 커넥터: 120 Ω</span></div>
         <div class="wrong-note"></div>
@@ -1958,23 +2270,39 @@
           <span class="q-tag">광학식 레인센서 및 통합형 레인센서</span>
         </div>
       <div class="quiz-q" data-correct="1" data-answered="0" data-qid="32">
-        <div class="q-stem">문제1] Auto 신호 입력 시 앞창 유리 상단 내면부 센서가 강우량을 감지해 와이퍼 작동 시간·속도를 자동 제어하는 시스템은?</div>
+        <div class="q-stem">문제1] Auto 신호 입력 시 앞창 유리 상단 내면부 센서가 강우량을 감지해 와이퍼 작동 시간·속도를 자동 제어하는 시스템은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="조도센서는 빛의 밝기를 감지한다"><span class="opt-num">①</span><span class="opt-text">조도센서</span></button>
           <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">레인센서</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="통합형은 강우량+조도+일조량 3기능 통합 센서다"><span class="opt-num">③</span><span class="opt-text">통합형 레인센서</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="TPMS는 타이어 압력·온도 감시 장치다"><span class="opt-num">④</span><span class="opt-text">TPMS</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">레인센서</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="2" data-answered="0" data-qid="33">
-        <div class="q-stem">문제2] 강우량·빛의 밝기·일조량을 검출하여 전방 와이퍼제어, 오토 라이트 제어, 중앙 공조 제어 3가지 시스템을 제어하는 것은?</div>
+        <div class="q-stem">문제2] 강우량·빛의 밝기·일조량을 검출하여 전방 와이퍼제어, 오토 라이트 제어, 중앙 공조 제어 3가지 시스템을 제어하는 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="레인센서는 강우량만 감지한다"><span class="opt-num">①</span><span class="opt-text">레인센서</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="조도센서는 빛의 밝기만 감지한다"><span class="opt-num">②</span><span class="opt-text">조도센서</span></button>
           <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">통합형 레인센서</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="IBU는 바디·SMK·TPMS·이모빌라이저 통합 유닛이다"><span class="opt-num">④</span><span class="opt-text">IBU</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">통합형 레인센서</span></div>
         <div class="wrong-note"></div>
@@ -2026,12 +2354,20 @@
           <span class="q-tag">전장 회로 단자 전압 측정</span>
         </div>
       <div class="quiz-q" data-correct="3" data-answered="0" data-qid="34">
-        <div class="q-stem">문제3] 다음 그림에서 접지와 b 사이의 전압은 몇 볼트인가? (단, 저항은 무시한다)</div>
+        <div class="q-stem">문제3] 다음 그림에서 접지와 b 사이의 전압은 몇 볼트인가? (단, 저항은 무시한다)<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="스위치가 닫혀 있으므로 접지까지 전원이 그대로 걸린다"><span class="opt-num">①</span><span class="opt-text">0V</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="저항을 무시하므로 전압이 나뉘지 않는다"><span class="opt-num">②</span><span class="opt-text">6.9V</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="12V는 공칭값이며 실제 배터리 전압은 13.8V다"><span class="opt-num">③</span><span class="opt-text">12V</span></button>
           <button class="choice-btn correct-option" data-c="3" onclick="choose(this)"><span class="opt-num">④</span><span class="opt-text">13.8V</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">13.8V</span></div>
         <div class="wrong-note"></div>
@@ -2052,23 +2388,39 @@
           <span class="q-tag">키르히호프 전기 회로 법칙</span>
         </div>
       <div class="quiz-q" data-correct="1" data-answered="0" data-qid="35">
-        <div class="q-stem">문제4] 회로상에 유입된 전류와 유출된 전류는 같다는 법칙으로 옳은 것은?</div>
+        <div class="q-stem">문제4] 회로상에 유입된 전류와 유출된 전류는 같다는 법칙으로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="제2법칙은 폐회로의 전압강하 합 = 전원전압이다"><span class="opt-num">①</span><span class="opt-text">키르히호프 제2법칙</span></button>
           <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">키르히호프 제1법칙</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="옴의 법칙은 V=IR이다"><span class="opt-num">③</span><span class="opt-text">옴의 법칙</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="플레밍 법칙은 전동기·발전기의 방향 법칙이다"><span class="opt-num">④</span><span class="opt-text">플레밍의 법칙</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">키르히호프 제1법칙</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="2" data-answered="0" data-qid="36">
-        <div class="q-stem">문제5] 전압강하에 의해 일어난 전압강하 값의 합은 전원 전압과 같다는 법칙으로 옳은 것은?</div>
+        <div class="q-stem">문제5] 전압강하에 의해 일어난 전압강하 값의 합은 전원 전압과 같다는 법칙으로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="제1법칙은 노드의 유입 전류 = 유출 전류다"><span class="opt-num">①</span><span class="opt-text">키르히호프 제1법칙</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="옴의 법칙은 V=IR이다"><span class="opt-num">②</span><span class="opt-text">옴의 법칙</span></button>
           <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">키르히호프 제2법칙</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="패러데이는 전자기유도 법칙이다"><span class="opt-num">④</span><span class="opt-text">패러데이의 법칙</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">키르히호프 제2법칙</span></div>
         <div class="wrong-note"></div>
@@ -2119,23 +2471,39 @@
           <span class="q-tag">회로 전압강하 및 배선 저항 정상 기준</span>
         </div>
       <div class="quiz-q" data-correct="1" data-answered="0" data-qid="37">
-        <div class="q-stem">문제6] 회로에서 a지점과 b지점 사이의 전압강하 값으로 정상인 것은?</div>
+        <div class="q-stem">문제6] 회로에서 a지점과 b지점 사이의 전압강하 값으로 정상인 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="0.1V보다 크더라도 0.3V 이내면 정상이다"><span class="opt-num">①</span><span class="opt-text">0.1V 이내</span></button>
           <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">0.3V 이내</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="1V는 접촉 불량이 의심되는 과도한 전압강하다"><span class="opt-num">③</span><span class="opt-text">1V 이내</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="3V는 명백한 고장 수준이다"><span class="opt-num">④</span><span class="opt-text">3V 이내</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">0.3V 이내</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="1" data-answered="0" data-qid="38">
-        <div class="q-stem">문제7] 회로에서 a ↔ b 사이의 저항값으로 정상인 것은?</div>
+        <div class="q-stem">문제7] 회로에서 a ↔ b 사이의 저항값으로 정상인 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="0.3Ω은 전압강하 기준값이며 저항 기준은 1Ω이다"><span class="opt-num">①</span><span class="opt-text">0.3 Ω 이내</span></button>
           <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">1 Ω 이내</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="10Ω은 배선 저항으로 너무 크다"><span class="opt-num">③</span><span class="opt-text">10 Ω 이내</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="120Ω은 CAN 종단저항 값이다"><span class="opt-num">④</span><span class="opt-text">120 Ω 이내</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">1 Ω 이내</span></div>
         <div class="wrong-note"></div>
@@ -2156,34 +2524,58 @@
           <span class="q-tag">릴레이 보호 부품 · 모스펫 3요소 · 다이오드</span>
         </div>
       <div class="quiz-q" data-correct="1" data-answered="0" data-qid="39">
-        <div class="q-stem">문제8] 릴레이 내부에 역기전력에 의한 전자회로 소손을 방지하기 위해 설치되는 부품 3가지로 옳은 것은?</div>
+        <div class="q-stem">문제8] 릴레이 내부에 역기전력에 의한 전자회로 소손을 방지하기 위해 설치되는 부품 3가지로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="서지 업소버는 릴레이 보호 3요소가 아니다"><span class="opt-num">①</span><span class="opt-text">캐패시터, 코일, 서지 업소버</span></button>
           <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">캐패시터, 저항, 프리휠링 다이오드</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="제너 다이오드는 릴레이 보호 3요소에 포함되지 않는다"><span class="opt-num">③</span><span class="opt-text">저항, 코일, 제너 다이오드</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="퓨즈는 과전류 차단용이며 포함되지 않는다"><span class="opt-num">④</span><span class="opt-text">퓨즈, 저항, 프리휠링 다이오드</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">캐패시터, 저항, 프리휠링 다이오드</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="2" data-answered="0" data-qid="40">
-        <div class="q-stem">문제9] 모스펫(MOSFET)의 3요소로 옳은 것은?</div>
+        <div class="q-stem">문제9] 모스펫(MOSFET)의 3요소로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="이미터·베이스·컬렉터는 BJT 트랜지스터의 3단자다"><span class="opt-num">①</span><span class="opt-text">이미터(E), 베이스(B), 컬렉터(C)</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="애노드·캐소드·게이트 조합은 존재하지 않는다 (게이트는 FET 계열)"><span class="opt-num">②</span><span class="opt-text">애노드(A), 캐소드(K), 게이트(G)</span></button>
           <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">게이트(G), 소스(S), 드레인(D)</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="게이트·베이스·드레인은 BJT와 FET를 섞은 오답이다"><span class="opt-num">④</span><span class="opt-text">게이트(G), 베이스(B), 드레인(D)</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">게이트(G), 소스(S), 드레인(D)</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="2" data-answered="0" data-qid="41">
-        <div class="q-stem">문제10] 순방향으로는 전류가 흐르고 역방향으로는 흐르지 않는 소자로 옳은 것은?</div>
+        <div class="q-stem">문제10] 순방향으로는 전류가 흐르고 역방향으로는 흐르지 않는 소자로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="트랜지스터는 증폭·스위칭 소자다"><span class="opt-num">①</span><span class="opt-text">트랜지스터</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="릴레이는 전자석 스위치 부품이다"><span class="opt-num">②</span><span class="opt-text">릴레이</span></button>
           <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">다이오드</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="캐패시터는 전하를 저장하는 소자다"><span class="opt-num">④</span><span class="opt-text">캐패시터</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">다이오드</span></div>
         <div class="wrong-note"></div>
@@ -2245,23 +2637,39 @@
           <span class="q-tag">조도센서와 광전도소자(CdS)</span>
         </div>
       <div class="quiz-q" data-correct="1" data-answered="0" data-qid="42">
-        <div class="q-stem">문제11] 광전도소자(CdS)를 사용하여 빛의 밝기를 감지하는 센서로 옳은 것은?</div>
+        <div class="q-stem">문제11] 광전도소자(CdS)를 사용하여 빛의 밝기를 감지하는 센서로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="레인센서는 강우량을 감지한다"><span class="opt-num">①</span><span class="opt-text">레인센서</span></button>
           <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">조도센서</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="TPMS는 타이어 압력·온도 감시다"><span class="opt-num">③</span><span class="opt-text">TPMS</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="차고센서는 차체 높이를 감지한다"><span class="opt-num">④</span><span class="opt-text">차고센서</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">조도센서</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="3" data-answered="0" data-qid="43">
-        <div class="q-stem">문제12] 조도센서는 무엇을 사용하여 빛의 밝기를 감지하는가?</div>
+        <div class="q-stem">문제12] 조도센서는 무엇을 사용하여 빛의 밝기를 감지하는가?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="조도센서의 수광소자는 CdS 광전도소자다"><span class="opt-num">①</span><span class="opt-text">포토다이오드</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="서미스터는 온도 감지 소자다"><span class="opt-num">②</span><span class="opt-text">서미스터</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="홀센서는 자기장 감지 소자다"><span class="opt-num">③</span><span class="opt-text">홀센서</span></button>
           <button class="choice-btn correct-option" data-c="3" onclick="choose(this)"><span class="opt-num">④</span><span class="opt-text">광전도소자(CdS)</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">광전도소자(CdS)</span></div>
         <div class="wrong-note"></div>
@@ -2282,23 +2690,39 @@
           <span class="q-tag">전조등 시험기 좌우 진폭 및 높이 안전기준</span>
         </div>
       <div class="quiz-q" data-correct="0" data-answered="0" data-qid="44">
-        <div class="q-stem">문제13] 전조등의 좌우 진폭 기준값으로 옳은 것은?</div>
+        <div class="q-stem">문제13] 전조등의 좌우 진폭 기준값으로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn correct-option" data-c="0" onclick="choose(this)"><span class="opt-num">①</span><span class="opt-text">좌·좌 15cm 이내 / 좌·우 30cm 이내 / 우·좌 30cm 이내 / 우·우 30cm 이내</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="좌·좌만 15cm 이내이고 나머지는 30cm 이내다"><span class="opt-num">②</span><span class="opt-text">좌·좌 30cm 이내 / 좌·우 15cm 이내 / 우·좌 30cm 이내 / 우·우 30cm 이내</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="모두 15cm가 아니다"><span class="opt-num">③</span><span class="opt-text">모두 15cm 이내</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="좌·우는 30cm 이내다"><span class="opt-num">④</span><span class="opt-text">좌·좌 15cm 이내 / 좌·우 15cm 이내 / 우·좌 30cm 이내 / 우·우 30cm 이내</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">좌·좌 15cm 이내 / 좌·우 30cm 이내 / 우·좌 30cm 이내 / 우·우 30cm 이내</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="1" data-answered="0" data-qid="45">
-        <div class="q-stem">문제14] 안전기준 전조등 높이로 옳은 것은? (단, 전조등 높이는 70cm)</div>
+        <div class="q-stem">문제14] 안전기준 전조등 높이로 옳은 것은? (단, 전조등 높이는 70cm)<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="높이의 3/10 계산값(70 × 3/10 = 21cm)이 아니다"><span class="opt-num">①</span><span class="opt-text">15cm 이내</span></button>
           <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">21cm 이내</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="30cm은 좌우 진폭 기준값이다"><span class="opt-num">③</span><span class="opt-text">30cm 이내</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="35cm은 높이의 1/2로 잘못 계산한 값이다"><span class="opt-num">④</span><span class="opt-text">35cm 이내</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">21cm 이내 (풀이: 3/10 × 70 = 21cm)</span></div>
         <div class="wrong-note"></div>
@@ -2346,23 +2770,39 @@
           <span class="q-tag">통합바디제어 유닛(IBU) 및 TPMS</span>
         </div>
       <div class="quiz-q" data-correct="1" data-answered="0" data-qid="46">
-        <div class="q-stem">문제15] BCM, 스마트키 유닛(SMK), TPMS 및 이모빌라이저 기능을 통합한 유닛으로 옳은 것은?</div>
+        <div class="q-stem">문제15] BCM, 스마트키 유닛(SMK), TPMS 및 이모빌라이저 기능을 통합한 유닛으로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="TPMS는 통합 유닛을 구성하는 기능 중 하나다"><span class="opt-num">①</span><span class="opt-text">TPMS</span></button>
           <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">IBU</span></button>
           <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="SMK도 구성 기능 중 하나다"><span class="opt-num">③</span><span class="opt-text">SMK</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="BCM도 구성 기능 중 하나다"><span class="opt-num">④</span><span class="opt-text">BCM</span></button>
         </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">통합바디제어 유닛(IBU)</span></div>
         <div class="wrong-note"></div>
       </div>
       <div class="quiz-q" data-correct="2" data-answered="0" data-qid="47">
-        <div class="q-stem">문제16] 타이어 내부의 압력 및 온도를 지속적으로 감시하는 장치로 옳은 것은?</div>
+        <div class="q-stem">문제16] 타이어 내부의 압력 및 온도를 지속적으로 감시하는 장치로 옳은 것은?<span class="lvl-chip"></span></div>
         <div class="choices-box">
           <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="IBU는 이 기능들을 통합한 유닛이다"><span class="opt-num">①</span><span class="opt-text">IBU</span></button>
           <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="레인센서는 강우량 감지다"><span class="opt-num">②</span><span class="opt-text">레인센서</span></button>
           <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">TPMS</span></button>
           <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="조도센서는 빛의 밝기 감지다"><span class="opt-num">④</span><span class="opt-text">조도센서</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
         </div>
         <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">TPMS (타이어 공기압 경보 시스템, 무선통신)</span></div>
         <div class="wrong-note"></div>
@@ -2427,7 +2867,7 @@
     let currentPart = 'all';
 
     function filterPart(part, btnElement) {
-      if (document.body.classList.contains('wrong-mode')) exitWrongMode();
+      if (document.body.classList.contains('wrong-mode') || document.body.classList.contains('review-mode')) exitPending();
       currentPart = part;
       document.querySelectorAll('.btn-nav').forEach(btn => btn.classList.remove('active'));
       btnElement.classList.add('active');
@@ -2481,7 +2921,7 @@
 
     /* ---------- 객관식 퀴즈 로직 ---------- */
     const QUIZ_NUM = ['①','②','③','④'];
-    let quizState = { mode: 'quiz', dark: false, shuffle: true, results: {}, retry: [], toolbarClosed: false, fs: 1 };
+    let quizState = { mode: 'quiz', dark: false, shuffle: true, results: {}, retry: [], toolbarClosed: false, fs: 1, recall: false, srs: {}, pending: [], pendingMode: null };
 
     function saveQuiz() {
       try { localStorage.setItem('anq-state-v1', JSON.stringify(quizState)); } catch (e) {}
@@ -2513,17 +2953,62 @@
       });
     }
 
+    /* ---------- 간격 반복 (SRS) ---------- */
+    const SRS_IV = [1, 3, 7, 14, 30];
+    function isDue(qid) {
+      const s = quizState.srs[qid];
+      return !!s && s.due <= Date.now();
+    }
+    function srsUpdate(qid, ok) {
+      const s = quizState.srs[qid] || { lv: 0, due: 0 };
+      if (ok) s.lv = Math.min(4, s.lv + 1);
+      else s.lv = 0;
+      s.due = Date.now() + (ok ? SRS_IV[s.lv] : 1) * 86400000;
+      quizState.srs[qid] = s;
+      updateLvlChips();
+    }
+    function updateLvlChips() {
+      document.querySelectorAll('.quiz-q').forEach(q => {
+        const chip = q.querySelector('.lvl-chip');
+        if (!chip) return;
+        const s = quizState.srs[q.dataset.qid];
+        if (!s || s.lv === 0) { chip.textContent = ''; chip.classList.remove('due'); return; }
+        chip.textContent = 'Lv.' + s.lv;
+        chip.classList.toggle('due', isDue(q.dataset.qid));
+      });
+    }
+    function updateReviewBtn() {
+      const n = [...document.querySelectorAll('.quiz-q')].filter(q => isDue(q.dataset.qid)).length;
+      const b = document.getElementById('reviewBtn');
+      if (b) { b.textContent = '🔁 오늘 복습 (' + n + ')'; b.disabled = (n === 0); }
+    }
+    function finishQuestion(q, qid) {
+      const card = q.closest('.q-card');
+      const all = card.querySelectorAll('.quiz-q');
+      if ([...all].every(x => x.dataset.answered === '1')) card.classList.add('complete');
+      if (quizState.pendingMode) {
+        quizState.pending = quizState.pending.filter(x => x !== qid);
+        refreshPending();
+        if (quizState.pending.length === 0) exitPending();
+      }
+      updateScore();
+      updateWrongBtn();
+      updateReviewBtn();
+      saveQuiz();
+    }
+
     function choose(btn) {
       const q = btn.closest('.quiz-q');
       if (!q || q.dataset.answered === '1') return;
       q.dataset.answered = '1';
       const correctIdx = q.dataset.correct;
       const chosen = btn.dataset.c;
+      const qid = q.dataset.qid;
       q.querySelectorAll('.choice-btn').forEach(b => { b.disabled = true; });
       if (chosen === correctIdx) {
         btn.classList.add('correct');
         q.dataset.result = 'ok';
-        quizState.results[q.dataset.qid] = { r: 'ok', c: chosen };
+        quizState.results[qid] = { r: 'ok', c: chosen };
       } else {
         btn.classList.add('wrong');
         q.dataset.result = 'no';
@@ -2535,19 +3020,10 @@
           if (w) note.innerHTML = '<strong>✗ 왜 틀렸을까?</strong> ' + w;
           else note.innerHTML = '';
         }
-        quizState.results[q.dataset.qid] = { r: 'no', c: chosen };
+        quizState.results[qid] = { r: 'no', c: chosen };
       }
-      const card = q.closest('.q-card');
-      const all = card.querySelectorAll('.quiz-q');
-      if ([...all].every(x => x.dataset.answered === '1')) card.classList.add('complete');
-      if (document.body.classList.contains('wrong-mode')) {
-        quizState.retry = quizState.retry.filter(x => x !== q.dataset.qid);
-        refreshWrongMode();
-        if (quizState.retry.length === 0) exitWrongMode();
-      }
-      updateScore();
-      updateWrongBtn();
-      saveQuiz();
+      srsUpdate(qid, chosen === correctIdx);
+      finishQuestion(q, qid);
     }
 
     function updateScore() {
@@ -2559,20 +3035,20 @@
     function updateWrongBtn() {
       const b = document.getElementById('wrongRetryBtn');
       if (!b) return;
-      const n = document.body.classList.contains('wrong-mode')
-        ? quizState.retry.length
-        : document.querySelectorAll('.quiz-q[data-result="no"]').length;
+      let n;
+      if (quizState.pendingMode === 'wrong') n = quizState.pending.length;
+      else n = document.querySelectorAll('.quiz-q[data-result="no"]').length;
       b.textContent = '📕 오답 재도전 (' + n + ')';
-      b.disabled = (n === 0 && !document.body.classList.contains('wrong-mode'));
+      b.disabled = (n === 0 && quizState.pendingMode !== 'wrong');
     }
 
     function resetQuiz() {
-      const inWrong = document.body.classList.contains('wrong-mode');
+      const inPending = !!quizState.pendingMode;
       document.querySelectorAll('.quiz-q').forEach(q => {
-        if (inWrong && !quizState.retry.includes(q.dataset.qid)) return;
+        if (inPending && !quizState.pending.includes(q.dataset.qid)) return;
         q.dataset.answered = '0';
         q.dataset.result = '';
-        q.classList.remove('has-note');
+        q.classList.remove('has-note', 'recall-revealed');
         delete quizState.results[q.dataset.qid];
         q.querySelectorAll('.choice-btn').forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); });
         const note = q.querySelector('.wrong-note');
@@ -2582,13 +3058,19 @@
       document.querySelectorAll('.q-card').forEach(c => c.classList.remove('complete'));
       updateScore();
       updateWrongBtn();
+      updateReviewBtn();
       saveQuiz();
     }
 
-    /* ---------- 오답 재도전 모드 ---------- */
-    function enterWrongMode() {
-      const wrong = document.querySelectorAll('.quiz-q[data-result="no"]');
-      if (wrong.length === 0) return;
+    /* ---------- 오답 재도전 / 오늘 복습 (펜딩 모드) ---------- */
+    function enterPending(mode) {
+      let qids = [];
+      if (mode === 'wrong') {
+        qids = [...document.querySelectorAll('.quiz-q[data-result="no"]')].map(q => q.dataset.qid);
+      } else {
+        qids = [...document.querySelectorAll('.quiz-q')].filter(q => isDue(q.dataset.qid)).map(q => q.dataset.qid);
+      }
+      if (qids.length === 0) return;
       document.querySelectorAll('.btn-nav').forEach(b => b.classList.remove('active'));
       const firstNav = document.querySelector('.btn-nav');
       if (firstNav) firstNav.classList.add('active');
@@ -2596,13 +3078,14 @@
         const el = document.getElementById(id);
         if (el) el.classList.remove('hidden-section');
       });
-      quizState.retry = [...wrong].map(q => q.dataset.qid);
-      quizState.retry.forEach(qid => {
+      quizState.pendingMode = mode;
+      quizState.pending = qids;
+      qids.forEach(qid => {
         const q = document.querySelector('.quiz-q[data-qid="' + qid + '"]');
         if (!q) return;
         q.dataset.answered = '0';
         q.dataset.result = '';
-        q.classList.remove('has-note');
+        q.classList.remove('has-note', 'recall-revealed');
         delete quizState.results[qid];
         q.querySelectorAll('.choice-btn').forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); });
         const note = q.querySelector('.wrong-note');
@@ -2610,43 +3093,77 @@
         if (quizState.shuffle) shuffleChoices(q);
       });
       document.querySelectorAll('.q-card').forEach(c => c.classList.remove('complete'));
-      document.body.classList.add('wrong-mode');
-      document.getElementById('wrongBanner').style.display = 'flex';
-      refreshWrongMode();
+      document.body.classList.add(mode === 'wrong' ? 'wrong-mode' : 'review-mode');
+      const banner = document.getElementById(mode === 'wrong' ? 'wrongBanner' : 'reviewBanner');
+      if (banner) banner.style.display = 'flex';
+      refreshPending();
       updateScore();
       updateWrongBtn();
+      updateReviewBtn();
       saveQuiz();
     }
-    function exitWrongMode() {
-      document.body.classList.remove('wrong-mode');
-      quizState.retry = [];
-      const b = document.getElementById('wrongBanner');
-      if (b) b.style.display = 'none';
+    function exitPending() {
+      document.body.classList.remove('wrong-mode', 'review-mode');
+      quizState.pending = [];
+      quizState.pendingMode = null;
+      const wb = document.getElementById('wrongBanner');
+      if (wb) wb.style.display = 'none';
+      const rb = document.getElementById('reviewBanner');
+      if (rb) rb.style.display = 'none';
       document.querySelectorAll('.q-card').forEach(c => c.classList.remove('hidden-card'));
       updateWrongBtn();
+      updateReviewBtn();
       saveQuiz();
     }
-    function refreshWrongMode() {
+    function refreshPending() {
       document.querySelectorAll('.q-card').forEach(c => {
-        const has = quizState.retry.some(qid => c.querySelector('.quiz-q[data-qid="' + qid + '"]'));
+        const has = quizState.pending.some(qid => c.querySelector('.quiz-q[data-qid="' + qid + '"]'));
         if (has) c.classList.remove('hidden-card');
         else c.classList.add('hidden-card');
       });
-      const left = document.getElementById('wrongLeft');
-      if (left) left.textContent = quizState.retry.length;
+      const wl = document.getElementById('wrongLeft');
+      if (wl) wl.textContent = quizState.pendingMode === 'wrong' ? quizState.pending.length : '0';
+      const rl = document.getElementById('reviewLeft');
+      if (rl) rl.textContent = quizState.pendingMode === 'review' ? quizState.pending.length : '0';
+    }
+
+    /* ---------- 주관식 능동회상 모드 ---------- */
+    function toggleRecall() {
+      if (document.body.classList.contains('notes-mode')) toggleMode();
+      quizState.recall = !quizState.recall;
+      document.body.classList.toggle('recall-mode', quizState.recall);
+      const b = document.getElementById('recallBtn');
+      if (b) b.classList.toggle('active', quizState.recall);
+      saveQuiz();
+    }
+    function revealRecall(btn) {
+      const q = btn.closest('.quiz-q');
+      if (!q || q.classList.contains('recall-revealed')) return;
+      q.classList.add('recall-revealed');
+    }
+    function gradeRecall(btn, ok) {
+      const q = btn.closest('.quiz-q');
+      if (!q || q.dataset.answered === '1') return;
+      const qid = q.dataset.qid;
+      q.dataset.answered = '1';
+      q.dataset.result = ok ? 'ok' : 'no';
+      quizState.results[qid] = { r: ok ? 'ok' : 'no', c: '' };
+      srsUpdate(qid, ok);
+      finishQuestion(q, qid);
     }
 
     function toggleMode() {
       const body = document.body;
       const btn = document.getElementById('modeBtn');
       if (body.classList.contains('quiz-mode')) {
-        body.classList.remove('quiz-mode');
+        body.classList.remove('quiz-mode', 'recall-mode');
         body.classList.add('notes-mode');
         quizState.mode = 'notes';
         btn.textContent = '📝 문제풀기 모드';
       } else {
         body.classList.remove('notes-mode');
         body.classList.add('quiz-mode');
+        if (quizState.recall) body.classList.add('recall-mode');
         quizState.mode = 'quiz';
         btn.textContent = '📖 정리노트 보기';
       }
@@ -2708,22 +3225,29 @@
       const tb = document.getElementById('toolbarToggle');
       if (tb) tb.textContent = quizState.toolbarClosed ? '▼ 펼치기' : '▲ 접기';
       applyFs();
+      quizState.pendingMode = null;
+      quizState.pending = [];
+      document.body.classList.toggle('recall-mode', !!quizState.recall && quizState.mode === 'quiz');
+      const rcb = document.getElementById('recallBtn');
+      if (rcb) rcb.classList.toggle('active', !!quizState.recall);
       document.querySelectorAll('.quiz-q').forEach(q => {
         const s = quizState.results[q.dataset.qid];
         if (!s) return;
         q.dataset.answered = '1';
         q.dataset.result = s.r;
-        q.querySelectorAll('.choice-btn').forEach(b => {
-          b.disabled = true;
-          if (b.dataset.c === q.dataset.correct) b.classList.add('correct');
-          if (String(b.dataset.c) === String(s.c) && s.r === 'no') {
-            b.classList.add('wrong');
-            q.classList.add('has-note');
-            const note = q.querySelector('.wrong-note');
-            const w = b.dataset.wrong || '';
-            if (note && w) note.innerHTML = '<strong>✗ 왜 틀렸을까?</strong> ' + w;
-          }
-        });
+        q.querySelectorAll('.choice-btn').forEach(b => { b.disabled = true; });
+        if (s.c !== '') {
+          q.querySelectorAll('.choice-btn').forEach(b => {
+            if (b.dataset.c === q.dataset.correct) b.classList.add('correct');
+            if (String(b.dataset.c) === String(s.c) && s.r === 'no') {
+              b.classList.add('wrong');
+              q.classList.add('has-note');
+              const note = q.querySelector('.wrong-note');
+              const w = b.dataset.wrong || '';
+              if (note && w) note.innerHTML = '<strong>✗ 왜 틀렸을까?</strong> ' + w;
+            }
+          });
+        }
       });
       document.querySelectorAll('.q-card').forEach(c => {
         const all = c.querySelectorAll('.quiz-q');
@@ -2731,6 +3255,8 @@
       });
       updateScore();
       updateWrongBtn();
+      updateLvlChips();
+      updateReviewBtn();
     }
 
     loadQuiz();
