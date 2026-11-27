@@ -1073,6 +1073,371 @@
     body.toolbar-closed .toolbar-title { font-size: 12px; }
     body.toolbar-closed .toolbar-toggle { font-size: 10px; }
 
+    /* ============================================================
+       닌텐도 모드 — DS 기기 UI (일반 화면 위에 덮는 오버레이)
+       ============================================================ */
+    body.ds-mode { overflow: hidden; }
+    /* 기기 화면에만 집중: 뒤의 본문을 잠시 감춰 모바일에서도 화면 폭이 늘어나지 않게 한다 */
+    body.ds-mode > .toolbar,
+    body.ds-mode > .tool-palette,
+    body.ds-mode > .pdf-guide-banner,
+    body.ds-mode > .usage-guide,
+    body.ds-mode > .mode-banner,
+    body.ds-mode > .document-wrapper,
+    body.ds-mode > .triband-footer,
+    body.ds-mode > .focus-bar { display: none !important; }
+    .ds-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 12px max(14px, env(safe-area-inset-left, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-right, 0px));
+      background:
+        radial-gradient(90% 55% at 50% -8%, rgba(88, 100, 126, 0.32), transparent 62%),
+        radial-gradient(70% 60% at 50% 110%, rgba(0, 0, 0, 0.6), transparent 70%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px),
+        #12141a;
+      color: #e6e3da;
+      font-family: 'Noto Sans KR', -apple-system, 'Malgun Gothic', sans-serif;
+    }
+    .ds-overlay[hidden] { display: none; }
+    .ds-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      width: min(760px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      background: linear-gradient(180deg, rgba(18, 20, 26, 0.97) 0%, rgba(18, 20, 26, 0.82) 70%, rgba(18, 20, 26, 0) 100%);
+      backdrop-filter: blur(6px);
+    }
+    .ds-brand {
+      font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: #8ea0c4;
+    }
+    .ds-overlay .btn,
+    body.dark .ds-overlay .btn {
+      border: 1px solid #3a4152;
+      background: #1a1e27;
+      color: #e7e3d5;
+      box-shadow: none;
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: 10px;
+      padding: 6px 10px;
+    }
+    .ds-overlay .btn:hover,
+    body.dark .ds-overlay .btn:hover { background: #242a36; color: #fff; transform: none; }
+
+    .ds-device {
+      position: relative;
+      width: min(760px, 100%);
+      padding: 10px clamp(9px, 1.8vw, 18px) 14px;
+      border-radius: 26px 26px 44px 44px;
+      background:
+        radial-gradient(120% 70% at 50% 0%, #fbf8f0 0%, rgba(251, 248, 240, 0) 58%),
+        linear-gradient(180deg, #f7f3ea 0%, #e9e4d7 46%, #cec8b8 100%);
+      border: 1px solid #b3ac9b;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.75),
+        inset 0 -8px 0 rgba(120, 110, 92, 0.14),
+        0 46px 80px -36px rgba(0, 0, 0, 0.9),
+        0 18px 36px -18px rgba(0, 0, 0, 0.6);
+    }
+    .ds-shelltop {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 8px 6px;
+    }
+    .ds-cam {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #5d636e, #14161b 70%);
+      box-shadow: inset 0 0 2px #000;
+    }
+    .ds-pwr {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Silkscreen', monospace; font-size: 8px; letter-spacing: 0.12em;
+      color: #7a7465; background: none; border: 0; padding: 2px 2px 2px 8px; cursor: pointer;
+    }
+    .ds-pwr:hover { color: #222a1d; }
+    .ds-pwr i { font-style: normal; font-size: 9px; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #8a8373; display: inline-grid; place-items: center; color: #6f695b; }
+
+    .ds-slot { display: grid; place-items: center; min-width: 0; }
+    .ds-bezel {
+      width: 100%;
+      background: linear-gradient(180deg, #2b2f37 0%, #1b1e24 45%, #101216 100%);
+      border-radius: 13px 13px 15px 15px;
+      padding: 8px clamp(8px, 1.6vw, 12px) 10px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.7),
+        0 8px 16px rgba(0, 0, 0, 0.35);
+    }
+    .ds-lcd {
+      position: relative;
+      width: min(430px, 100%);
+      margin: 0 auto;
+      aspect-ratio: 4 / 3;
+      container-type: inline-size;
+      background: radial-gradient(120% 100% at 50% 0%, #f2f6e6 0%, #e9efda 38%, #dbe3c9 100%);
+      border-radius: 3px;
+      color: #222a1d;
+      padding: clamp(8px, 2.4cqw, 15px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.4), inset 0 0 22px rgba(60, 70, 40, 0.16);
+    }
+    .ds-lcd::after {
+      content: "";
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        repeating-linear-gradient(to bottom, rgba(20, 30, 15, 0.05) 0 1px, transparent 1px 3px),
+        radial-gradient(120% 90% at 50% 50%, transparent 62%, rgba(20, 30, 15, 0.09) 100%);
+    }
+    .ds-lcd.ds-flat::after { opacity: 0; }
+
+    .ds-status {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: clamp(8px, 1.9cqw, 10px);
+      letter-spacing: 0.04em;
+      padding-bottom: clamp(4px, 1.3cqw, 8px);
+      border-bottom: 1px solid rgba(34, 42, 29, 0.28);
+      margin-bottom: clamp(5px, 1.7cqw, 11px);
+    }
+    .ds-tag {
+      background: #222a1d; color: #e9efda; padding: 3px 6px;
+      max-width: 44%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .ds-qcount { margin-left: auto; color: #55604a; white-space: nowrap; }
+    .ds-score {
+      font-family: 'Press Start 2P', 'Silkscreen', monospace;
+      font-size: clamp(7px, 1.7cqw, 9px);
+      border: 1px solid #222a1d; padding: 3px 5px; white-space: nowrap;
+    }
+    .ds-stem {
+      flex: 1;
+      font-size: clamp(12px, 3.55cqw, 17px);
+      font-weight: 700;
+      line-height: 1.62;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      text-wrap: pretty;
+      display: flex; align-items: center;
+    }
+    .ds-stem .ds-qno {
+      display: block;
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.55em;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: #55604a;
+      margin-bottom: 8px;
+    }
+    .ds-topfoot { display: flex; align-items: center; gap: 8px; padding-top: clamp(4px, 1.3cqw, 8px); }
+    .ds-segments { display: flex; gap: 2px; flex: 1; }
+    .ds-segments span { height: 5px; flex: 1; background: rgba(34, 42, 29, 0.16); border: 1px solid rgba(34, 42, 29, 0.22); }
+    .ds-segments span.ok { background: #2c6b3a; }
+    .ds-segments span.no { background: #a6301f; }
+    .ds-segments span.now { outline: 1.5px solid #222a1d; outline-offset: 1px; }
+    .ds-mode { font-family: 'Silkscreen', monospace; font-size: clamp(7px, 1.7cqw, 9px); color: #55604a; white-space: nowrap; }
+
+    .ds-bhead {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: clamp(8px, 2cqw, 10.5px);
+      letter-spacing: 0.04em;
+      color: #55604a;
+      margin-bottom: clamp(4px, 1.2cqw, 7px);
+    }
+    .ds-prompt.ok { color: #2c6b3a; font-weight: 700; }
+    .ds-prompt.no { color: #a6301f; font-weight: 700; }
+    .ds-hint { white-space: nowrap; }
+    .ds-choices { display: flex; flex-direction: column; gap: clamp(3px, 1.1cqw, 6px); flex: 1; min-height: 0; }
+    .ds-choice {
+      display: flex; align-items: center; gap: 8px;
+      width: 100%; text-align: left;
+      font-family: inherit;
+      font-size: clamp(10.5px, 3cqw, 14px);
+      line-height: 1.4;
+      color: #222a1d;
+      background: rgba(255, 255, 255, 0.32);
+      border: 1.5px solid rgba(34, 42, 29, 0.5);
+      padding: clamp(4px, 1.4cqw, 8px) clamp(6px, 1.7cqw, 10px);
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .ds-choice .ds-num { font-family: 'Silkscreen', monospace; font-size: 0.85em; color: #55604a; flex: none; width: 1.5em; }
+    .ds-choice .ds-txt { flex: 1; min-width: 0; }
+    .ds-choice:hover { background: rgba(34, 42, 29, 0.08); }
+    .ds-choice.ds-sel { background: #222a1d; color: #e9efda; border-color: #222a1d; }
+    .ds-choice.ds-sel .ds-num { color: #e9efda; }
+    .ds-choice.ds-sel::after { content: "▶"; font-size: 0.7em; color: #c99a2e; }
+    .ds-choice.ds-ok { background: #2c6b3a; border-color: #2c6b3a; color: #f2f6e6; }
+    .ds-choice.ds-ok .ds-num { color: #cfe6c8; }
+    .ds-choice.ds-no { background: #a6301f; border-color: #a6301f; color: #fbeee8; }
+    .ds-choice.ds-no .ds-num { color: #f3cfc6; }
+    .ds-choice.ds-ok::after, .ds-choice.ds-no::after { content: none; }
+    .ds-choice:disabled { cursor: default; }
+    .ds-choice:focus-visible { outline: 2px solid #2b4e8c; outline-offset: 1px; }
+
+    .ds-feedback {
+      margin-top: clamp(4px, 1.2cqw, 7px);
+      padding-top: clamp(4px, 1.2cqw, 7px);
+      border-top: 1px dashed rgba(34, 42, 29, 0.4);
+      font-size: clamp(9px, 2.35cqw, 11.5px);
+      line-height: 1.55;
+      color: #55604a;
+      max-height: 27%;
+      overflow-y: auto;
+    }
+    .ds-feedback strong { color: #222a1d; }
+    .ds-feedback .ds-verdict { font-family: 'Silkscreen', 'Noto Sans KR', monospace; letter-spacing: 0.03em; }
+
+    .ds-bfoot {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: auto;
+      padding-top: clamp(4px, 1.2cqw, 7px);
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: clamp(7.5px, 1.85cqw, 9.5px);
+      letter-spacing: 0.03em;
+      color: #55604a;
+    }
+    .ds-chip {
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: inherit; letter-spacing: 0.03em;
+      color: #222a1d; background: transparent;
+      border: 1px solid rgba(34, 42, 29, 0.55);
+      padding: 3px 7px; cursor: pointer; white-space: nowrap;
+    }
+    .ds-chip.ds-on { background: #c99a2e; border-color: #222a1d; }
+    .ds-overlay .ds-keys { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .ds-boot {
+      position: absolute; inset: 0;
+      display: grid; place-content: center; justify-items: center; gap: 10px;
+      text-align: center;
+      background: #e9efda;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.28s ease;
+      z-index: 3;
+    }
+    .ds-boot.ds-on { opacity: 1; }
+    .ds-logo { font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: clamp(20px, 7cqw, 34px); letter-spacing: -0.04em; color: #222a1d; }
+    .ds-logo span { font-family: 'Press Start 2P', monospace; font-size: 0.62em; color: #a6301f; margin-left: 6px; vertical-align: 4px; }
+    .ds-sub { font-family: 'Silkscreen', monospace; font-size: clamp(6px, 1.6cqw, 8.5px); letter-spacing: 0.22em; color: #55604a; }
+    .ds-bar { width: min(150px, 46%); height: 7px; border: 1px solid #222a1d; padding: 1px; }
+    .ds-bar i { display: block; height: 100%; width: 0; background: #222a1d; animation: dsload 1.45s linear forwards; }
+    @keyframes dsload { to { width: 100%; } }
+    .ds-hintline { font-family: 'Silkscreen', monospace; font-size: clamp(6px, 1.5cqw, 8px); letter-spacing: 0.12em; color: #55604a; }
+
+    .ds-hinge {
+      position: relative; height: 11px; margin: 3px 4px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #d8d2c3, #b9b3a3 55%, #cfc9ba);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+    }
+    .ds-hinge::before, .ds-hinge::after {
+      content: ""; position: absolute; top: 50%; width: 20px; height: 7px; margin-top: -3.5px; border-radius: 4px;
+      background: linear-gradient(180deg, #a9a291, #8f8879);
+    }
+    .ds-hinge::before { left: 8%; }
+    .ds-hinge::after { right: 8%; }
+
+    .ds-lower {
+      display: grid;
+      grid-template-areas: "dleft screen dright";
+      grid-template-columns: 100px minmax(0, 1fr) 100px;
+      align-items: center;
+      gap: 6px;
+      padding-top: 4px;
+    }
+    .ds-slot-bottom { grid-area: screen; }
+    .ds-dpad {
+      grid-area: dleft;
+      display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+      width: 92px; height: 92px; margin: 0 auto;
+    }
+    .ds-dpad button {
+      background: linear-gradient(180deg, #3a3f49, #23262d);
+      border: 1px solid #15171c; color: #cfd3da; font-size: 9px;
+      display: grid; place-items: center; cursor: pointer; padding: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 0 #15171c;
+    }
+    .ds-dpad button:active { transform: translateY(1px); }
+    .ds-dpad button[data-dsdir="up"] { grid-area: 1 / 2 / 2 / 3; border-radius: 8px 8px 2px 2px; }
+    .ds-dpad button[data-dsdir="left"] { grid-area: 2 / 1 / 3 / 2; border-radius: 8px 2px 2px 8px; }
+    .ds-dpad button[data-dsdir="right"] { grid-area: 2 / 3 / 3 / 4; border-radius: 2px 8px 8px 2px; }
+    .ds-dpad button[data-dsdir="down"] { grid-area: 3 / 2 / 4 / 3; border-radius: 2px 2px 8px 8px; }
+    .ds-dpad-center { grid-area: 2 / 2 / 3 / 3; background: radial-gradient(circle at 50% 40%, #2f333c, #1b1d23); border: 1px solid #15171c; }
+    .ds-abxy {
+      grid-area: dright;
+      display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+      width: 96px; height: 96px;
+    }
+    .ds-abxy .ds-key {
+      width: 100%; height: 100%; border-radius: 50%;
+      border: 1px solid #14161a;
+      font-family: 'Silkscreen', monospace; font-size: 9px;
+      display: grid; place-items: center; cursor: pointer; padding: 0; color: #191c21;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25), inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 3px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.08s ease;
+    }
+    .ds-abxy .ds-key:active { transform: translateY(2px); }
+    .ds-key[data-dskey="x"] { grid-area: 1 / 2 / 2 / 3; background: linear-gradient(180deg, #9db2dd, #6f8ac4); }
+    .ds-key[data-dskey="y"] { grid-area: 2 / 1 / 3 / 2; background: linear-gradient(180deg, #a9cfa8, #7aae77); }
+    .ds-key[data-dskey="b"] { grid-area: 3 / 2 / 4 / 3; background: linear-gradient(180deg, #efd98d, #d8b64a); }
+    .ds-key[data-dskey="a"] { grid-area: 2 / 3 / 3 / 4; background: linear-gradient(180deg, #e59a8c, #c2503b); }
+
+    .ds-meta { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 10px 0 3px; }
+    .ds-pill {
+      font-family: 'Silkscreen', monospace; font-size: 8.5px; letter-spacing: 0.1em;
+      color: #4d4a40; background: linear-gradient(180deg, #d6d0c1, #bdb6a5);
+      border: 1px solid #958e7e; border-radius: 999px; padding: 4px 13px; cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 0 rgba(0, 0, 0, 0.12);
+    }
+    .ds-pill:active { transform: translateY(1px); }
+    .ds-face { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 8px 0; }
+    .ds-leds { display: flex; gap: 8px; }
+    .ds-led {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: 'Silkscreen', monospace; font-size: 8px; letter-spacing: 0.08em;
+      color: #6f6a5c; background: none; border: 0; cursor: pointer; padding: 2px;
+    }
+    .ds-led::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #9c9483; box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.5); }
+    .ds-led.ds-on::before { background: #7fd48a; box-shadow: 0 0 5px rgba(90, 220, 120, 0.8); }
+    .ds-grill { display: flex; gap: 3px; }
+    .ds-grill i { width: 3px; height: 11px; background: #b3ab99; border-radius: 2px; }
+
+    @media (max-width: 880px) {
+      .ds-lower {
+        grid-template-areas: "screen screen" "dleft dright";
+        grid-template-columns: 1fr 1fr;
+        row-gap: 6px;
+      }
+      .ds-dpad { justify-self: start; margin-left: 8px; }
+      .ds-abxy { justify-self: end; margin-right: 8px; }
+    }
+    @media (max-width: 560px) {
+      .ds-device { border-radius: 22px 22px 36px 36px; padding-inline: 7px; }
+      .ds-bezel { padding: 6px 6px 8px; }
+      .ds-dpad { width: 80px; height: 80px; }
+      .ds-abxy { width: 84px; height: 84px; }
+    }
+
   </style>
 </head>
 <body class="quiz-mode">
@@ -1104,6 +1469,7 @@
       <button class="btn btn-toggle" id="blindBtn" onclick="toggleBlindMode()" title="정답과 해설을 가려서 스스로 맞혀 보는 암기 모드입니다.">🙈 정답 가리기 (암기모드)</button>
       <button class="btn btn-pdf" onclick="window.print()" title="인쇄 창에서 'PDF로 저장'을 고르면 문제·정답·해설이 A4로 저장됩니다.">🖨️ PDF 저장 / 인쇄하기</button>
       <button class="btn" id="usageBtn" onclick="toggleUsage()" aria-controls="usageGuide" aria-expanded="false" title="이 상단바의 버튼들이 무슨 일을 하는지 쉬운 말로 설명해 줍니다.">❓ 사용법</button>
+      <button class="btn" id="dsModeBtn" onclick="dsOpen()" title="닌텐도 DS처럼 생긴 기기 화면에서 문제를 풉니다. 점수·오답 기록은 그대로 이어집니다.">🎮 닌텐도 모드</button>
     </div>
     <button class="btn toolbar-toggle" id="toolbarToggle" onclick="toggleToolbar()" title="상단바를 접거나 펼칩니다.">▲ 접기</button>
   </div>
@@ -1119,6 +1485,7 @@
       <button class="tool-btn" title="3편 보기" onclick="filterPart('part3', this)">3</button>
       <button class="tool-btn" title="전체 보기" onclick="filterPart('all', this)">ALL</button>
       <button class="tool-btn" title="암기모드 토글" onclick="toggleBlindMode()">🙈</button>
+      <button class="tool-btn" title="닌텐도 모드" onclick="dsOpen()">🎮</button>
       <button class="tool-btn" title="PDF 저장 / 인쇄" onclick="window.print()">🖨</button>
     </div>
     <div class="palette-pattern-box">
@@ -1151,6 +1518,7 @@
       <div class="ug-row"><span class="ug-btn">📄 한 문제씩</span><span>한 화면에 문제 <strong>하나만</strong> 크게 보여 줍니다. 집중해서 풀 때 좋습니다.</span></div>
       <div class="ug-row"><span class="ug-btn">◀ 이전 문제 / 다음 문제 ▶</span><span>한 문제씩 볼 때 화면 아래 막대에서 앞 문제·뒤 문제로 넘깁니다. 키보드 <strong>← →</strong> 키도 됩니다.</span></div>
       <div class="ug-row"><span class="ug-btn">⚡ 자동 넘김 · 켜짐/꺼짐</span><span>켜짐이면 정답을 맞힌 뒤 잠시 후 다음 문제로 저절로 넘어갑니다. 꺼짐(수동)이면 직접 <strong>[다음 문제 ▶]</strong>를 눌러야 넘어갑니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">🎮 닌텐도 모드</span><span>닌텐도 DS처럼 생긴 <strong>기기 화면</strong>에서 문제를 풉니다. 점수·오답 기록은 일반 화면과 똑같이 이어지고, <strong>Esc</strong>나 [✕ 일반 화면]으로 돌아옵니다.</span></div>
       <div class="ug-row"><span class="ug-btn">🌙 1-BIT 인버트</span><span>화면 색을 어둡게 바꾸는 <strong>다크 모드</strong>입니다. 밤에 눈이 편합니다.</span></div>
       <div class="ug-row"><span class="ug-btn">A− / A+</span><span>글자를 작게 / 크게 합니다.</span></div>
       <div class="ug-row"><span class="ug-btn">🔀 셔플</span><span>문제 순서를 무작위로 섞습니다.</span></div>
@@ -3061,6 +3429,98 @@
     <button class="btn" onclick="exitFocus()" title="전체 보기로">✕ 전체 보기</button>
   </div>
 
+  <!-- ============ 닌텐도 모드 (DS 기기 UI) ============ -->
+  <div class="ds-overlay no-print" id="dsOverlay" hidden>
+    <div class="ds-topbar">
+      <span class="ds-brand">NINTENDO MODE · 정비노트 DS</span>
+      <button class="btn" onclick="dsClose()" title="일반 화면으로 돌아갑니다 (Esc)">✕ 일반 화면</button>
+    </div>
+
+    <div class="ds-device">
+      <div class="ds-shelltop">
+        <span class="ds-cam" aria-hidden="true"></span>
+        <button class="ds-pwr" id="dsPowerBtn" type="button" title="부팅 화면을 다시 봅니다">POWER <i aria-hidden="true">⏻</i></button>
+      </div>
+
+      <div class="ds-slot">
+        <div class="ds-bezel">
+          <div class="ds-lcd" id="dsTop">
+            <div class="ds-status">
+              <span class="ds-tag" id="dsTag">1편</span>
+              <span class="ds-qcount" id="dsCount">Q 1 / 48</span>
+              <span class="ds-score" id="dsScore">0 / 0</span>
+            </div>
+            <div class="ds-stem" id="dsStem"></div>
+            <div class="ds-topfoot">
+              <div class="ds-segments" id="dsSegments" aria-hidden="true"></div>
+              <span class="ds-mode" id="dsModeLabel">자동 넘김 ON</span>
+            </div>
+            <div class="ds-boot" id="dsBootTop" aria-hidden="true">
+              <div class="ds-logo">정비노트<span>DS</span></div>
+              <div class="ds-sub">AUTO NETWORK NOTES</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-hinge" aria-hidden="true"></div>
+
+      <div class="ds-lower">
+        <div class="ds-dpad" role="group" aria-label="방향키">
+          <button type="button" data-dsdir="up" title="위로">▲</button>
+          <button type="button" data-dsdir="left" title="이전 문제">◀</button>
+          <span class="ds-dpad-center" aria-hidden="true"></span>
+          <button type="button" data-dsdir="right" title="다음 문제">▶</button>
+          <button type="button" data-dsdir="down" title="아래로">▼</button>
+        </div>
+
+        <div class="ds-slot ds-slot-bottom">
+          <div class="ds-bezel">
+            <div class="ds-lcd" id="dsBottom">
+              <div class="ds-bhead">
+                <span class="ds-prompt" id="dsPrompt">보기를 고르세요</span>
+                <span class="ds-hint" id="dsHint">A 확정</span>
+              </div>
+              <div class="ds-choices" id="dsChoices"></div>
+              <div class="ds-feedback" id="dsFeedback" hidden aria-live="polite"></div>
+              <div class="ds-bfoot">
+                <button class="ds-chip ds-on" id="dsAutoBtn" type="button" title="자동 넘김 켜기/끄기 (Select)">자동 넘김 ON</button>
+                <span class="ds-keys" id="dsKeys">↑↓ 이동 · Enter 확정</span>
+              </div>
+              <div class="ds-boot" id="dsBootBottom" aria-hidden="true">
+                <div class="ds-sub">SYSTEM CHECK</div>
+                <div class="ds-bar"><i></i></div>
+                <div class="ds-hintline">LOADING QUIZ DATA</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-abxy" role="group" aria-label="버튼">
+          <button type="button" class="ds-key" data-dskey="x" title="자동 넘김">X</button>
+          <button type="button" class="ds-key" data-dskey="y" title="소리 켜기/끄기">Y</button>
+          <button type="button" class="ds-key" data-dskey="b" title="이전 문제">B</button>
+          <button type="button" class="ds-key" data-dskey="a" title="확정">A</button>
+        </div>
+      </div>
+
+      <div class="ds-meta">
+        <button type="button" class="ds-pill" data-dskey="select" title="자동 넘김 켜기/끄기 (S)">SELECT</button>
+        <button type="button" class="ds-pill" data-dskey="start" title="다음 문제">START</button>
+      </div>
+
+      <div class="ds-face">
+        <div class="ds-leds">
+          <button type="button" class="ds-led ds-on" id="dsSoundBtn" title="소리 켜기/끄기 (M)">SOUND</button>
+          <button type="button" class="ds-led ds-on" id="dsLcdBtn" title="액정 필터 켜기/끄기">LCD</button>
+        </div>
+        <div class="ds-grill" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     let currentPart = 'all';
 
@@ -3584,6 +4044,312 @@
         renderFocus(false);
       }
     }
+
+    /* ============================================================
+       닌텐도 모드 — 현재 사이트의 문제 DOM을 그대로 읽어 기기 화면에 표시
+       채점은 기존 choose()를 호출하므로 점수·오답노트·복습 기록이 그대로 쌓인다.
+       ============================================================ */
+    let dsState = { i: 0, sel: 0, list: [], auto: true, sound: true, lcd: true, timer: null, booting: false, prevNotes: false, prevRecall: false };
+
+    function dsEl(id) { return document.getElementById(id); }
+
+    function dsOpen() {
+      if (document.body.classList.contains('ds-mode')) return;
+      if (document.body.classList.contains('focus-mode')) exitFocus();
+      dsState.prevNotes = document.body.classList.contains('notes-mode');
+      dsState.prevRecall = document.body.classList.contains('recall-mode');
+      if (dsState.prevNotes) toggleMode();
+      if (document.body.classList.contains('recall-mode')) toggleRecall();
+      dsBuildList();
+      if (!dsState.list.length) dsBuildList(true);
+      const first = dsState.list.findIndex(q => q.dataset.answered === '0');
+      dsState.i = first >= 0 ? first : 0;
+      dsState.sel = 0;
+      document.body.classList.add('ds-mode');
+      dsEl('dsOverlay').hidden = false;
+      dsRender();
+      dsBoot(true);
+    }
+
+    function dsClose() {
+      clearTimeout(dsState.timer);
+      document.body.classList.remove('ds-mode');
+      dsEl('dsOverlay').hidden = true;
+      dsEl('dsBootTop').classList.remove('ds-on');
+      dsEl('dsBootBottom').classList.remove('ds-on');
+      dsState.booting = false;
+      if (dsState.prevRecall && !document.body.classList.contains('recall-mode')) toggleRecall();
+      if (dsState.prevNotes) { dsState.prevNotes = false; toggleMode(); }
+      dsState.prevRecall = false;
+    }
+
+    function dsBuildList(forceAll) {
+      const all = [...document.querySelectorAll('.quiz-q')];
+      dsState.list = forceAll ? all : all.filter(q => q.getClientRects().length > 0);
+    }
+
+    function dsEsc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function dsSqueeze(s, n) {
+      return String(s || '').replace(/\s+/g, ' ').trim().slice(0, n);
+    }
+
+    function dsRender() {
+      const q = dsState.list[dsState.i];
+      if (!q) return;
+      const card = q.closest('.q-card');
+      const qid = q.dataset.qid;
+      const answered = q.dataset.answered === '1';
+      const result = q.dataset.result;
+      const chosen = (quizState.results[qid] || {}).c;
+      const correct = q.dataset.correct;
+
+      const numEl = card && card.querySelector('.q-num');
+      const topicEl = card && card.querySelector('.q-tag');
+      const topic = topicEl ? topicEl.textContent.trim() : '';
+      dsEl('dsTag').textContent = numEl ? numEl.textContent.trim() : '문제';
+      dsEl('dsCount').textContent = 'Q ' + (dsState.i + 1) + ' / ' + dsState.list.length;
+
+      const done = dsState.list.filter(x => x.dataset.answered === '1').length;
+      const ok = dsState.list.filter(x => x.dataset.result === 'ok').length;
+      dsEl('dsScore').textContent = ok + ' / ' + done;
+
+      let stem = '';
+      const stemEl = q.querySelector('.q-stem');
+      if (stemEl) {
+        const copy = stemEl.cloneNode(true);
+        copy.querySelectorAll('.lvl-chip').forEach(n => n.remove());
+        stem = copy.textContent.replace(/\s+/g, ' ').trim().replace(/^문제\s*\d+\s*\]\s*/, '');
+      }
+      dsEl('dsStem').innerHTML = '<div><span class="ds-qno">' + dsEsc(topic || (numEl ? numEl.textContent.trim() : '문제')) + '</span>' + dsEsc(stem) + '</div>';
+
+      const segBox = dsEl('dsSegments');
+      segBox.innerHTML = '';
+      dsState.list.forEach((item, idx) => {
+        const s = document.createElement('span');
+        if (item.dataset.answered === '1') s.className = item.dataset.result === 'ok' ? 'ok' : 'no';
+        if (idx === dsState.i) s.classList.add('now');
+        segBox.appendChild(s);
+      });
+
+      const box = dsEl('dsChoices');
+      box.innerHTML = '';
+      q.querySelectorAll('.choice-btn').forEach((btn, idx) => {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'ds-choice';
+        if (!answered && idx === dsState.sel) el.classList.add('ds-sel');
+        if (answered) {
+          if (btn.dataset.c === correct) el.classList.add('ds-ok');
+          else if (btn.dataset.c === chosen && result === 'no') el.classList.add('ds-no');
+          el.disabled = true;
+        }
+        const numEl2 = btn.querySelector('.opt-num');
+        const txtEl = btn.querySelector('.opt-text');
+        el.innerHTML = '<span class="ds-num">' + dsEsc(numEl2 ? numEl2.textContent : '') + '</span><span class="ds-txt">' + dsEsc(txtEl ? txtEl.textContent : btn.textContent) + '</span>';
+        el.addEventListener('click', () => dsPick(idx));
+        box.appendChild(el);
+      });
+
+      dsEl('dsPrompt').textContent = answered ? (result === 'ok' ? '정답입니다' : '오답입니다') : '보기를 고르세요';
+      dsEl('dsPrompt').className = 'ds-prompt' + (answered ? (result === 'ok' ? ' ok' : ' no') : '');
+
+      const fb = dsEl('dsFeedback');
+      if (answered) {
+        fb.hidden = false;
+        const ansEl = q.querySelector('.answer-text');
+        const answerText = ansEl ? ansEl.textContent.trim() : '';
+        let exp = '';
+        if (card) {
+          const ex = card.querySelector('.explanation');
+          if (ex && ex.textContent.trim()) exp = dsSqueeze(ex.textContent, 200);
+          else {
+            const tip = card.querySelector('.tip-box');
+            if (tip) exp = dsSqueeze(tip.textContent, 160);
+          }
+        }
+        let note = '';
+        if (result !== 'ok') {
+          const wn = q.querySelector('.wrong-note');
+          if (wn && wn.textContent.trim()) note = dsSqueeze(wn.textContent, 90).replace(/^✗\s*왜\s*틀렸을까\?\s*/, '');
+        }
+        fb.innerHTML = '<span class="ds-verdict"><strong>' + (result === 'ok' ? '✓ 정답' : '✕ 오답') + '</strong> — 정답: ' +
+          dsEsc(answerText) + '</span>' + (note ? '<br>' + dsEsc(note) : '') + (exp ? '<br>' + dsEsc(exp) : '');
+      } else {
+        fb.hidden = true;
+        fb.innerHTML = '';
+      }
+
+      dsEl('dsHint').textContent = answered ? (dsState.auto ? '잠시 후 다음' : 'START 다음') : 'A 확정';
+      dsEl('dsKeys').textContent = answered ? '← → 문제 이동 · START 다음' : '↑↓ 이동 · Enter 확정';
+      dsEl('dsModeLabel').textContent = dsState.auto ? '자동 넘김 ON' : '자동 넘김 OFF';
+      const ab = dsEl('dsAutoBtn');
+      ab.textContent = dsState.auto ? '자동 넘김 ON' : '자동 넘김 OFF';
+      ab.classList.toggle('ds-on', dsState.auto);
+    }
+
+    function dsMove(delta) {
+      const q = dsState.list[dsState.i];
+      if (!q || q.dataset.answered === '1') return;
+      const n = q.querySelectorAll('.choice-btn').length || 4;
+      dsState.sel = (dsState.sel + delta + n) % n;
+      dsSfx.move();
+      dsRender();
+    }
+
+    function dsPick(idx) {
+      const q = dsState.list[dsState.i];
+      if (!q || q.dataset.answered === '1') return;
+      const btn = q.querySelectorAll('.choice-btn')[idx];
+      if (!btn) return;
+      dsState.sel = idx;
+      dsSfx.pick();
+      btn.click();                 // 기존 채점 로직(점수·오답노트·복습)을 그대로 사용
+      if (q.dataset.result === 'ok') dsSfx.ok(); else dsSfx.no();
+      dsRender();
+      if (q.dataset.result === 'ok' && dsState.auto) {
+        const at = dsState.i;
+        clearTimeout(dsState.timer);
+        dsState.timer = setTimeout(() => { if (dsState.i === at) dsGo(1); }, 1600);
+      }
+    }
+
+    function dsGo(delta) {
+      if (!dsState.list.length) return;
+      clearTimeout(dsState.timer);
+      dsState.i = (dsState.i + delta + dsState.list.length) % dsState.list.length;
+      dsState.sel = 0;
+      dsSfx.move();
+      dsRender();
+    }
+
+    function dsToggleAuto() {
+      dsState.auto = !dsState.auto;
+      dsSfx.toggle();
+      dsRender();
+    }
+
+    function dsToggleSound() {
+      dsState.sound = !dsState.sound;
+      dsEl('dsSoundBtn').classList.toggle('ds-on', dsState.sound);
+      if (dsState.sound) dsSfx.toggle();
+    }
+
+    function dsToggleLcd() {
+      dsState.lcd = !dsState.lcd;
+      dsEl('dsLcdBtn').classList.toggle('ds-on', dsState.lcd);
+      dsEl('dsTop').classList.toggle('ds-flat', !dsState.lcd);
+      dsEl('dsBottom').classList.toggle('ds-flat', !dsState.lcd);
+      dsSfx.toggle();
+    }
+
+    function dsBoot(withSound) {
+      if (dsState.booting) return;
+      if (!document.body.classList.contains('ds-mode')) return;
+      dsState.booting = true;
+      dsEl('dsBootTop').classList.add('ds-on');
+      dsEl('dsBootBottom').classList.add('ds-on');
+      if (withSound) dsSfx.boot();
+      setTimeout(() => {
+        dsEl('dsBootTop').classList.remove('ds-on');
+        dsEl('dsBootBottom').classList.remove('ds-on');
+        dsState.booting = false;
+      }, 1550);
+    }
+
+    /* --- 닌텐도 모드 사운드 (직접 합성) --- */
+    let dsCtx = null;
+    function dsAudio() {
+      if (!dsCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        dsCtx = new AC();
+      }
+      if (dsCtx.state === 'suspended') dsCtx.resume();
+      return dsCtx;
+    }
+    function dsBeep(freq, dur, type, vol, delay) {
+      if (!dsState.sound) return;
+      const a = dsAudio();
+      if (!a) return;
+      const t0 = a.currentTime + (delay || 0);
+      const o = a.createOscillator();
+      const g = a.createGain();
+      o.type = type || 'square';
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(vol || 0.035, t0 + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g);
+      g.connect(a.destination);
+      o.start(t0);
+      o.stop(t0 + dur + 0.03);
+    }
+    const dsSfx = {
+      move: () => dsBeep(520, 0.035, 'square', 0.02),
+      pick: () => dsBeep(720, 0.05, 'square', 0.03),
+      ok: () => { dsBeep(660, 0.08, 'square', 0.035); dsBeep(990, 0.12, 'square', 0.03, 0.09); },
+      no: () => { dsBeep(180, 0.18, 'sawtooth', 0.04); dsBeep(120, 0.22, 'sawtooth', 0.03, 0.12); },
+      toggle: () => dsBeep(420, 0.04, 'square', 0.025),
+      boot: () => { dsBeep(523, 0.09, 'square', 0.025); dsBeep(659, 0.09, 'square', 0.025, 0.12); dsBeep(784, 0.14, 'square', 0.025, 0.24); }
+    };
+
+    /* --- 닌텐도 모드 입력 --- */
+    document.querySelectorAll('[data-dsdir]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dir = btn.dataset.dsdir;
+        if (dir === 'up') dsMove(-1);
+        else if (dir === 'down') dsMove(1);
+        else if (dir === 'left') dsGo(-1);
+        else dsGo(1);
+      });
+    });
+
+    document.querySelectorAll('[data-dskey]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.dskey;
+        if (k === 'a') {
+          const q = dsState.list[dsState.i];
+          if (q && q.dataset.answered === '0') dsPick(dsState.sel);
+          else if (!dsState.auto) dsGo(1);
+        }
+        else if (k === 'b') dsGo(-1);
+        else if (k === 'x') dsToggleAuto();
+        else if (k === 'y') dsToggleSound();
+        else if (k === 'start') dsGo(1);
+        else if (k === 'select') dsToggleAuto();
+      });
+    });
+
+    dsEl('dsAutoBtn').addEventListener('click', dsToggleAuto);
+    dsEl('dsSoundBtn').addEventListener('click', dsToggleSound);
+    dsEl('dsLcdBtn').addEventListener('click', dsToggleLcd);
+    dsEl('dsPowerBtn').addEventListener('click', () => dsBoot(true));
+
+    document.addEventListener('keydown', function (e) {
+      if (!document.body.classList.contains('ds-mode')) return;
+      const t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      const k = e.key;
+      if (k === 'Escape') { e.preventDefault(); dsClose(); return; }
+      const map = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', ' ', 's', 'S', 'm', 'M', 'b', 'B'];
+      if (!map.includes(k)) return;
+      e.preventDefault();
+      if (k === 'ArrowUp') dsMove(-1);
+      else if (k === 'ArrowDown') dsMove(1);
+      else if (k === 'ArrowLeft') dsGo(-1);
+      else if (k === 'ArrowRight') dsGo(1);
+      else if (k === 'Enter' || k === ' ') {
+        const q = dsState.list[dsState.i];
+        if (q && q.dataset.answered === '0') dsPick(dsState.sel);
+        else if (!dsState.auto) dsGo(1);
+      }
+      else if (k === 's' || k === 'S') dsToggleAuto();
+      else if (k === 'm' || k === 'M') dsToggleSound();
+      else if (k === 'b' || k === 'B') dsGo(-1);
+    });
 
     loadQuiz();
     restoreQuiz();
