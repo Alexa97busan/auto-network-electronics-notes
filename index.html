@@ -902,6 +902,77 @@
     body.recall-mode .quiz-q.recall-revealed .recall-reveal-btn { display: none; }
     body.recall-mode .quiz-q.recall-revealed .quiz-answer { display: block; }
 
+    /* ============ 한 문제씩 보기 (포커스 모드) ============ */
+    body.focus-mode .tool-palette,
+    body.focus-mode .doc-header,
+    body.focus-mode .part-header,
+    body.focus-mode .pdf-guide-banner,
+    body.focus-mode .triband-footer { display: none !important; }
+    body.focus-mode .document-wrapper { padding-top: 44px; padding-bottom: 96px; }
+    body.focus-mode .q-card { display: none !important; }
+    body.focus-mode .q-card.focus-active { display: block !important; margin-bottom: 0; transform: none; box-shadow: var(--shadow-layer-2); }
+    body.focus-mode .q-card.focus-active .quiz-q { display: none !important; }
+    body.focus-mode .q-card.focus-active .quiz-q.focus-current {
+      display: block !important;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      border: none;
+    }
+    body.focus-mode .q-card.focus-active .q-figure,
+    body.focus-mode .q-card.focus-active .diagram-box,
+    body.focus-mode .q-card.focus-active .tip-box,
+    body.focus-mode .q-card.focus-active .explanation { display: none !important; }
+    body.focus-mode .q-card.focus-active.show-detail .q-figure,
+    body.focus-mode .q-card.focus-active.show-detail .diagram-box,
+    body.focus-mode .q-card.focus-active.show-detail .tip-box,
+    body.focus-mode .q-card.focus-active.show-detail .explanation { display: block !important; }
+    body.focus-mode .q-card.focus-active.show-detail .explanation { margin-top: 14px; }
+    body.focus-mode .q-card.focus-active .q-stem { font-size: calc(15.5px * var(--fs-scale)); }
+
+    .focus-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(10px);
+      border-top: 1.5px solid var(--ink-black);
+      box-shadow: 0 -6px 20px rgba(13, 14, 18, 0.12);
+      padding: 10px 16px;
+    }
+    body.focus-mode .focus-bar { display: flex; }
+    body.dark .focus-bar { background: rgba(23, 26, 33, 0.93); }
+    .focus-progress {
+      font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: var(--grad-ink);
+      color: var(--gold-sovereign);
+      padding: 6px 12px;
+      border: 1.5px solid var(--ink-black);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+    }
+    .focus-label {
+      font-family: 'JetBrains Mono', 'Noto Sans KR', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    @media (max-width: 620px) {
+      .focus-bar { gap: 6px; padding: 8px 10px; }
+      .focus-bar .btn { font-size: 10px; padding: 6px 8px; }
+      .focus-label { display: none; }
+    }
+
     /* ============ 가독성 & 상단바 접기 ============ */
     :root { --fs-scale: 1; }
     body { font-size: 15px; line-height: 1.75; letter-spacing: 0.012em; }
@@ -948,6 +1019,7 @@
       <button class="btn" id="fsMinusBtn" onclick="setFs(-0.1)">A−</button>
       <button class="btn" id="fsPlusBtn" onclick="setFs(0.1)">A+</button>
       <button class="btn" id="recallBtn" onclick="toggleRecall()">✍️ 주관식 모드</button>
+      <button class="btn" id="focusBtn" onclick="toggleFocus()">📄 한 문제씩</button>
 
       <button class="btn btn-nav active" onclick="filterPart('all', this)">전체 보기</button>
       <button class="btn btn-nav" onclick="filterPart('part1', this)">1편 네트워크 기초 (1~25)</button>
@@ -2863,11 +2935,20 @@
     </div>
   </footer>
 
+  <div class="focus-bar no-print" id="focusBar">
+    <button class="btn" onclick="focusPrev()" title="이전 (←)">◀ 이전</button>
+    <span class="focus-label" id="focusLabel"></span>
+    <span class="focus-progress" id="focusProgress">1 / 48</span>
+    <button class="btn" onclick="focusNext()" title="다음 (→)">다음 ▶</button>
+    <button class="btn" onclick="exitFocus()" title="전체 보기로">✕ 전체 보기</button>
+  </div>
+
   <script>
     let currentPart = 'all';
 
     function filterPart(part, btnElement) {
       if (document.body.classList.contains('wrong-mode') || document.body.classList.contains('review-mode')) exitPending();
+      if (document.body.classList.contains('focus-mode')) exitFocus();
       currentPart = part;
       document.querySelectorAll('.btn-nav').forEach(btn => btn.classList.remove('active'));
       btnElement.classList.add('active');
@@ -2884,6 +2965,7 @@
     }
 
     function filterSearch() {
+      if (document.body.classList.contains('focus-mode')) exitFocus();
       const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
       const cards = document.querySelectorAll('.q-card');
 
@@ -2921,7 +3003,7 @@
 
     /* ---------- 객관식 퀴즈 로직 ---------- */
     const QUIZ_NUM = ['①','②','③','④'];
-    let quizState = { mode: 'quiz', dark: false, shuffle: true, results: {}, retry: [], toolbarClosed: false, fs: 1, recall: false, srs: {}, pending: [], pendingMode: null };
+    let quizState = { mode: 'quiz', dark: false, shuffle: true, results: {}, retry: [], toolbarClosed: false, fs: 1, recall: false, srs: {}, pending: [], pendingMode: null, focus: false, focusIdx: 0 };
 
     function saveQuiz() {
       try { localStorage.setItem('anq-state-v1', JSON.stringify(quizState)); } catch (e) {}
@@ -2995,7 +3077,96 @@
       updateWrongBtn();
       updateReviewBtn();
       saveQuiz();
+      if (document.body.classList.contains('focus-mode')) {
+        card.classList.add('show-detail');
+        if (q.dataset.result === 'ok') {
+          setTimeout(() => {
+            if (document.body.classList.contains('focus-mode') && focusList[focusIdx] === q) focusNext();
+          }, 1200);
+        }
+      }
     }
+
+    /* ---------- 한 문제씩 보기 (포커스 모드) ---------- */
+    let focusList = [];
+    let focusIdx = 0;
+
+    function buildFocusList() {
+      focusList = [...document.querySelectorAll('.quiz-q')];
+    }
+    function renderFocus(scroll) {
+      document.querySelectorAll('.q-card').forEach(c => c.classList.remove('focus-active', 'show-detail'));
+      focusList.forEach(q => q.classList.remove('focus-current'));
+      const q = focusList[focusIdx];
+      if (!q) return;
+      const card = q.closest('.q-card');
+      card.classList.add('focus-active');
+      q.classList.add('focus-current');
+      if (q.dataset.answered === '1') card.classList.add('show-detail');
+      const prog = document.getElementById('focusProgress');
+      if (prog) prog.textContent = (focusIdx + 1) + ' / ' + focusList.length;
+      const lab = document.getElementById('focusLabel');
+      if (lab) lab.textContent = (card.querySelector('.q-num') || {}).textContent || '';
+      quizState.focusIdx = focusIdx;
+      saveQuiz();
+      if (scroll !== false) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function toggleFocus() {
+      if (document.body.classList.contains('focus-mode')) { exitFocus(); return; }
+      if (document.body.classList.contains('wrong-mode') || document.body.classList.contains('review-mode')) exitPending();
+      buildFocusList();
+      const cur = [...document.querySelectorAll('.quiz-q')].findIndex(q => q.dataset.answered === '0');
+      focusIdx = Math.max(0, Math.min(focusList.length - 1, quizState.focusIdx || 0));
+      if (cur > 0) focusIdx = cur;
+      document.body.classList.add('focus-mode');
+      quizState.focus = true;
+      const b = document.getElementById('focusBtn');
+      if (b) b.classList.add('active');
+      renderFocus();
+    }
+    function exitFocus() {
+      document.body.classList.remove('focus-mode');
+      quizState.focus = false;
+      const b = document.getElementById('focusBtn');
+      if (b) b.classList.remove('active');
+      document.querySelectorAll('.q-card').forEach(c => {
+        c.classList.remove('focus-active', 'show-detail');
+        if (document.body.classList.contains('wrong-mode') || document.body.classList.contains('review-mode')) {
+          const has = quizState.pending.some(qid => c.querySelector('.quiz-q[data-qid="' + qid + '"]'));
+          if (has) c.classList.remove('hidden-card');
+          else c.classList.add('hidden-card');
+        }
+      });
+      saveQuiz();
+    }
+    function focusNext() {
+      if (!focusList.length) buildFocusList();
+      if (focusIdx >= focusList.length - 1) { focusIdx = 0; } else { focusIdx++; }
+      renderFocus();
+    }
+    function focusPrev() {
+      if (!focusList.length) buildFocusList();
+      if (focusIdx <= 0) { focusIdx = focusList.length - 1; } else { focusIdx--; }
+      renderFocus();
+    }
+    function focusGoto(q) {
+      const i = focusList.indexOf(q);
+      if (i >= 0) { focusIdx = i; renderFocus(false); }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (!document.body.classList.contains('focus-mode')) return;
+      const t = e.target;
+      if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT' || t.isContentEditable)) return;
+      const q = focusList[focusIdx];
+      if (e.key === 'ArrowRight') { e.preventDefault(); focusNext(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); focusPrev(); }
+      else if (/^[1-4]$/.test(e.key) && q && q.dataset.answered === '0' && !document.body.classList.contains('recall-mode')) {
+        const btns = [...q.querySelectorAll('.choice-btn')];
+        const b = btns[parseInt(e.key, 10) - 1];
+        if (b) { e.preventDefault(); b.click(); }
+      }
+    });
 
     function choose(btn) {
       const q = btn.closest('.quiz-q');
@@ -3257,6 +3428,14 @@
       updateWrongBtn();
       updateLvlChips();
       updateReviewBtn();
+      if (quizState.focus) {
+        buildFocusList();
+        focusIdx = Math.max(0, Math.min(focusList.length - 1, quizState.focusIdx || 0));
+        document.body.classList.add('focus-mode');
+        const fb = document.getElementById('focusBtn');
+        if (fb) fb.classList.add('active');
+        renderFocus(false);
+      }
     }
 
     loadQuiz();
