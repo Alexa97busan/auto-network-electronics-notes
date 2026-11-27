@@ -852,6 +852,32 @@
     body.dark .wrong-note { color: #E88A8F; background: rgba(158, 11, 15, 0.16); }
     body.dark.notes-mode .choice-btn.correct-option::after { color: #E05A60; }
 
+    /* ============ 가독성 & 상단바 접기 ============ */
+    :root { --fs-scale: 1; }
+    body { font-size: 15px; line-height: 1.75; letter-spacing: 0.012em; }
+    .q-stem { font-size: calc(14.5px * var(--fs-scale)); line-height: 1.6; }
+    .q-desc { font-size: calc(13.5px * var(--fs-scale)); line-height: 1.65; }
+    .choice-btn { font-size: calc(14px * var(--fs-scale)); padding: 10px 14px; line-height: 1.55; }
+    .quiz-answer { font-size: calc(14px * var(--fs-scale)); }
+    .explanation { font-size: calc(14px * var(--fs-scale)); line-height: 1.75; }
+    .explanation li { margin-bottom: 5px; }
+    .tip-box { font-size: calc(13.3px * var(--fs-scale)); line-height: 1.65; }
+    .wrong-note { font-size: calc(13px * var(--fs-scale)); }
+    .q-stem, .q-desc, .explanation, .tip-box, .quiz-answer, .wrong-note {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .explanation p, .q-stem, .q-desc { text-wrap: pretty; }
+    .choice-btn:focus-visible, .btn:focus-visible {
+      outline: 2px solid var(--cobalt-diagonal);
+      outline-offset: 2px;
+    }
+    /* 상단바 접기 */
+    body.toolbar-closed .toolbar-controls { display: none !important; }
+    body.toolbar-closed .toolbar { padding: 7px 16px; }
+    body.toolbar-closed .toolbar-title { font-size: 12px; }
+    body.toolbar-closed .toolbar-toggle { font-size: 10px; }
+
   </style>
 </head>
 <body class="quiz-mode">
@@ -869,6 +895,8 @@
       <button class="btn" id="modeBtn" onclick="toggleMode()">📖 정리노트 보기</button>
       <button class="btn" id="shuffleBtn" onclick="toggleShuffle()">🔀 셔플</button>
       <button class="btn" id="darkBtn" onclick="toggleDark()">🌙 1-BIT 인버트</button>
+      <button class="btn" id="fsMinusBtn" onclick="setFs(-0.1)">A−</button>
+      <button class="btn" id="fsPlusBtn" onclick="setFs(0.1)">A+</button>
 
       <button class="btn btn-nav active" onclick="filterPart('all', this)">전체 보기</button>
       <button class="btn btn-nav" onclick="filterPart('part1', this)">1편 네트워크 기초 (1~25)</button>
@@ -878,6 +906,7 @@
       <button class="btn btn-toggle" id="blindBtn" onclick="toggleBlindMode()">🙈 정답 가리기 (암기모드)</button>
       <button class="btn btn-pdf" onclick="window.print()">🖨️ PDF 저장 / 인쇄하기</button>
     </div>
+    <button class="btn toolbar-toggle" id="toolbarToggle" onclick="toggleToolbar()" title="상단바 접기/펼치기">▲ 접기</button>
   </div>
 
   <!-- 좌측 플로팅 툴 팔레트 (Layer 3) -->
@@ -2452,7 +2481,7 @@
 
     /* ---------- 객관식 퀴즈 로직 ---------- */
     const QUIZ_NUM = ['①','②','③','④'];
-    let quizState = { mode: 'quiz', dark: false, shuffle: true, results: {}, retry: [] };
+    let quizState = { mode: 'quiz', dark: false, shuffle: true, results: {}, retry: [], toolbarClosed: false, fs: 1 };
 
     function saveQuiz() {
       try { localStorage.setItem('anq-state-v1', JSON.stringify(quizState)); } catch (e) {}
@@ -2640,6 +2669,28 @@
       saveQuiz();
     }
 
+    /* ---------- 상단바 접기 & 글자 크기 ---------- */
+    function toggleToolbar() {
+      quizState.toolbarClosed = !quizState.toolbarClosed;
+      document.body.classList.toggle('toolbar-closed', quizState.toolbarClosed);
+      const b = document.getElementById('toolbarToggle');
+      if (b) b.textContent = quizState.toolbarClosed ? '▼ 펼치기' : '▲ 접기';
+      saveQuiz();
+    }
+    function applyFs() {
+      const f = quizState.fs || 1;
+      document.documentElement.style.setProperty('--fs-scale', f);
+      const minus = document.getElementById('fsMinusBtn');
+      const plus = document.getElementById('fsPlusBtn');
+      if (minus) minus.disabled = f <= 0.8;
+      if (plus) plus.disabled = f >= 1.4;
+    }
+    function setFs(delta) {
+      quizState.fs = Math.min(1.4, Math.max(0.8, Math.round(((quizState.fs || 1) + delta) * 10) / 10));
+      applyFs();
+      saveQuiz();
+    }
+
     function restoreQuiz() {
       if (quizState.mode === 'notes') {
         document.body.classList.remove('quiz-mode');
@@ -2653,6 +2704,10 @@
       const sb = document.getElementById('shuffleBtn');
       if (sb) sb.classList.toggle('active', !!quizState.shuffle);
       if (quizState.shuffle) shuffleAllUnanswered();
+      document.body.classList.toggle('toolbar-closed', !!quizState.toolbarClosed);
+      const tb = document.getElementById('toolbarToggle');
+      if (tb) tb.textContent = quizState.toolbarClosed ? '▼ 펼치기' : '▲ 접기';
+      applyFs();
       document.querySelectorAll('.quiz-q').forEach(q => {
         const s = quizState.results[q.dataset.qid];
         if (!s) return;
