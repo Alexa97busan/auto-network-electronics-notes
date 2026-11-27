@@ -1251,7 +1251,7 @@
     .ds-segments span.ok { background: #2c6b3a; }
     .ds-segments span.no { background: #a6301f; }
     .ds-segments span.now { outline: 1.5px solid #222a1d; outline-offset: 1px; }
-    .ds-mode { font-family: 'Silkscreen', monospace; font-size: clamp(7px, 1.7cqw, 9px); color: #55604a; white-space: nowrap; }
+    .ds-modelabel { font-family: 'Silkscreen', monospace; font-size: clamp(7px, 1.7cqw, 9px); color: #55604a; white-space: nowrap; }
 
     .ds-bhead {
       display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
@@ -1301,8 +1301,15 @@
       font-size: clamp(9px, 2.35cqw, 11.5px);
       line-height: 1.55;
       color: #55604a;
-      max-height: 27%;
+      max-height: 30%;
+      overflow-x: hidden;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(34, 42, 29, 0.5) transparent;
     }
     .ds-feedback strong { color: #222a1d; }
     .ds-feedback .ds-verdict { font-family: 'Silkscreen', 'Noto Sans KR', monospace; letter-spacing: 0.03em; }
@@ -3453,7 +3460,7 @@
             <div class="ds-stem" id="dsStem"></div>
             <div class="ds-topfoot">
               <div class="ds-segments" id="dsSegments" aria-hidden="true"></div>
-              <span class="ds-mode" id="dsModeLabel">자동 넘김 ON</span>
+              <span class="ds-modelabel" id="dsModeLabel">자동 넘김 ON</span>
             </div>
             <div class="ds-boot" id="dsBootTop" aria-hidden="true">
               <div class="ds-logo">정비노트<span>DS</span></div>
@@ -4164,7 +4171,7 @@
         let exp = '';
         if (card) {
           const ex = card.querySelector('.explanation');
-          if (ex && ex.textContent.trim()) exp = dsSqueeze(ex.textContent, 200);
+          if (ex && ex.textContent.trim()) exp = dsSqueeze(ex.textContent, 200).replace(/^•?\s*해설 및 원리:\s*/, '');
           else {
             const tip = card.querySelector('.tip-box');
             if (tip) exp = dsSqueeze(tip.textContent, 160);
