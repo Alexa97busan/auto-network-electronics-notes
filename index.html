@@ -209,6 +209,71 @@
     .pdf-guide-banner:hover { transform: translateY(-2px); box-shadow: var(--shadow-layer-2); }
     .pdf-guide-banner strong { color: var(--cobalt-diagonal); }
 
+    /* ============ 상단바 사용법 안내 (쉬운 설명) ============ */
+    .usage-guide {
+      position: relative;
+      z-index: 1;
+      max-width: 940px;
+      margin: 10px auto 0;
+      background: var(--bg-pure);
+      border: 1.5px solid var(--ink-black);
+      box-shadow: var(--shadow-layer-2);
+      padding: 16px 20px 12px;
+      font-size: 12.5px;
+      color: var(--ink-black);
+    }
+    .usage-guide[hidden] { display: none; }
+    .usage-guide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--ink-black);
+    }
+    .usage-guide-head strong {
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      color: var(--cobalt-diagonal);
+    }
+    .ug-group { padding: 8px 0; border-bottom: 1px dashed rgba(13, 14, 18, 0.18); }
+    .ug-group:last-child { border-bottom: none; padding-bottom: 2px; }
+    .ug-title {
+      font-family: 'Oswald', 'Noto Sans KR', sans-serif;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      color: var(--crimson-sobr);
+      border-left: 3px solid var(--gold-sovereign);
+      padding-left: 8px;
+      margin-bottom: 5px;
+    }
+    .ug-row {
+      display: grid;
+      grid-template-columns: 196px 1fr;
+      column-gap: 12px;
+      align-items: baseline;
+      padding: 3px 0;
+      line-height: 1.55;
+    }
+    .ug-btn {
+      justify-self: start;
+      max-width: 100%;
+      font-family: 'JetBrains Mono', 'Noto Sans KR', monospace;
+      font-size: 10.5px;
+      line-height: 1.4;
+      color: var(--cobalt-diagonal);
+      background: #F7F8FC;
+      border: 1px solid rgba(13, 14, 18, 0.25);
+      padding: 1px 6px;
+      white-space: normal;
+    }
+    @media (max-width: 640px) {
+      .ug-row { grid-template-columns: 1fr; row-gap: 1px; padding: 5px 0; }
+    }
+
     /* ============ Layer 2: 메인 윈도우 ============ */
     .document-wrapper {
       position: relative;
@@ -853,6 +918,12 @@
     body.dark .diagram-box svg { filter: invert(1) hue-rotate(180deg); }
     body.dark .wrong-note { color: #E88A8F; background: rgba(158, 11, 15, 0.16); }
     body.dark.notes-mode .choice-btn.correct-option::after { color: #E05A60; }
+    body.dark .usage-guide { background: #1A1D25; }
+    body.dark .usage-guide-head { border-bottom-color: rgba(232, 234, 242, 0.45); }
+    body.dark .usage-guide-head strong { color: #7FB3E8; }
+    body.dark .ug-group { border-bottom-color: rgba(232, 234, 242, 0.16); }
+    body.dark .ug-title { color: #E05A60; }
+    body.dark .ug-btn { color: #7FB3E8; background: #232733; border-color: rgba(232, 234, 242, 0.3); }
 
     /* ============ 암기 레벨 칩 & 주관식 능동회상 ============ */
     .lvl-chip {
@@ -907,6 +978,7 @@
     body.focus-mode .doc-header,
     body.focus-mode .part-header,
     body.focus-mode .pdf-guide-banner,
+    body.focus-mode .usage-guide,
     body.focus-mode .triband-footer { display: none !important; }
     body.focus-mode .document-wrapper { padding-top: 44px; padding-bottom: 96px; }
     body.focus-mode .q-card { display: none !important; }
@@ -967,6 +1039,8 @@
       color: var(--ink-muted);
       white-space: nowrap;
     }
+    .btn-toggle.auto-on { background: var(--grad-gold); color: var(--ink-black); }
+    body.dark .btn-toggle.auto-on { background: var(--grad-gold); color: var(--ink-black); }
     @media (max-width: 620px) {
       .focus-bar { gap: 6px; padding: 8px 10px; }
       .focus-bar .btn { font-size: 10px; padding: 6px 8px; }
@@ -1009,28 +1083,29 @@
       † 자동차 네트워크통신 &amp; 편의장치정비 완벽 정리노트
     </div>
     <div class="toolbar-controls">
-      <input type="text" id="searchInput" class="search-input" placeholder="🔍 키워드·문항 검색..." oninput="filterSearch()" />
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 키워드·문항 검색..." oninput="filterSearch()" title="문제 제목이나 해설에 들어 있는 단어로 원하는 문항만 찾습니다." />
 
-      <span class="score-badge" id="scoreBadge">SCORE 0/48</span>
-      <button class="btn" id="resetQuizBtn" onclick="resetQuiz()">↺ 초기화</button>
-      <button class="btn" id="modeBtn" onclick="toggleMode()">📖 정리노트 보기</button>
-      <button class="btn" id="shuffleBtn" onclick="toggleShuffle()">🔀 셔플</button>
-      <button class="btn" id="darkBtn" onclick="toggleDark()">🌙 1-BIT 인버트</button>
-      <button class="btn" id="fsMinusBtn" onclick="setFs(-0.1)">A−</button>
-      <button class="btn" id="fsPlusBtn" onclick="setFs(0.1)">A+</button>
-      <button class="btn" id="recallBtn" onclick="toggleRecall()">✍️ 주관식 모드</button>
-      <button class="btn" id="focusBtn" onclick="toggleFocus()">📄 한 문제씩</button>
+      <span class="score-badge" id="scoreBadge" title="48문제 가운데 지금까지 맞힌 문제 수입니다.">SCORE 0/48</span>
+      <button class="btn" id="resetQuizBtn" onclick="resetQuiz()" title="점수·오답 기록을 모두 지우고 처음 상태로 되돌립니다.">↺ 초기화</button>
+      <button class="btn" id="modeBtn" onclick="toggleMode()" title="문제를 직접 푸는 화면 ↔ 설명(정리노트)만 읽는 화면으로 바꿉니다.">📖 정리노트 보기</button>
+      <button class="btn" id="shuffleBtn" onclick="toggleShuffle()" title="문제 순서를 무작위로 섞습니다.">🔀 셔플</button>
+      <button class="btn" id="darkBtn" onclick="toggleDark()" title="화면을 어둡게 바꾸는 다크 모드입니다. 밤에 눈이 편합니다.">🌙 1-BIT 인버트</button>
+      <button class="btn" id="fsMinusBtn" onclick="setFs(-0.1)" title="글자를 작게 합니다.">A−</button>
+      <button class="btn" id="fsPlusBtn" onclick="setFs(0.1)" title="글자를 크게 합니다.">A+</button>
+      <button class="btn" id="recallBtn" onclick="toggleRecall()" title="보기를 가리고 정답을 직접 떠올려 적는 연습을 합니다.">✍️ 주관식 모드</button>
+      <button class="btn" id="focusBtn" onclick="toggleFocus()" title="한 화면에 문제 하나만 크게 보여 줍니다.">📄 한 문제씩</button>
 
-      <button class="btn btn-nav active" onclick="filterPart('all', this)">전체 보기</button>
-      <button class="btn btn-nav" onclick="filterPart('part1', this)">1편 네트워크 기초 (1~25)</button>
-      <button class="btn btn-nav" onclick="filterPart('part2', this)">2편 네트워크 진단 (7~13)</button>
-      <button class="btn btn-nav" onclick="filterPart('part3', this)">3편 편의장치정비 (1~16)</button>
-      <button class="btn" id="wrongRetryBtn" onclick="enterPending('wrong')" disabled>📕 오답 재도전 (0)</button>
-      <button class="btn" id="reviewBtn" onclick="enterPending('review')" disabled>🔁 오늘 복습 (0)</button>
-      <button class="btn btn-toggle" id="blindBtn" onclick="toggleBlindMode()">🙈 정답 가리기 (암기모드)</button>
-      <button class="btn btn-pdf" onclick="window.print()">🖨️ PDF 저장 / 인쇄하기</button>
+      <button class="btn btn-nav active" onclick="filterPart('all', this)" title="48문제 전체를 봅니다.">전체 보기</button>
+      <button class="btn btn-nav" onclick="filterPart('part1', this)" title="1편 네트워크통신 기초 문제(1~25번)만 봅니다.">1편 네트워크 기초 (1~25)</button>
+      <button class="btn btn-nav" onclick="filterPart('part2', this)" title="2편 네트워크 고장진단 문제(7문항)만 봅니다.">2편 네트워크 진단 (7~13)</button>
+      <button class="btn btn-nav" onclick="filterPart('part3', this)" title="3편 편의장치정비 문제(1~16번)만 봅니다.">3편 편의장치정비 (1~16)</button>
+      <button class="btn" id="wrongRetryBtn" onclick="enterPending('wrong')" disabled title="틀린 문제만 모아 다시 풉니다. 괄호 안 숫자는 남은 문제 수입니다.">📕 오답 재도전 (0)</button>
+      <button class="btn" id="reviewBtn" onclick="enterPending('review')" disabled title="오늘 다시 봐야 할 문제만 모아 풉니다. 괄호 안 숫자는 남은 문제 수입니다.">🔁 오늘 복습 (0)</button>
+      <button class="btn btn-toggle" id="blindBtn" onclick="toggleBlindMode()" title="정답과 해설을 가려서 스스로 맞혀 보는 암기 모드입니다.">🙈 정답 가리기 (암기모드)</button>
+      <button class="btn btn-pdf" onclick="window.print()" title="인쇄 창에서 'PDF로 저장'을 고르면 문제·정답·해설이 A4로 저장됩니다.">🖨️ PDF 저장 / 인쇄하기</button>
+      <button class="btn" id="usageBtn" onclick="toggleUsage()" aria-controls="usageGuide" aria-expanded="false" title="이 상단바의 버튼들이 무슨 일을 하는지 쉬운 말로 설명해 줍니다.">❓ 사용법</button>
     </div>
-    <button class="btn toolbar-toggle" id="toolbarToggle" onclick="toggleToolbar()" title="상단바 접기/펼치기">▲ 접기</button>
+    <button class="btn toolbar-toggle" id="toolbarToggle" onclick="toggleToolbar()" title="상단바를 접거나 펼칩니다.">▲ 접기</button>
   </div>
 
   <!-- 좌측 플로팅 툴 팔레트 (Layer 3) -->
@@ -1055,6 +1130,48 @@
   <div class="pdf-guide-banner no-print">
     💡 <strong>PDF 저장 안내:</strong> 상단의 <strong>[🖨️ PDF 저장 / 인쇄하기]</strong> 버튼을 클릭하고 인쇄 창 대상에서 <strong>'PDF로 저장'</strong>을 선택하시면, 모든 실제 문항·정답·해설·원리·암기팁과 회로도가 A4 규격으로 깔끔하게 저장됩니다. (암기모드에서는 가려진 정답 박스를 클릭하면 개별 정답을 확인할 수 있습니다.)
   </div>
+
+  <!-- 상단바 사용법 (쉬운 말 안내) -->
+  <section class="usage-guide no-print" id="usageGuide" hidden aria-label="상단바 사용법">
+    <div class="usage-guide-head">
+      <strong>🙋 상단바 사용법 — 버튼 이름만으로는 헷갈릴 수 있어 쉬운 말로 적었습니다</strong>
+      <button class="btn" onclick="toggleUsage(false)">✕ 닫기</button>
+    </div>
+
+    <div class="ug-group">
+      <div class="ug-title">찾기 · 점수</div>
+      <div class="ug-row"><span class="ug-btn">🔍 검색창</span><span>문제 제목이나 해설에 들어 있는 단어로 원하는 문항만 골라 봅니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">SCORE 0/48</span><span>48문제 가운데 지금까지 <strong>몇 개를 맞혔는지</strong> 보여 주는 점수판입니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">↺ 초기화</span><span>점수·오답 기록을 모두 지우고 <strong>처음 상태</strong>로 되돌립니다.</span></div>
+    </div>
+
+    <div class="ug-group">
+      <div class="ug-title">화면 보는 방법</div>
+      <div class="ug-row"><span class="ug-btn">📖 정리노트 보기 / 📝 문제풀기 모드</span><span>설명만 쭉 읽는 화면과, 직접 문제를 푸는 화면을 서로 바꿉니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">📄 한 문제씩</span><span>한 화면에 문제 <strong>하나만</strong> 크게 보여 줍니다. 집중해서 풀 때 좋습니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">◀ 이전 문제 / 다음 문제 ▶</span><span>한 문제씩 볼 때 화면 아래 막대에서 앞 문제·뒤 문제로 넘깁니다. 키보드 <strong>← →</strong> 키도 됩니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">⚡ 자동 넘김 / 🖐 수동 넘김</span><span>자동이면 정답을 맞힌 뒤 잠시 후 다음 문제로 저절로 넘어갑니다. 수동이면 직접 <strong>[다음 문제 ▶]</strong>를 눌러야 넘어갑니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">🌙 1-BIT 인버트</span><span>화면 색을 어둡게 바꾸는 <strong>다크 모드</strong>입니다. 밤에 눈이 편합니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">A− / A+</span><span>글자를 작게 / 크게 합니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">🔀 셔플</span><span>문제 순서를 무작위로 섞습니다.</span></div>
+    </div>
+
+    <div class="ug-group">
+      <div class="ug-title">문제 풀기 · 복습</div>
+      <div class="ug-row"><span class="ug-btn">✍️ 주관식 모드</span><span>보기를 가리고 정답을 <strong>직접 떠올려 적는</strong> 연습을 합니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">🙈 정답 가리기 (암기모드)</span><span>정답·해설을 가려서 스스로 맞혀 보게 합니다. 가려진 곳을 누르면 그 문제만 정답이 보입니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">📕 오답 재도전</span><span>틀린 문제만 모아 다시 풉니다. 괄호 안 숫자는 <strong>남은 문제 수</strong>입니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">🔁 오늘 복습</span><span>오늘 다시 봐야 할 문제만 모아 풉니다. 괄호 안 숫자는 <strong>남은 문제 수</strong>입니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">전체 보기 · 1편 · 2편 · 3편</span><span>파트별로 문제만 골라 봅니다. '전체 보기'는 48문제 전부입니다.</span></div>
+    </div>
+
+    <div class="ug-group">
+      <div class="ug-title">저장 · 정리</div>
+      <div class="ug-row"><span class="ug-btn">🖨️ PDF 저장 / 인쇄하기</span><span>인쇄 창에서 'PDF로 저장'을 고르면 문제·정답·해설이 A4로 저장됩니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">▲ 접기</span><span>상단바를 접어 화면을 넓게 씁니다. 다시 누르면 펼쳐집니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">❓ 사용법</span><span>이 안내를 열고 닫습니다. (버튼 위에 마우스를 올려도 짧은 설명이 나옵니다.)</span></div>
+    </div>
+  </section>
 
   <div class="mode-banner no-print" id="wrongBanner" style="display:none;">
     📕 오답 재도전 모드 — 남은 문제 <span id="wrongLeft">0</span>개
@@ -2936,10 +3053,11 @@
   </footer>
 
   <div class="focus-bar no-print" id="focusBar">
-    <button class="btn" onclick="focusPrev()" title="이전 (←)">◀ 이전</button>
+    <button class="btn focus-nav" onclick="focusPrev()" title="이전 문제로 (키보드 ←)">◀ 이전 문제</button>
     <span class="focus-label" id="focusLabel"></span>
     <span class="focus-progress" id="focusProgress">1 / 48</span>
-    <button class="btn" onclick="focusNext()" title="다음 (→)">다음 ▶</button>
+    <button class="btn focus-nav" onclick="focusNext()" title="다음 문제로 (키보드 →)">다음 문제 ▶</button>
+    <button class="btn btn-toggle" id="autoBtn" onclick="toggleAutoAdvance()" title="자동 넘김 / 수동 넘김을 바꿉니다.">⚡ 자동 넘김: 켜짐</button>
     <button class="btn" onclick="exitFocus()" title="전체 보기로">✕ 전체 보기</button>
   </div>
 
@@ -3003,7 +3121,7 @@
 
     /* ---------- 객관식 퀴즈 로직 ---------- */
     const QUIZ_NUM = ['①','②','③','④'];
-    let quizState = { mode: 'quiz', dark: false, shuffle: true, results: {}, retry: [], toolbarClosed: false, fs: 1, recall: false, srs: {}, pending: [], pendingMode: null, focus: false, focusIdx: 0 };
+    let quizState = { mode: 'quiz', dark: false, shuffle: true, results: {}, retry: [], toolbarClosed: false, fs: 1, recall: false, srs: {}, pending: [], pendingMode: null, focus: false, focusIdx: 0, auto: true };
 
     function saveQuiz() {
       try { localStorage.setItem('anq-state-v1', JSON.stringify(quizState)); } catch (e) {}
@@ -3079,7 +3197,7 @@
       saveQuiz();
       if (document.body.classList.contains('focus-mode')) {
         card.classList.add('show-detail');
-        if (q.dataset.result === 'ok') {
+        if (q.dataset.result === 'ok' && quizState.auto !== false) {
           setTimeout(() => {
             if (document.body.classList.contains('focus-mode') && focusList[focusIdx] === q) focusNext();
           }, 1200);
@@ -3152,6 +3270,22 @@
     function focusGoto(q) {
       const i = focusList.indexOf(q);
       if (i >= 0) { focusIdx = i; renderFocus(false); }
+    }
+    /* 자동 넘김 ↔ 수동 넘김 */
+    function renderAutoBtn() {
+      const b = document.getElementById('autoBtn');
+      if (!b) return;
+      const on = quizState.auto !== false;
+      b.textContent = on ? '⚡ 자동 넘김: 켜짐' : '🖐 수동 넘김';
+      b.classList.toggle('auto-on', on);
+      b.title = on
+        ? '정답을 맞히면 1.2초 뒤 다음 문제로 자동 이동합니다. 누르면 수동 넘김으로 바꿉니다.'
+        : '정답을 맞혀도 자동으로 넘어가지 않습니다. 직접 [다음 문제 ▶]를 누르세요. 누르면 자동 넘김으로 바꿉니다.';
+    }
+    function toggleAutoAdvance() {
+      quizState.auto = (quizState.auto === false);
+      renderAutoBtn();
+      saveQuiz();
     }
 
     document.addEventListener('keydown', function (e) {
@@ -3365,6 +3499,19 @@
       if (b) b.textContent = quizState.toolbarClosed ? '▼ 펼치기' : '▲ 접기';
       saveQuiz();
     }
+    /* 상단바 사용법 안내 열기/닫기 */
+    function toggleUsage(force) {
+      const guide = document.getElementById('usageGuide');
+      const btn = document.getElementById('usageBtn');
+      if (!guide) return;
+      const open = (typeof force === 'boolean') ? force : guide.hidden;
+      guide.hidden = !open;
+      if (btn) {
+        btn.textContent = open ? '❓ 사용법 닫기' : '❓ 사용법';
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      if (open) guide.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
     function applyFs() {
       const f = quizState.fs || 1;
       document.documentElement.style.setProperty('--fs-scale', f);
@@ -3440,6 +3587,7 @@
 
     loadQuiz();
     restoreQuiz();
+    renderAutoBtn();
 
   </script>
 </body>
