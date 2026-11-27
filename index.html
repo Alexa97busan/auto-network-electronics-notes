@@ -484,40 +484,7 @@
     }
     .q-tag::before { content: "† "; color: var(--crimson-sobr); }
 
-    /* 실제 문항 원문 박스 */
-    .actual-question {
-      background: #F4F6FA;
-      border: 1.5px solid var(--ink-black);
-      border-left: 4px solid var(--crimson-sobr);
-      padding: 12px 16px;
-      margin-bottom: 12px;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink-black);
-      line-height: 1.55;
-    }
-    .actual-question .q-sub-box {
-      margin-top: 8px;
-      padding: 8px 12px;
-      background: var(--bg-pure);
-      border: 1.5px dashed var(--ink-black);
-      font-weight: 500;
-      font-size: 13.5px;
-      color: #3A4150;
-    }
-
     /* 정답 박스 & 1비트 블라인드 */
-    .answer-box {
-      background: linear-gradient(180deg, rgba(254, 203, 0, 0.12) 0%, rgba(254, 203, 0, 0.26) 100%);
-      border: 1.5px solid var(--ink-black);
-      border-left: 4px solid var(--gold-sovereign);
-      padding: 10px 14px;
-      margin-bottom: 12px;
-      font-weight: 800;
-      color: var(--ink-black);
-      font-size: 14.5px;
-      transition: all 0.2s ease;
-    }
     body.blind-mode .answer-text {
       background-image: repeating-conic-gradient(#0D0E12 0% 25%, #FFFFFF 0% 50%);
       background-size: 2px 2px;
@@ -649,6 +616,17 @@
         font-size: 10.8pt;
       }
       body::before { display: none; }
+      body.quiz-mode .quiz-answer { display: block !important; }
+      body.quiz-mode .q-card .explanation,
+      body.quiz-mode .q-card .diagram-box,
+      body.quiz-mode .q-card .tip-box { display: block !important; }
+      body.quiz-mode .q-card.complete .q-num::after { content: ""; }
+      .choice-btn { box-shadow: none; }
+      .choice-btn.correct, .choice-btn.wrong { background: var(--bg-pure) !important; color: var(--ink-black) !important; box-shadow: none; }
+      .choice-btn.wrong::after { content: ""; }
+      .choice-btn.correct::after { content: "✓"; color: var(--crimson-sobr); }
+      .quiz-q, .choice-btn { break-inside: avoid; page-break-inside: avoid; }
+
       .no-print, .tool-palette, .triband-footer { display: none !important; }
       .document-wrapper {
         max-width: 100%;
@@ -674,15 +652,106 @@
       }
       .q-card::before { display: none; }
       .part-header::after { display: none; }
-      .part-header, .actual-question, .answer-box, .tip-box, .q-num, .q-figure img, .diagram-box, .doc-badge {
+      .part-header, .quiz-q, .quiz-answer, .choice-btn, .tip-box, .q-num, .q-figure img, .diagram-box, .doc-badge {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
       body.blind-mode .answer-text { background-image: none !important; color: var(--ink-black) !important; }
     }
+
+    /* ============ 객관식 퀴즈 (1비트 스타일) ============ */
+    .quiz-q {
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: #F4F6FA;
+      border: 1.5px solid var(--ink-black);
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .q-stem { font-weight: 700; font-size: 14px; margin-bottom: 10px; line-height: 1.55; }
+    .q-desc {
+      margin: -4px 0 10px;
+      padding: 8px 12px;
+      background: var(--bg-pure);
+      border: 1.5px dashed var(--ink-black);
+      font-weight: 500;
+      font-size: 13.5px;
+      color: #3A4150;
+      line-height: 1.55;
+    }
+    .choices-box { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-pure);
+      border: 1.5px solid var(--ink-black);
+      color: var(--ink-black);
+      padding: 8px 12px;
+      cursor: pointer;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      box-shadow: 0 2px 4px rgba(13, 14, 18, 0.06);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease,
+                  background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .choice-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-layer-1);
+      border-color: var(--gold-sovereign);
+      background: linear-gradient(180deg, rgba(254, 203, 0, 0.12) 0%, rgba(254, 203, 0, 0.26) 100%);
+    }
+    .choice-btn:disabled { opacity: 1; cursor: default; }
+    .choice-btn.correct { background: var(--grad-cobalt); color: #FFFFFF; border-color: var(--ink-black); box-shadow: 0 4px 12px rgba(0, 35, 149, 0.3); }
+    .choice-btn.wrong { background: var(--grad-crimson); color: #FFFFFF; border-color: var(--ink-black); box-shadow: 0 4px 12px rgba(158, 11, 15, 0.3); }
+    .choice-btn.correct::after { content: "✓"; margin-left: auto; font-weight: 800; font-size: 14px; }
+    .choice-btn.wrong::after { content: "✗"; margin-left: auto; font-weight: 800; font-size: 14px; }
+    .quiz-answer {
+      margin-top: 10px;
+      padding: 9px 13px;
+      background: linear-gradient(180deg, rgba(254, 203, 0, 0.12) 0%, rgba(254, 203, 0, 0.26) 100%);
+      border: 1.5px solid var(--ink-black);
+      border-left: 4px solid var(--gold-sovereign);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-black);
+      line-height: 1.55;
+    }
+    /* 퀴즈 모드: 미답 카드의 정답·해설·도해·팁 숨김 */
+    body.quiz-mode .quiz-answer { display: none; }
+    body.quiz-mode .quiz-q[data-answered="1"] .quiz-answer { display: block; }
+    body.quiz-mode .q-card:not(.complete) .explanation,
+    body.quiz-mode .q-card:not(.complete) .diagram-box,
+    body.quiz-mode .q-card:not(.complete) .tip-box { display: none; }
+    body.quiz-mode .q-card.complete .q-num::after { content: " // SOLVED"; color: var(--gold-sovereign); }
+    /* 정리노트 모드: 정답 보기 표시, 클릭 비활성 */
+    body.notes-mode .choice-btn { pointer-events: none; }
+    body.notes-mode .choice-btn.correct-option {
+      border-color: var(--gold-sovereign);
+      background: linear-gradient(180deg, rgba(254, 203, 0, 0.12) 0%, rgba(254, 203, 0, 0.28) 100%);
+      box-shadow: 0 2px 6px rgba(254, 203, 0, 0.25);
+    }
+    body.notes-mode .choice-btn.correct-option::after { content: "✓"; margin-left: auto; font-weight: 800; color: var(--crimson-sobr); }
+    .score-badge {
+      font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: var(--grad-ink);
+      color: var(--gold-sovereign);
+      padding: 6px 12px;
+      border: 1.5px solid var(--ink-black);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+    }
+    body.notes-mode .score-badge { display: none; }
+    body.notes-mode #resetQuizBtn { display: none; }
+
   </style>
 </head>
-<body>
+<body class="quiz-mode">
 
   <!-- 상단 고정 툴바 -->
   <div class="toolbar no-print">
@@ -691,6 +760,11 @@
     </div>
     <div class="toolbar-controls">
       <input type="text" id="searchInput" class="search-input" placeholder="🔍 키워드·문항 검색..." oninput="filterSearch()" />
+
+      <span class="score-badge" id="scoreBadge">SCORE 0/48</span>
+      <button class="btn" id="resetQuizBtn" onclick="resetQuiz()">↺ 초기화</button>
+      <button class="btn" id="modeBtn" onclick="toggleMode()">📖 정리노트 보기</button>
+
       <button class="btn btn-nav active" onclick="filterPart('all', this)">전체 보기</button>
       <button class="btn btn-nav" onclick="filterPart('part1', this)">1편 네트워크 기초 (1~25)</button>
       <button class="btn btn-nav" onclick="filterPart('part2', this)">2편 네트워크 진단 (7~13)</button>
@@ -736,9 +810,9 @@
         <path d="M168 214V232M159 223H177" stroke="#0D0E12" stroke-width="1.5"/>
       </svg>
       <div class="hero-kicker">Sovereign Cyber-Heraldic // <span class="gothic">BLOC-94</span> Notes</div>
-      <div class="doc-badge">자동차 정비 기능사 · 산업기사 주관식 완벽 대비</div>
+      <div class="doc-badge">자동차 정비 기능사 · 산업기사 객관식 풀이 + 주관식 완벽 대비</div>
       <h1>자동차 네트워크통신 &amp; 편의장치정비 완벽 정리노트</h1>
-      <p>1편 네트워크통신 기초(25문항) · 2편 네트워크 고장진단(7문항) · 3편 편의장치정비(16문항) — 실제 문항 원문 · 정답 · 해설 · 작동 원리 · 암기팁 · 회로/파형 도해 전수 수록</p>
+      <p>1편 네트워크통신 기초(25문항) · 2편 네트워크 고장진단(7문항) · 3편 편의장치정비(16문항) — 전 문항 객관식 풀이(48문항, 자동 채점) · 실제 문항 원문 · 정답 · 해설 · 작동 원리 · 암기팁 · 회로/파형 도해 전수 수록</p>
     </header>
 
     <!-- ===================================================================== -->
@@ -756,11 +830,19 @@
           <span class="q-num">1편 문제 1</span>
           <span class="q-tag">1선식 통신 기준전압</span>
         </div>
-        <div class="actual-question">
-          문제1] LIN통신, KWP 2000, K-line의 기준 전압을 쓰시오.
+      <div class="quiz-q" data-correct="2" data-answered="0">
+        <div class="q-stem">문제1] LIN통신, KWP 2000, K-line의 기준 전압으로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 5V</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 2.5V</button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)">③ 12V</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 24V</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">12V</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image17.png" alt="1선식 통신 기준전압" loading="lazy"></figure>
-        <div class="answer-box">정답: <span class="answer-text" onclick="revealOne(this)">12V</span></div>
+        
         <div class="explanation">
           <p><strong>• 해설 및 원리:</strong> LIN, KWP 2000, K-line은 모두 <strong>배선 한 가닥(1-wire)</strong>을 사용하는 저가·저속 통신 방식입니다. 별도의 강압(전압 변환) 회로 없이 차량 배터리 전압(V<sub>BAT</sub>)인 <strong>12V</strong>를 풀업(Pull-up) 저항을 통해 통신선에 그대로 걸어둔 상태를 대기 기준(열성 1)으로 삼고, 데이터를 보낼 때만 접지(0V, 우성 0)로 끌어내려 통신합니다.</p>
         </div>
@@ -807,11 +889,19 @@
           <span class="q-num">1편 문제 2</span>
           <span class="q-tag">광통신 멀티미디어 네트워크</span>
         </div>
-        <div class="actual-question">
-          문제2] 외부잡음에 강하고 멀티미디어에 주로 사용되는 통신 방법은 무엇인가?
+      <div class="quiz-q" data-correct="2" data-answered="0">
+        <div class="q-stem">문제2] 외부잡음에 강하고 멀티미디어에 주로 사용되는 통신 방법으로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① LIN 통신</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② CAN 통신</button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)">③ MOST 통신</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ K-line 통신</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">MOST 통신</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image18.png" alt="광통신 멀티미디어 네트워크" loading="lazy"></figure>
-        <div class="answer-box">정답: <span class="answer-text" onclick="revealOne(this)">MOST 통신</span></div>
+        
         <div class="explanation">
           <p><strong>• 해설 및 원리:</strong> <strong>MOST(Media Oriented Systems Transport)</strong>는 구리 배선 대신 <strong>플라스틱 광섬유 케이블</strong>을 통해 <strong>빛(광신호)</strong>으로 데이터를 전송합니다. 빛은 차량 내 고전압 배선이나 모터의 전자기파 간섭(EMI)을 전혀 받지 않아 외부 잡음에 완벽히 강하며, 22.5 ~ 150 Mbps의 고속 대역폭으로 오디오·비디오·내비게이션 등 멀티미디어 링(Ring) 네트워크를 구성합니다.</p>
         </div>
@@ -847,11 +937,19 @@
           <span class="q-num">1편 문제 3</span>
           <span class="q-tag">이종 네트워크 중계 모듈</span>
         </div>
-        <div class="actual-question">
-          문제3] 서로 다른 통신 네트워크를 연결해 주는 모듈을 무엇이라고 하는가?
+      <div class="quiz-q" data-correct="1" data-answered="0">
+        <div class="q-stem">문제3] 서로 다른 통신 네트워크를 연결해 주는 모듈로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① CAN 컨트롤러</button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)">② 게이트웨이 모듈 (Gateway Module)</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ CAN 트랜시버</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 종단저항</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">게이트웨이 모듈 (Gateway Module)</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image19.png" alt="이종 네트워크 중계 모듈" loading="lazy"></figure>
-        <div class="answer-box">정답: <span class="answer-text" onclick="revealOne(this)">게이트웨이 모듈 (Gateway Module)</span></div>
+        
         <div class="explanation">
           <p><strong>• 해설 및 원리:</strong> 자동차 내부には 통신 속도와 전압 체계가 서로 다른 고속 C-CAN(500kbps), 저속 B-CAN(125kbps), LIN(20kbps) 등이 공존합니다. 언어와 속도가 다른 네트워크끼리 데이터를 주고받을 수 있도록 중앙에서 프로토콜을 변환·중계해 주는 통역관 모듈이 <strong>게이트웨이 모듈</strong>입니다.</p>
         </div>
@@ -893,11 +991,19 @@
           <span class="q-num">1편 문제 4</span>
           <span class="q-tag">ECU 내부 CAN 로직</span>
         </div>
-        <div class="actual-question">
-          문제4] 전송 및 수신되는 데이터를 CAN 규약(프로토콜)에 맞게 변환 및 해석하는 장치를 무엇이라고 하는가?
+      <div class="quiz-q" data-correct="2" data-answered="0">
+        <div class="q-stem">문제4] 전송 및 수신되는 데이터를 CAN 규약(프로토콜)에 맞게 변환 및 해석하는 장치로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① CAN 트랜시버</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 게이트웨이 모듈</button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)">③ CAN Controller 또는 CAN 컨트롤러</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 멀티마스터</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">CAN Controller 또는 CAN 컨트롤러</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image20.png" alt="ECU 내부 CAN 로직" loading="lazy"></figure>
-        <div class="answer-box">정답: <span class="answer-text" onclick="revealOne(this)">CAN Controller 또는 CAN 컨트롤러</span></div>
+        
         <div class="explanation">
           <p><strong>• 해설 및 원리:</strong> 제어기 내부의 두뇌(MCU/마이크로컴퓨터)가 만든 순수 데이터를 <strong>CAN 표준 프레임 규약(ID, 데이터 필드, CRC 오류검출 코드 등)에 맞게 조립(변환)</strong>하고, 반대로 수신된 CAN 프레임을 분해하여 <strong>해석</strong>해 주는 디지털 프로토콜 처리 장치입니다.</p>
         </div>
@@ -910,11 +1016,19 @@
           <span class="q-num">1편 문제 5</span>
           <span class="q-tag">ECU 내부 물리적 송·수신 단말기</span>
         </div>
-        <div class="actual-question">
-          문제5] 데이터 송·수신이 가능한 단말장치를 무엇이라고 하는가?
+      <div class="quiz-q" data-correct="1" data-answered="0">
+        <div class="q-stem">문제5] 데이터 송·수신이 가능한 단말장치로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① CAN Controller (CAN 컨트롤러)</button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)">② CAN Transceiver 또는 CAN 트랜시버</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ 게이트웨이 모듈</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 종단저항</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">CAN Transceiver 또는 CAN 트랜시버</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image23.png" alt="ECU 내부 물리적 송·수신 단말기" loading="lazy"></figure>
-        <div class="answer-box">정답: <span class="answer-text" onclick="revealOne(this)">CAN Transceiver 또는 CAN 트랜시버</span></div>
+        
         <div class="explanation">
           <p><strong>• 해설 및 원리:</strong> 송신기(Transmitter)와 수신기(Receiver)의 합성어로, CAN 컨트롤러가 만든 디지털 0과 1 비트를 실제 바깥 2선식 배선(CAN High, CAN Low)에 흘려보낼 수 있도록 <strong>물리적인 차동 전압 파형(우성 3.5V/1.5V, 열성 2.5V/2.5V)</strong>으로 바꾸어 쏘고 받아들이는 단말 칩입니다.</p>
         </div>
@@ -959,11 +1073,19 @@
           <span class="q-num">1편 문제 6</span>
           <span class="q-tag">반사파 방지 종단저항</span>
         </div>
-        <div class="actual-question">
-          문제6] CAN 통신 라인 양 끝단에는 저항을 무엇이라고 하는가?
+      <div class="quiz-q" data-correct="1" data-answered="0">
+        <div class="q-stem">문제6] CAN 통신 라인 양 끝단의 저항으로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 풀업 저항</button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)">② 종단저항 (각 120Ω, 병렬 합성 시 60Ω)</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ 가변저항</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 제너 다이오드</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">종단저항 (각 120Ω, 병렬 합성 시 60Ω)</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image21.png" alt="반사파 방지 종단저항" loading="lazy"></figure>
-        <div class="answer-box">정답: <span class="answer-text" onclick="revealOne(this)">종단저항 (각 120Ω, 병렬 합성 시 60Ω)</span></div>
+        
         <div class="explanation">
           <p><strong>• 해설 및 원리:</strong> 고속 CAN 신호가 배선 끝단에 도달했을 때 신호가 튕겨 되돌아오는 <strong>파형 반사 현상을 흡수·소멸</strong>시키기 위해 통신 버스의 양 끝단(주로 엔진 ECU/PCM과 클러스터/BCM 내부)에 각각 <strong>120Ω</strong> 저항을 병렬로 설치하는데, 이를 <strong>종단저항</strong>이라고 합니다.</p>
         </div>
@@ -976,17 +1098,31 @@
           <span class="q-num">1편 문제 7 &amp; 8</span>
           <span class="q-tag">통신 주체 아키텍처 비교</span>
         </div>
-        <div class="actual-question">
-          문제7] CAN 통신의 통신주체는 무엇인가?<br>
-          문제8] K-line, LIN 통신의 통신주체는 무엇인가?
+      <div class="quiz-q" data-correct="1" data-answered="0">
+        <div class="q-stem">문제7] CAN 통신의 통신주체로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 마스터 / 슬레이브 (Master / Slave)</button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)">② 멀티마스터 또는 multi master</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ 마스터 1개 전용</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 슬레이브 전용</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">멀티마스터 또는 multi master</span></div>
+      </div>
+      <div class="quiz-q" data-correct="2" data-answered="0">
+        <div class="q-stem">문제8] K-line, LIN 통신의 통신주체로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 멀티마스터</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 피어 투 피어 (Peer to Peer)</button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)">③ master / slave (마스터 / 슬레이브)</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 링 구조 단일 마스터</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">master / slave (마스터 / 슬레이브)</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image1.jpeg" alt="통신 주체 아키텍처 비교" loading="lazy"></figure>
           <figure class="q-figure"><img src="images/image13.png" alt="통신 주체 아키텍처 비교" loading="lazy"></figure>
           <figure class="q-figure"><img src="images/image14.png" alt="통신 주체 아키텍처 비교" loading="lazy"></figure>
-        <div class="answer-box">
-          • 문제7 정답: <span class="answer-text" onclick="revealOne(this)">멀티마스터 또는 multi master</span><br>
-          • 문제8 정답: <span class="answer-text" onclick="revealOne(this)">master / slave (마스터 / 슬레이브)</span>
-        </div>
+        
         <div class="explanation">
           <ul>
             <li><strong>CAN (멀티마스터):</strong> 연결된 모든 제어기(ECU)가 대등한 송신 권한을 가지며, 동시에 메시지를 보내더라도 메시지 ID 우선순위(비파괴 중재)에 따라 충돌 없이 통신합니다.</li>
@@ -1038,19 +1174,28 @@
           <span class="q-num">1편 문제 9 &amp; 10</span>
           <span class="q-tag">열성(1)과 우성(0) 판별 및 트랜지스터 회로</span>
         </div>
-        <div class="actual-question">
-          문제9] 다음 내용을 읽고 O 또는 X를 선택 하시오.
-          <div class="q-sub-box">통상적으로 전압이 존재하면 열성(1), 전압이 존재하지 않으면 우성(0)이라 한다</div>
-          <div style="margin-top:8px;">
-            문제10] 다음 회로를 보고 열성과 우성을 판단 하시오. (Control A 12V 풀업저항+트랜지스터 a, Control B 12V 풀업저항+트랜지스터 b, 가운데 통신선 12V - 0V)<br>
-            • 조건1] 제어기의 a, b 모두 off일 경우 &nbsp;&nbsp;/&nbsp;&nbsp; • 조건2] 제어기 a, b 중 하나가 동작인 경우
-          </div>
+      <div class="quiz-q" data-correct="0" data-answered="0">
+        <div class="q-stem">문제9] 다음 내용이 옳으면 O, 틀리면 X를 고르시오.</div>
+        <div class="q-desc">통상적으로 전압이 존재하면 열성(1), 전압이 존재하지 않으면 우성(0)이라 한다</div>
+        <div class="choices-box">
+          <button class="choice-btn correct-option" data-c="0" onclick="choose(this)">① O</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② X</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">O</span></div>
+      </div>
+      <div class="quiz-q" data-correct="1" data-answered="0">
+        <div class="q-stem">문제10] 다음 트랜지스터 회로에서 열성·우성의 전압 조건으로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 열성[1] = 0V 강하 / 우성[0] = 12V 유지</button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)">② 열성[1] = 12V 유지 (TR OFF) / 우성[0] = 0V 강하 (TR ON)</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ 열성[1] = 2.5V / 우성[0] = 3.5V</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 열성[1] = 5V / 우성[0] = 0V</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">조건1) 열성[1] (12V 유지) / 조건2) 우성[0] (0V 강하)</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image2.jpeg" alt="열성(1)과 우성(0) 판별 및 트랜지스터 회로" loading="lazy"></figure>
-        <div class="answer-box">
-          • 문제9 정답: <span class="answer-text" onclick="revealOne(this)">O</span><br>
-          • 문제10 정답: <span class="answer-text" onclick="revealOne(this)">조건1) 열성[1] (12V 유지) &nbsp;/&nbsp; 조건2) 우성[0] (0V 강하)</span>
-        </div>
+        
         <div class="explanation">
           <ul>
             <li><strong>원리:</strong> 1선식 통신에서는 대기 상태(아무도 신호를 안 보낼 때)에 통신선에 기준 전압(12V)이 걸려 있고(<strong>열성 1</strong>), 데이터를 보낼 때 스위치를 켜서 전압을 0V(접지)로 떨어뜨립니다(<strong>우성 0</strong>). 여러 제어기 중 한 놈만 0V로 끌어내려도 전체 라인이 무조건 0V가 되므로 0V가 이기는 <strong>우성(0)</strong>이 됩니다.</li>
@@ -1099,15 +1244,29 @@
           <span class="q-num">1편 문제 11 &amp; 12</span>
           <span class="q-tag">차량 계통별 적합 통신 방식</span>
         </div>
-        <div class="actual-question">
-          문제11] 엔진, 변속기, VDC 등 주행 안전에 관련된 제어기와 신속한 정보를 받아 안전에 대한 제어를 하는 에어백 ECU 등은 통신 속도가 높은 경우 적합한 통신은 무엇인가?<br>
-          문제12] 비디오, 오디오, 앰프와 같은 멀티미디어 장치의 경우에 적합한 통신은 무엇인가?
+      <div class="quiz-q" data-correct="3" data-answered="0">
+        <div class="q-stem">문제11] 엔진, 변속기, VDC 등 주행 안전 관련 제어기와 에어백 ECU 등 통신 속도가 높은 경우 적합한 통신은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 저속 CAN</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② LIN 통신</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ MOST 통신</button>
+          <button class="choice-btn correct-option" data-c="3" onclick="choose(this)">④ 고속 CAN</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">고속 CAN</span></div>
+      </div>
+      <div class="quiz-q" data-correct="1" data-answered="0">
+        <div class="q-stem">문제12] 비디오, 오디오, 앰프와 같은 멀티미디어 장치의 경우에 적합한 통신은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 고속 CAN</button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)">② 저속 CAN</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ MOST 통신</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ K-line 통신</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">저속 CAN</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image3.jpeg" alt="차량 계통별 적합 통신 방식" loading="lazy"></figure>
-        <div class="answer-box">
-          • 문제11 정답: <span class="answer-text" onclick="revealOne(this)">고속 CAN</span><br>
-          • 문제12 정답: <span class="answer-text" onclick="revealOne(this)">저속 CAN</span>
-        </div>
+        
         <div class="explanation">
           <p><strong>• 해설 및 원리:</strong> 엔진, 변속기, ABS/VDC, 에어백은 실시간 주행 안전과 직결되므로 빠른 응답성을 위해 <strong>고속 CAN(500 kbps)</strong>을 사용합니다. 반면 오디오 볼륨·기본 멀티미디어·바디 제어는 고속 실시간성이 덜 요구되므로 프린트 기준 <strong>저속 CAN(125 kbps 이하)</strong>이 정답입니다.</p>
         </div>
@@ -1120,16 +1279,30 @@
           <span class="q-num">1편 문제 13 &amp; 14</span>
           <span class="q-tag">네트워크 속도 순위 및 고속 CAN 규격</span>
         </div>
-        <div class="actual-question">
-          문제13] 다음 네트워크 종류를 빠른 순서부터 나열 하시오. [보기: 저속 CAN, 고속 CAN, K-line, LIN, MOST]<br>
-          문제14] 고속-CAN의 통신 속도를 쓰시오.
+      <div class="quiz-q" data-correct="0" data-answered="0">
+        <div class="q-stem">문제13] 다음 네트워크를 속도가 빠른 순서부터 바르게 나열한 것은? [보기: 저속 CAN, 고속 CAN, K-line, LIN, MOST]</div>
+        <div class="choices-box">
+          <button class="choice-btn correct-option" data-c="0" onclick="choose(this)">① MOST > 고속 CAN > 저속 CAN > K-line, LIN</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 고속 CAN > MOST > 저속 CAN > K-line, LIN</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ MOST > 저속 CAN > 고속 CAN > K-line, LIN</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ FlexRay > MOST > 고속 CAN > 저속 CAN</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">MOST > 고속 CAN > 저속 CAN > K-line, LIN (전체 서열: MOST > FlexRay > 고속 CAN > 저속 CAN > LIN > K-line)</span></div>
+      </div>
+      <div class="quiz-q" data-correct="1" data-answered="0">
+        <div class="q-stem">문제14] 고속 CAN의 통신 속도로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 10 ~ 125 Kbit/s</button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)">② 125 Kbit/s ~ 1 Mbit/s</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ 1 ~ 10 Mbit/s</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 22.5 ~ 150 Mbit/s</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">125Kbit/s ~ 1Mbit/s (양산차 표준 500Kbit/s)</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image4.jpeg" alt="네트워크 속도 순위 및 고속 CAN 규격" loading="lazy"></figure>
           <figure class="q-figure"><img src="images/image5.png" alt="네트워크 속도 순위 및 고속 CAN 규격" loading="lazy"></figure>
-        <div class="answer-box">
-          • 문제13 정답: <span class="answer-text" onclick="revealOne(this)">MOST &gt; 고속 CAN &gt; 저속 CAN &gt; K-line, LIN (전체 서열: MOST &gt; FlexRay &gt; 고속 CAN &gt; 저속 CAN &gt; LIN &gt; K-line)</span><br>
-          • 문제14 정답: <span class="answer-text" onclick="revealOne(this)">125Kbit/s ~ 1Mbit/s (양산차 표준 500Kbit/s)</span>
-        </div>
+        
         <div class="diagram-box">
           <svg viewBox="0 0 760 155" xmlns="http://www.w3.org/2000/svg">
             <rect width="760" height="155" rx="8" fill="#ffffff"/>
@@ -1156,21 +1329,51 @@
           <span class="q-num">1편 문제 15 ~ 18</span>
           <span class="q-tag">K-line 진단·이모빌라이저 인증·임계 전압</span>
         </div>
-        <div class="actual-question">
-          문제15] ISO9141에서 정의한 프로토콜을 기반으로 차량고장진단(on board diagnostics)을 한 라인의 이름이며 구형 차종에 주로 사용한 통신 방법은 무엇인가?<br>
-          문제16] K-line 통신의 기준 전압을 쓰시오.<br>
-          문제17] 현재 스마트키 &amp; 버튼 시동 시스템 또는 이모빌라이저 적용 차량에서 엔진 제어기(EMS)와 이모빌라이저 인증 통신에 사용되는 통신 방법은 무엇인가?<br>
-          문제18] K-line의 12V기준으로 열성 전압과 우성 전압을 쓰시오.
+      <div class="quiz-q" data-correct="3" data-answered="0">
+        <div class="q-stem">문제15] ISO9141에서 정의한 프로토콜을 기반으로 차량고장진단(OBD)에 사용하며 구형 차종에 주로 사용한 통신 방법은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① CAN 통신</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② LIN 통신</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ MOST 통신</button>
+          <button class="choice-btn correct-option" data-c="3" onclick="choose(this)">④ K-line 통신</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">K-line 통신</span></div>
+      </div>
+      <div class="quiz-q" data-correct="2" data-answered="0">
+        <div class="q-stem">문제16] K-line 통신의 기준 전압으로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 2.5V</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 5V</button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)">③ 12V</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 0V / 5V</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">12V</span></div>
+      </div>
+      <div class="quiz-q" data-correct="3" data-answered="0">
+        <div class="q-stem">문제17] 스마트키 & 버튼 시동 또는 이모빌라이저 적용 차량에서 EMS와 이모빌라이저 인증 통신에 사용되는 통신 방법은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① CAN 통신</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② LIN 통신</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ MOST 통신</button>
+          <button class="choice-btn correct-option" data-c="3" onclick="choose(this)">④ K-line 통신</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">K-line 통신</span></div>
+      </div>
+      <div class="quiz-q" data-correct="1" data-answered="0">
+        <div class="q-stem">문제18] K-line의 12V 기준으로 열성 전압과 우성 전압으로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 열성 12V / 우성 0V</button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)">② 열성 9.6V 이상 (80% 이상) / 우성 2.4V 이하 (20% 이하)</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ 열성 2.4V 이하 / 우성 9.6V 이상</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 열성 6V 이상 / 우성 4V 이하</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">열성전압 9.6V 이상 (80% 이상) / 우성전압 2.4V 이하 (20% 이하)</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image6.png" alt="K-line 진단·이모빌라이저 인증·임계 전압" loading="lazy"></figure>
           <figure class="q-figure"><img src="images/image7.png" alt="K-line 진단·이모빌라이저 인증·임계 전압" loading="lazy"></figure>
           <figure class="q-figure"><img src="images/image8.png" alt="K-line 진단·이모빌라이저 인증·임계 전압" loading="lazy"></figure>
-        <div class="answer-box">
-          • 문제15 정답: <span class="answer-text" onclick="revealOne(this)">K-line 통신</span> &nbsp;|&nbsp;
-          • 문제16 정답: <span class="answer-text" onclick="revealOne(this)">12V</span><br>
-          • 문제17 정답: <span class="answer-text" onclick="revealOne(this)">K-line 통신</span> &nbsp;|&nbsp;
-          • 문제18 정답: <span class="answer-text" onclick="revealOne(this)">열성전압 9.6V 이상 (80% 이상) &nbsp;/&nbsp; 우성전압 2.4V 이하 (20% 이하)</span>
-        </div>
+        
         <div class="explanation">
           <ul>
             <li><strong>구형 진단 &amp; 시동 보안 직통선:</strong> K-line은 OBD-II 커넥터 7번 핀을 사용하는 구형 자기진단(ISO 9141) 통신선입니다. 최신 차량에서도 시동 암호(이모빌라이저 인증)는 공용 CAN 버스에 태우면 해킹 위험이 있으므로, <strong>스마트키 모듈과 엔진 제어기(EMS) 사이에 1:1 전용 직통선인 K-line</strong>을 따로 깔아 암호를 주고받습니다.</li>
@@ -1186,18 +1389,40 @@
           <span class="q-num">1편 문제 19 ~ 21</span>
           <span class="q-tag">C-CAN vs B-CAN 파형 및 기준전압</span>
         </div>
-        <div class="actual-question">
-          문제19] 다음 그림과 같은 전압 레벨이 표시되는 통신 방법은 무엇인가? (2.5V 기준 열성 1, 3.5V High / 1.5V Low 우성 0 파형)<br>
-          문제20] C-CAN의 기준전압을 쓰시오.<br>
-          문제21] B-CAN의 기준전압을 쓰시오.
+      <div class="quiz-q" data-correct="1" data-answered="0">
+        <div class="q-stem">문제19] 2.5V 기준, 열성 1 = 3.5V High / 우성 0 = 1.5V Low 파형이 표시되는 통신 방법은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① B-CAN (저속 CAN)</button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)">② C-CAN (고속 CAN)</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ LIN 통신</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ K-line 통신</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">C-CAN (고속 CAN)</span></div>
+      </div>
+      <div class="quiz-q" data-correct="2" data-answered="0">
+        <div class="q-stem">문제20] C-CAN의 기준전압으로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 12V</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 5V</button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)">③ 2.5V</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 0V</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">2.5V</span></div>
+      </div>
+      <div class="quiz-q" data-correct="2" data-answered="0">
+        <div class="q-stem">문제21] B-CAN의 기준전압으로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 2.5V</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 12V</button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)">③ 0V / 5V</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 1.5V / 3.5V</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">0V / 5V</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image9.png" alt="C-CAN vs B-CAN 파형 및 기준전압" loading="lazy"></figure>
           <figure class="q-figure"><img src="images/image10.png" alt="C-CAN vs B-CAN 파형 및 기준전압" loading="lazy"></figure>
-        <div class="answer-box">
-          • 문제19 정답: <span class="answer-text" onclick="revealOne(this)">C-CAN (고속 CAN)</span><br>
-          • 문제20 정답: <span class="answer-text" onclick="revealOne(this)">2.5V</span> &nbsp;|&nbsp;
-          • 문제21 정답: <span class="answer-text" onclick="revealOne(this)">0V / 5V</span>
-        </div>
+        
         <div class="explanation">
           <ul>
             <li><strong>C-CAN(고속 CAN):</strong> 기준전압 <strong>2.5V</strong>에 두 선이 모여 있다가(열성 1), 우성(0) 신호 시 CAN High는 <strong>3.5V</strong>(+1V), CAN Low는 <strong>1.5V</strong>(-1V)로 위아래 대칭으로 벌어져 노이즈를 상쇄합니다.</li>
@@ -1248,24 +1473,52 @@
           <span class="q-num">1편 문제 22 ~ 25</span>
           <span class="q-tag">LIN 통신 적용 사양 및 통신주체 총정리</span>
         </div>
-        <div class="actual-question">
-          문제22] 다음은 무엇에 대한 설명인지 쓰시오.
-          <div class="q-sub-box">네트워크 망상에서 센서 및 액추에이터와 같은 간단한 기능의 ECU를 컨트롤 할 때 사용되며, 적은 개발 비용으로 네트워크를 구성할 수 있다. LIN 통신은 에탁스 제어, 세이프티 파워 윈도 제어, 리모컨 시동 제어, 도난 방지 기능, IMS 기능 등 많은 편의 사양에 적용되고 있다</div>
-          <div style="margin-top:8px;">
-            문제23] LIN통신의 기준전압을 쓰시오.<br>
-            문제24] C-CAN, B-CAN의 통신주체를 쓰시오.<br>
-            문제25] LIN통신, KWP 2000, K-line의 통신주체를 쓰시오.
-          </div>
+      <div class="quiz-q" data-correct="2" data-answered="0">
+        <div class="q-stem">문제22] 다음은 무엇에 대한 설명인지 고르시오.</div>
+        <div class="q-desc">네트워크 망상에서 센서 및 액추에이터와 같은 간단한 기능의 ECU를 컨트롤 할 때 사용되며, 적은 개발 비용으로 네트워크를 구성할 수 있다. LIN 통신은 에탁스 제어, 세이프티 파워 윈도 제어, 리모컨 시동 제어, 도난 방지 기능, IMS 기능 등 많은 편의 사양에 적용되고 있다</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① MOST 통신</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② K-line 통신</button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)">③ LIN 통신</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ FlexRay 통신</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">LIN 통신</span></div>
+      </div>
+      <div class="quiz-q" data-correct="3" data-answered="0">
+        <div class="q-stem">문제23] LIN 통신의 기준전압으로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 2.5V</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 5V</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ 0V / 5V</button>
+          <button class="choice-btn correct-option" data-c="3" onclick="choose(this)">④ 12V</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">12V</span></div>
+      </div>
+      <div class="quiz-q" data-correct="1" data-answered="0">
+        <div class="q-stem">문제24] C-CAN, B-CAN의 통신주체로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 마스터 / 슬레이브</button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)">② 멀티마스터 (Multi-master)</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ 마스터 1개 전용</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 슬레이브 전용</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">멀티마스터 (Multi-master)</span></div>
+      </div>
+      <div class="quiz-q" data-correct="2" data-answered="0">
+        <div class="q-stem">문제25] LIN통신, KWP 2000, K-line의 통신주체로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 멀티마스터</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 피어 투 피어</button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)">③ 마스터 / 슬레이브 (Master / Slave)</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 단일 슬레이브</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">마스터 / 슬레이브 (Master / Slave)</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image11.png" alt="LIN 통신 적용 사양 및 통신주체 총정리" loading="lazy"></figure>
           <figure class="q-figure"><img src="images/image12.png" alt="LIN 통신 적용 사양 및 통신주체 총정리" loading="lazy"></figure>
           <figure class="q-figure"><img src="images/image14.png" alt="LIN 통신 적용 사양 및 통신주체 총정리" loading="lazy"></figure>
-        <div class="answer-box">
-          • 문제22 정답: <span class="answer-text" onclick="revealOne(this)">LIN 통신</span> &nbsp;|&nbsp;
-          • 문제23 정답: <span class="answer-text" onclick="revealOne(this)">12V</span><br>
-          • 문제24 정답: <span class="answer-text" onclick="revealOne(this)">멀티마스터 (Multi-master)</span> &nbsp;|&nbsp;
-          • 문제25 정답: <span class="answer-text" onclick="revealOne(this)">마스터 / 슬레이브 (Master / Slave)</span>
-        </div>
+        
         <div class="explanation">
           <p><strong>• 해설 및 원리:</strong> <strong>LIN 통신</strong>은 에탁스(ETACS/BCM) 마스터 제어기가 1선식 12V 배선 하나로 세이프티 파워 윈도우, 리모컨 시동, 도난 방지, 메모리 시트(IMS) 등 단순 액추에이터를 저렴하게 제어하는 서브 네트워크입니다.</p>
         </div>
@@ -1288,15 +1541,29 @@
           <span class="q-num">2편 문제 7 &amp; 8</span>
           <span class="q-tag">진단기 고장 검출 조건 3가지 및 타임아웃</span>
         </div>
-        <div class="actual-question">
-          문제7] 차량 네트워크 계통에 에러가 발생한 경우 진단 장비를 통해 고장 현상을 파악하면 다음의 3가지 경우로 나누어 분석한다. 고장 검출 조건 3가지를 쓰시오.<br>
-          문제8] 제어기 입장에서 다른 제어기로부터 메시지를 받아야 하는데, 상대편 제어기로부터 원하는 메시지를 수신하지 못할 경우 띄우는 것은 무엇인가?
+      <div class="quiz-q" data-correct="0" data-answered="0">
+        <div class="q-stem">문제7] 차량 네트워크 계통 에러 발생 시 진단 장비로 분석하는 고장 검출 조건 3가지로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn correct-option" data-c="0" onclick="choose(this)">① ① CAN bus off  ② CAN time out  ③ CAN 통신 불량</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② ① CAN bus off  ② CAN time out  ③ 전원 불량</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ ① CAN time out  ② CAN 통신 불량  ③ 접지 불량</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ ① CAN bus off  ② CAN 통신 불량  ③ 센서 불량</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">① CAN bus off  ② CAN time out  ③ CAN 통신 불량</span></div>
+      </div>
+      <div class="quiz-q" data-correct="3" data-answered="0">
+        <div class="q-stem">문제8] 제어기가 상대편 제어기로부터 원하는 메시지를 수신하지 못할 경우 띄우는 것으로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① CAN bus off</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② CAN 통신 불량</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ 게이트웨이 고장</button>
+          <button class="choice-btn correct-option" data-c="3" onclick="choose(this)">④ CAN time out</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">CAN time out</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image15.png" alt="진단기 고장 검출 조건 3가지 및 타임아웃" loading="lazy"></figure>
-        <div class="answer-box">
-          • 문제7 정답: <span class="answer-text" onclick="revealOne(this)">① CAN bus off &nbsp;&nbsp;② CAN time out &nbsp;&nbsp;③ CAN 통신 불량</span><br>
-          • 문제8 정답: <span class="answer-text" onclick="revealOne(this)">CAN time out</span>
-        </div>
+        
         <div class="explanation">
           <ul>
             <li><strong>① CAN bus off:</strong> 특정 ECU 내부 결함이나 심한 노이즈로 송신 에러 카운터가 255를 초과하면, 전체 버스 마비를 막기 위해 해당 ECU가 <strong>스스로 통신 버스를 차단(자가 격리)</strong>하는 상태입니다.</li>
@@ -1336,16 +1603,30 @@
           <span class="q-num">2편 문제 9 &amp; 10</span>
           <span class="q-tag">종단저항 병렬 계산 및 주선 단선 측정값</span>
         </div>
-        <div class="actual-question">
-          문제9] 다음 아래 그림과 같이 주선이 단선된 경우 다기능체크 커넥터에서 종단저항을 측정시 측정값을 쓰시오. (PCM 120Ω — 다기능 체크커넥터 — 주선 단선 — 자가진단 점검단자 — SJB 120Ω 회로)<br>
-          문제10] 다음 그림을 보고 종단저항을 구하시오. (120Ω 저항 2개 병렬 연결 회로)
+      <div class="quiz-q" data-correct="3" data-answered="0">
+        <div class="q-stem">문제9] 주선이 단선된 경우 다기능체크 커넥터에서 종단저항 측정값으로 옳은 것은? (PCM 120Ω — 다기능 체크커넥터 — 주선 단선 — 자가진단 점검단자 — SJB 120Ω)</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 0 Ω</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 60 Ω</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ ∞ Ω (무한대)</button>
+          <button class="choice-btn correct-option" data-c="3" onclick="choose(this)">④ 120 Ω</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">120 Ω</span></div>
+      </div>
+      <div class="quiz-q" data-correct="2" data-answered="0">
+        <div class="q-stem">문제10] 120Ω 저항 2개를 병렬 연결한 회로의 종단저항으로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 240 Ω</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 120 Ω</button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)">③ 60 Ω</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 30 Ω</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">60 Ω (풀이: (120 × 120) / (120 + 120) = 14400 / 240 = 60Ω)</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image16.png" alt="종단저항 병렬 계산 및 주선 단선 측정값" loading="lazy"></figure>
           <figure class="q-figure"><img src="images/image21.png" alt="종단저항 병렬 계산 및 주선 단선 측정값" loading="lazy"></figure>
-        <div class="answer-box">
-          • 문제9 정답: <span class="answer-text" onclick="revealOne(this)">120 Ω</span><br>
-          • 문제10 정답: <span class="answer-text" onclick="revealOne(this)">60 Ω (풀이: (120 × 120) / (120 + 120) = 14400 / 240 = 60Ω)</span>
-        </div>
+        
         <div class="explanation">
           <ul>
             <li><strong>문제 10번(정상 병렬 회로):</strong> 양 끝단의 120Ω 저항 두 개가 병렬로 연결되어 있으므로 합성 저항은
@@ -1397,19 +1678,29 @@
           <span class="q-num">2편 문제 11 &amp; 12</span>
           <span class="q-tag">CAN 통신 개발 배경 및 BUS 파형 형성 과정</span>
         </div>
-        <div class="actual-question">
-          문제11] 다음 내용이 옳으면 O 틀리면 X표에 해당하는 번호를 선택하여 쓰시오.
-          <div class="q-sub-box">-CAN 통신은 배기가스 규제가 강화되면서 정밀한 제어를 위해 데이터의 공유가 필요하게 되어 개발된 통신 방법이다</div>
-          <div style="margin-top:8px;">
-            문제12] bus 파형 형성 과정에서 다음 빈칸을 채우시오. &nbsp;&nbsp;<strong>[ 빈칸 1 ] ⇔ [ 빈칸 2 ] ⇔ [ 빈칸 3 ]</strong>
-          </div>
+      <div class="quiz-q" data-correct="0" data-answered="0">
+        <div class="q-stem">문제11] 다음 내용이 옳으면 O, 틀리면 X를 고르시오.</div>
+        <div class="q-desc">-CAN 통신은 배기가스 규제가 강화되면서 정밀한 제어를 위해 데이터의 공유가 필요하게 되어 개발된 통신 방법이다</div>
+        <div class="choices-box">
+          <button class="choice-btn correct-option" data-c="0" onclick="choose(this)">① O</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② X</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">O</span></div>
+      </div>
+      <div class="quiz-q" data-correct="0" data-answered="0">
+        <div class="q-stem">문제12] BUS 파형 형성 과정의 빈칸 [ 1 ] ⇔ [ 2 ] ⇔ [ 3 ]에 들어갈 순서로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn correct-option" data-c="0" onclick="choose(this)">① 마이크로컴퓨터 ⇔ CAN 컨트롤러 ⇔ CAN 트랜시버</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 마이크로컴퓨터 ⇔ CAN 트랜시버 ⇔ CAN 컨트롤러</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ CAN 컨트롤러 ⇔ 마이크로컴퓨터 ⇔ CAN 트랜시버</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ CAN 트랜시버 ⇔ 마이크로컴퓨터 ⇔ CAN 컨트롤러</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">마이크로컴퓨터 ⇔ CAN 컨트롤러 ⇔ CAN 트랜시버</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image22.png" alt="CAN 통신 개발 배경 및 BUS 파형 형성 과정" loading="lazy"></figure>
           <figure class="q-figure"><img src="images/image9.png" alt="CAN 통신 개발 배경 및 BUS 파형 형성 과정" loading="lazy"></figure>
-        <div class="answer-box">
-          • 문제11 정답: <span class="answer-text" onclick="revealOne(this)">O</span><br>
-          • 문제12 정답: <span class="answer-text" onclick="revealOne(this)">마이크로컴퓨터 ⇔ CAN 컨트롤러 ⇔ CAN 트랜시버</span>
-        </div>
+        
         <div class="explanation">
           <p><strong>• 해설 및 원리:</strong> 강화된 배기가스 규제를 만족하려면 엔진 ECU가 변속기·ABS·공조 제어기 등의 센서 값을 실시간으로 공유받아 정밀 분사·점화 제어를 해야 하므로 CAN 통신이 탄생했습니다. 이때 제어기 내부에서는 <strong>마이크로컴퓨터(연산) ⇔ CAN 컨트롤러(규약 변환·해석) ⇔ CAN 트랜시버(차동 파형 송·수신)</strong> 순서로 신호가 오갑니다.</p>
         </div>
@@ -1422,14 +1713,19 @@
           <span class="q-num">2편 문제 13</span>
           <span class="q-tag">다중 배선 구간(A, B, C선) 단선 고장 진단</span>
         </div>
-        <div class="actual-question">
-          문제13] 다음 아래 그림을 보고 종단 저항을 구하시오. (PCM 120Ω — 단선 — VDC/ABS, EPB, 다기능 체크커넥터, DATC — B선 단선 — 자가진단 점검단자 — C선 — 클러스터 120Ω / 조건: A, C선은 정상이고 B선이 단선일 경우)
+      <div class="quiz-q" data-correct="0" data-answered="0">
+        <div class="q-stem">문제13] 다음 그림(A, C선 정상, B선 단선)에서 종단저항 측정값으로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn correct-option" data-c="0" onclick="choose(this)">① 다기능체크 커넥터 ∞ Ω / 자가진단 커넥터 120 Ω</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 다기능체크 커넥터 120 Ω / 자가진단 커넥터 ∞ Ω</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ 다기능체크 커넥터 60 Ω / 자가진단 커넥터 60 Ω</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 다기능체크 커넥터 ∞ Ω / 자가진단 커넥터 ∞ Ω</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">다기능체크 커넥터: ∞ Ω (무한대) / 자가진단 커넥터: 120 Ω</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image24.png" alt="다중 배선 구간(A, B, C선) 단선 고장 진단" loading="lazy"></figure>
-        <div class="answer-box">
-          • A, C선은 정상이고 B선이 단선일 경우 다기능체크 커넥터에서 종단저항 측정시: <span class="answer-text" onclick="revealOne(this)">∞ Ω (무한대)</span><br>
-          • A, C선은 정상이고 B선이 단선일 경우 자기진단 커넥터에서 종단저항 측정시: <span class="answer-text" onclick="revealOne(this)">120 Ω</span>
-        </div>
+        
         <div class="explanation">
           <ul>
             <li><strong>다기능체크 커넥터 측정 (∞ Ω):</strong> 왼쪽 PCM 쪽 기존 단선과 오른쪽 B선 단선 사이에 갇혀 양쪽 종단저항(PCM 120Ω, 클러스터 120Ω)과 모두 물리적으로 단절되었으므로 <strong>무한대(∞ Ω)</strong>가 측정됩니다.</li>
@@ -1489,15 +1785,29 @@
           <span class="q-num">3편 문제 1 &amp; 2</span>
           <span class="q-tag">광학식 레인센서 및 통합형 레인센서</span>
         </div>
-        <div class="actual-question">
-          문제1] 다기능 스위치로부터 'Auto' 신호가 입력되면 와이퍼 모터 구동 제어를 앞창 유리의 상단 내면부에 설치된 센서가 강우량을 감지하여 운전자가 스위치를 조작하지 않고도 와이퍼 작동 시간 및 Low 속도 / High 속도로 자동으로 와이퍼를 제어하는 시스템을 말한다.<br>
-          문제2] 강우량, 빛의 밝기 및 일조량을 검출할 수 있으며 전방 와이퍼제어, 오토 라이트 제어, 중앙 공조 제어 등 3가지 시스템을 제어하는 것을 무엇이라고 하는가?
+      <div class="quiz-q" data-correct="1" data-answered="0">
+        <div class="q-stem">문제1] Auto 신호 입력 시 앞창 유리 상단 내면부 센서가 강우량을 감지해 와이퍼 작동 시간·속도를 자동 제어하는 시스템은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 조도센서</button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)">② 레인센서</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ 통합형 레인센서</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ TPMS</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">레인센서</span></div>
+      </div>
+      <div class="quiz-q" data-correct="2" data-answered="0">
+        <div class="q-stem">문제2] 강우량·빛의 밝기·일조량을 검출하여 전방 와이퍼제어, 오토 라이트 제어, 중앙 공조 제어 3가지 시스템을 제어하는 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 레인센서</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 조도센서</button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)">③ 통합형 레인센서</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ IBU</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">통합형 레인센서</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image25.png" alt="광학식 레인센서 및 통합형 레인센서" loading="lazy"></figure>
-        <div class="answer-box">
-          • 문제1 정답: <span class="answer-text" onclick="revealOne(this)">레인센서</span><br>
-          • 문제2 정답: <span class="answer-text" onclick="revealOne(this)">통합형 레인센서</span>
-        </div>
+        
         <div class="explanation">
           <p><strong>• 해설 및 원리:</strong> 앞유리 상단 안쪽의 LED에서 쏜 적외선 빛이 마른 유리에서는 100% 전반사되어 수광부로 돌아오지만, 빗방울이 맺히면 물방울 쪽으로 굴절되어 돌아오는 빛의 양이 줄어듭니다. 이 광량 변화로 와이퍼를 제어하는 것이 <strong>레인센서</strong>이며, 여기에 <strong>빛의 밝기(오토라이트)</strong>와 <strong>일조량(중앙 공조)</strong>까지 총 3가지를 검출·제어하는 센서가 <strong>통합형 레인센서</strong>입니다.</p>
         </div>
@@ -1541,11 +1851,19 @@
           <span class="q-num">3편 문제 3</span>
           <span class="q-tag">전장 회로 단자 전압 측정</span>
         </div>
-        <div class="actual-question">
-          문제3] 다음 아래그림에서 접지와 b사이의 전압은 몇볼트 인가?(단 저항은 무시한다) (13.8V 배터리, a점, 닫힌 스위치, b점, 하단 부하 저항, 접지 회로)
+      <div class="quiz-q" data-correct="3" data-answered="0">
+        <div class="q-stem">문제3] 다음 그림에서 접지와 b 사이의 전압은 몇 볼트인가? (단, 저항은 무시한다)</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 0V</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 6.9V</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ 12V</button>
+          <button class="choice-btn correct-option" data-c="3" onclick="choose(this)">④ 13.8V</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">13.8V</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image27.png" alt="전장 회로 단자 전압 측정" loading="lazy"></figure>
-        <div class="answer-box">정답: <span class="answer-text" onclick="revealOne(this)">13.8V</span></div>
+        
         <div class="explanation">
           <p><strong>• 해설 및 원리:</strong> 배터리(+) 단자(a점)의 13.8V 전원이 닫힌 스위치를 거쳐 b점까지 전기를 소비하는 부하(저항)를 아직 지나지 않고 직통 연결되어 있습니다. 문제 조건에서 배선 및 스위치 저항은 무시하므로 b점의 전위는 배터리와 동일한 <strong>13.8V</strong>이며, 접지(0V)와 측정 시 <strong>13.8V</strong>가 출력됩니다.</p>
         </div>
@@ -1558,15 +1876,29 @@
           <span class="q-num">3편 문제 4 &amp; 5</span>
           <span class="q-tag">키르히호프 전기 회로 법칙</span>
         </div>
-        <div class="actual-question">
-          문제4] 회로상에 유입된 전류와 유출된 전류는 같다는 어떤 법칙인가?<br>
-          문제5] 전압강하에의해 일어난 전압강하 값의 합은 전원 전압과 같다는 어떤 법칙인가?
+      <div class="quiz-q" data-correct="1" data-answered="0">
+        <div class="q-stem">문제4] 회로상에 유입된 전류와 유출된 전류는 같다는 법칙으로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 키르히호프 제2법칙</button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)">② 키르히호프 제1법칙</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ 옴의 법칙</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 플레밍의 법칙</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">키르히호프 제1법칙</span></div>
+      </div>
+      <div class="quiz-q" data-correct="2" data-answered="0">
+        <div class="q-stem">문제5] 전압강하에 의해 일어난 전압강하 값의 합은 전원 전압과 같다는 법칙으로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 키르히호프 제1법칙</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 옴의 법칙</button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)">③ 키르히호프 제2법칙</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 패러데이의 법칙</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">키르히호프 제2법칙</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image28.png" alt="키르히호프 전기 회로 법칙" loading="lazy"></figure>
-        <div class="answer-box">
-          • 문제4 정답: <span class="answer-text" onclick="revealOne(this)">키르히호프 제1법칙</span><br>
-          • 문제5 정답: <span class="answer-text" onclick="revealOne(this)">키르히호프 제2법칙</span>
-        </div>
+        
         <div class="explanation">
           <ul>
             <li><strong>키르히호프 제1법칙(전류 법칙):</strong> 회로 분기점으로 들어온 전류의 합과 갈라져 나간 전류의 합은 같습니다 (∑I<sub>유입</sub> = ∑I<sub>유출</sub>).</li>
@@ -1609,15 +1941,29 @@
           <span class="q-num">3편 문제 6 &amp; 7</span>
           <span class="q-tag">회로 전압강하 및 배선 저항 정상 기준</span>
         </div>
-        <div class="actual-question">
-          문제6] 다음 아래 회로에서 a지점과 b지점 사이의 전압강하 값은 몇V이내가 정상인가?<br>
-          문제7] 아래 회로에서 a ↔ b 사 이의 저항값은 얼마 이내가 정상은가?
+      <div class="quiz-q" data-correct="1" data-answered="0">
+        <div class="q-stem">문제6] 회로에서 a지점과 b지점 사이의 전압강하 값으로 정상인 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 0.1V 이내</button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)">② 0.3V 이내</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ 1V 이내</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 3V 이내</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">0.3V 이내</span></div>
+      </div>
+      <div class="quiz-q" data-correct="1" data-answered="0">
+        <div class="q-stem">문제7] 회로에서 a ↔ b 사이의 저항값으로 정상인 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 0.3 Ω 이내</button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)">② 1 Ω 이내</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ 10 Ω 이내</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 120 Ω 이내</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">1 Ω 이내</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image29.png" alt="회로 전압강하 및 배선 저항 정상 기준" loading="lazy"></figure>
-        <div class="answer-box">
-          • 문제6 정답: <span class="answer-text" onclick="revealOne(this)">0.3V 이내</span><br>
-          • 문제7 정답: <span class="answer-text" onclick="revealOne(this)">1 Ω 이내</span>
-        </div>
+        
         <div class="explanation">
           <p><strong>• 해설 및 원리:</strong> 실제 구리 배선과 닫힌 스위치 접점에는 미세한 접촉 저항이 존재하므로, 부하 작동 상태에서 a와 b 지점 사이의 전압강하는 <strong>0.3V 이내</strong>, 전원 차단 후 저항계 측정값은 <strong>1 Ω 이내</strong>여야 정상으로 판정합니다.</p>
         </div>
@@ -1630,19 +1976,41 @@
           <span class="q-num">3편 문제 8, 9 &amp; 10</span>
           <span class="q-tag">릴레이 보호 부품 · 모스펫 3요소 · 다이오드</span>
         </div>
-        <div class="actual-question">
-          문제8] 전자장치에서 사용하는 릴레이는 내부에 역기전력에 의한 전자회로 소손을 방지하기 위하여 설치되는 부품을 3가지 쓰시오.<br>
-          문제9] 모스펫의 3요소를 쓰시오.<br>
-          문제10] 순방향으로는 전류가 흐르고 역방향으로는 흐르지 않는 것을 무엇이라고 하는가?
+      <div class="quiz-q" data-correct="1" data-answered="0">
+        <div class="q-stem">문제8] 릴레이 내부에 역기전력에 의한 전자회로 소손을 방지하기 위해 설치되는 부품 3가지로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 캐패시터, 코일, 서지 업소버</button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)">② 캐패시터, 저항, 프리휠링 다이오드</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ 저항, 코일, 제너 다이오드</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 퓨즈, 저항, 프리휠링 다이오드</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">캐패시터, 저항, 프리휠링 다이오드</span></div>
+      </div>
+      <div class="quiz-q" data-correct="2" data-answered="0">
+        <div class="q-stem">문제9] 모스펫(MOSFET)의 3요소로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 이미터(E), 베이스(B), 컬렉터(C)</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 애노드(A), 캐소드(K), 게이트(G)</button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)">③ 게이트(G), 소스(S), 드레인(D)</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 게이트(G), 베이스(B), 드레인(D)</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">게이트(G), 소스(S), 드레인(D)</span></div>
+      </div>
+      <div class="quiz-q" data-correct="2" data-answered="0">
+        <div class="q-stem">문제10] 순방향으로는 전류가 흐르고 역방향으로는 흐르지 않는 소자로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 트랜지스터</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 릴레이</button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)">③ 다이오드</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 캐패시터</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">다이오드</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image30.png" alt="릴레이 보호 부품 · 모스펫 3요소 · 다이오드" loading="lazy"></figure>
           <figure class="q-figure"><img src="images/image31.png" alt="릴레이 보호 부품 · 모스펫 3요소 · 다이오드" loading="lazy"></figure>
           <figure class="q-figure"><img src="images/image32.png" alt="릴레이 보호 부품 · 모스펫 3요소 · 다이오드" loading="lazy"></figure>
-        <div class="answer-box">
-          • 문제8 정답: <span class="answer-text" onclick="revealOne(this)">캐패시터, 저항, 프리휠링 다이오드</span><br>
-          • 문제9 정답: <span class="answer-text" onclick="revealOne(this)">게이트(G), 소스(S), 드레인(D)</span><br>
-          • 문제10 정답: <span class="answer-text" onclick="revealOne(this)">다이오드</span>
-        </div>
+        
         <div class="explanation">
           <ul>
             <li><strong>릴레이 역기전력 보호 3부품:</strong> 릴레이 코일 전원을 OFF 할 때 자기장 붕괴로 튀어 오르는 수백 볼트의 고전압 스파이크(역기전력)가 ECU를 파손시키는 것을 막기 위해 코일과 병렬로 <strong>캐패시터, 저항, 프리휠링 다이오드</strong>를 설치합니다.</li>
@@ -1694,15 +2062,29 @@
           <span class="q-num">3편 문제 11 &amp; 12</span>
           <span class="q-tag">조도센서와 광전도소자(CdS)</span>
         </div>
-        <div class="actual-question">
-          문제11] 광전도소자(CdS)를 사용하여 빛의 밝기를 감지하며 광전도소자는 빛이 밝으면 저항이 감소하고 어두워지면 저항이 증가하는 특성을 갖고 있는센서는?<br>
-          문제12] 조도센서는 무엇을 사용하여 빛의 밝기를 감지하는가?
+      <div class="quiz-q" data-correct="1" data-answered="0">
+        <div class="q-stem">문제11] 광전도소자(CdS)를 사용하여 빛의 밝기를 감지하는 센서로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 레인센서</button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)">② 조도센서</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ TPMS</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 차고센서</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">조도센서</span></div>
+      </div>
+      <div class="quiz-q" data-correct="3" data-answered="0">
+        <div class="q-stem">문제12] 조도센서는 무엇을 사용하여 빛의 밝기를 감지하는가?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 포토다이오드</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 서미스터</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ 홀센서</button>
+          <button class="choice-btn correct-option" data-c="3" onclick="choose(this)">④ 광전도소자(CdS)</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">광전도소자(CdS)</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image33.png" alt="조도센서와 광전도소자(CdS)" loading="lazy"></figure>
-        <div class="answer-box">
-          • 문제11 정답: <span class="answer-text" onclick="revealOne(this)">조도센서</span><br>
-          • 문제12 정답: <span class="answer-text" onclick="revealOne(this)">광전도소자(CdS)</span>
-        </div>
+        
         <div class="explanation">
           <p><strong>• 해설 및 원리:</strong> <strong>광전도소자(CdS)</strong>는 빛 에너지를 받으면 저항이 줄어들고 어두워지면 저항이 커지는 광전도 효과를 이용합니다. 낮(밝음)에는 <strong>빛 ↑ → CdS 저항 ↓ → 전류 ↑ → 신호 전압 상승 → 전조등 OFF</strong>, 밤·터널(어두움)에는 <strong>빛 ↓ → CdS 저항 ↑ → 전류 ↓ → 신호 전압 하강 → 전조등 ON</strong>으로 작동합니다.</p>
         </div>
@@ -1715,15 +2097,29 @@
           <span class="q-num">3편 문제 13 &amp; 14</span>
           <span class="q-tag">전조등 시험기 좌우 진폭 및 높이 안전기준</span>
         </div>
-        <div class="actual-question">
-          문제13] 다음 전조등의 좌우 진폭 기준값을 쓰시오.<br>
-          문제14] 다음 안전기준 전조등 높이를 구하시오 (단, 전조등 높이는 70cm)
+      <div class="quiz-q" data-correct="0" data-answered="0">
+        <div class="q-stem">문제13] 전조등의 좌우 진폭 기준값으로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn correct-option" data-c="0" onclick="choose(this)">① 좌·좌 15cm 이내 / 좌·우 30cm 이내 / 우·좌 30cm 이내 / 우·우 30cm 이내</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 좌·좌 30cm 이내 / 좌·우 15cm 이내 / 우·좌 30cm 이내 / 우·우 30cm 이내</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ 모두 15cm 이내</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 좌·좌 15cm 이내 / 좌·우 15cm 이내 / 우·좌 30cm 이내 / 우·우 30cm 이내</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">좌·좌 15cm 이내 / 좌·우 30cm 이내 / 우·좌 30cm 이내 / 우·우 30cm 이내</span></div>
+      </div>
+      <div class="quiz-q" data-correct="1" data-answered="0">
+        <div class="q-stem">문제14] 안전기준 전조등 높이로 옳은 것은? (단, 전조등 높이는 70cm)</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① 15cm 이내</button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)">② 21cm 이내</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ 30cm 이내</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 35cm 이내</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">21cm 이내 (풀이: 3/10 × 70 = 21cm)</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image34.png" alt="전조등 시험기 좌우 진폭 및 높이 안전기준" loading="lazy"></figure>
-        <div class="answer-box">
-          • 문제13 정답: <span class="answer-text" onclick="revealOne(this)">좌,좌: 15cm이내 &nbsp;&nbsp;좌,우: 30cm이내 &nbsp;&nbsp;우,좌: 30cm이내 &nbsp;&nbsp;우,우: 30cm이내</span><br>
-          • 문제14 정답: <span class="answer-text" onclick="revealOne(this)">21cm이내 (풀이: 3/10 × 70 = 21cm)</span>
-        </div>
+        
         <div class="explanation">
           <p><strong>• 해설 및 원리:</strong> 전방 10m 거리 스크린 기준, 우측통행 도로에서 중앙선 너머 맞은편 운전자의 눈부심을 유발하는 <strong>좌측 전조등의 좌측 편차(좌, 좌)만 15cm 이내</strong>로 엄격히 제한하고 나머지 세 방향은 모두 <strong>30cm 이내</strong>입니다. 상하 진폭의 하향 한계는 전조등 높이(H)의
           <span class="frac"><span class="num">3</span><span class="den">10</span></span> 이내이므로
@@ -1763,16 +2159,30 @@
           <span class="q-num">3편 문제 15 &amp; 16</span>
           <span class="q-tag">통합바디제어 유닛(IBU) 및 TPMS</span>
         </div>
-        <div class="actual-question">
-          문제15] 바디 컨트롤 모듈(Body Control Module), 스마트키 유닛(SMK), 타이어 공기압 경보 시스템(TPMS) 및 이모빌라이저 기능을 통합한 유닛을 무엇이라고 하는가?<br>
-          문제16] 차량의 운행 조건에 영향을 줄 수 있는 타이어 내부 압력 변화를 경고하기 위해 타이어 내부의 압력 및 온도를 지속적으로 감시하는 장치는 무엇이라고 하는가?
+      <div class="quiz-q" data-correct="1" data-answered="0">
+        <div class="q-stem">문제15] BCM, 스마트키 유닛(SMK), TPMS 및 이모빌라이저 기능을 통합한 유닛으로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① TPMS</button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)">② IBU</button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)">③ SMK</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ BCM</button>
         </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">통합바디제어 유닛(IBU)</span></div>
+      </div>
+      <div class="quiz-q" data-correct="2" data-answered="0">
+        <div class="q-stem">문제16] 타이어 내부의 압력 및 온도를 지속적으로 감시하는 장치로 옳은 것은?</div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)">① IBU</button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)">② 레인센서</button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)">③ TPMS</button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)">④ 조도센서</button>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">TPMS (타이어 공기압 경보 시스템, 무선통신)</span></div>
+      </div>
+        
           <figure class="q-figure"><img src="images/image35.png" alt="통합바디제어 유닛(IBU) 및 TPMS" loading="lazy"></figure>
           <figure class="q-figure"><img src="images/image36.png" alt="통합바디제어 유닛(IBU) 및 TPMS" loading="lazy"></figure>
-        <div class="answer-box">
-          • 문제15 정답: <span class="answer-text" onclick="revealOne(this)">통합바디제어 유닛(IBU)</span><br>
-          • 문제16 정답: <span class="answer-text" onclick="revealOne(this)">TPMS (타이어 공기압 경보 시스템, 무선통신)</span>
-        </div>
+        
         <div class="explanation">
           <ul>
             <li><strong>통합바디제어 유닛(IBU):</strong> 기존 개별 모듈이던 <strong>BCM + SMK + TPMS + 이모빌라이저(도난방지)</strong> 4가지 기능을 단일 제어기로 통합하여 배선 중량과 원가를 절감하고 내부 데이터 공유 속도를 높인 장치입니다.</li>
@@ -1879,6 +2289,61 @@
         el.classList.toggle('revealed');
       }
     }
+
+    /* ---------- 객관식 퀴즈 로직 ---------- */
+    function choose(btn) {
+      const q = btn.closest('.quiz-q');
+      if (!q || q.dataset.answered === '1') return;
+      q.dataset.answered = '1';
+      const correctIdx = q.dataset.correct;
+      q.querySelectorAll('.choice-btn').forEach(b => { b.disabled = true; });
+      if (btn.dataset.c === correctIdx) {
+        btn.classList.add('correct');
+        q.dataset.result = 'ok';
+      } else {
+        btn.classList.add('wrong');
+        q.dataset.result = 'no';
+        q.querySelectorAll('.choice-btn').forEach(b => { if (b.dataset.c === correctIdx) b.classList.add('correct'); });
+      }
+      const card = q.closest('.q-card');
+      const all = card.querySelectorAll('.quiz-q');
+      if ([...all].every(x => x.dataset.answered === '1')) card.classList.add('complete');
+      updateScore();
+    }
+
+    function updateScore() {
+      const total = document.querySelectorAll('.quiz-q').length;
+      const correct = document.querySelectorAll('.quiz-q[data-result="ok"]').length;
+      const el = document.getElementById('scoreBadge');
+      if (el) el.textContent = 'SCORE ' + correct + '/' + total;
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('.quiz-q').forEach(q => {
+        q.dataset.answered = '0';
+        q.dataset.result = '';
+        q.querySelectorAll('.choice-btn').forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); });
+      });
+      document.querySelectorAll('.q-card').forEach(c => c.classList.remove('complete'));
+      updateScore();
+    }
+
+    function toggleMode() {
+      const body = document.body;
+      const btn = document.getElementById('modeBtn');
+      if (body.classList.contains('quiz-mode')) {
+        body.classList.remove('quiz-mode');
+        body.classList.add('notes-mode');
+        btn.textContent = '📝 문제풀기 모드';
+      } else {
+        body.classList.remove('notes-mode');
+        body.classList.add('quiz-mode');
+        btn.textContent = '📖 정리노트 보기';
+      }
+    }
+
+    updateScore();
+
   </script>
 </body>
 </html>
