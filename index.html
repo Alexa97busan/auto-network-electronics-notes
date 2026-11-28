@@ -1574,6 +1574,8 @@
        ================================================================ */
     .ds-device {
       width: min(800px, 100%);
+      --gx: 28%;
+      --gy: 12%;
       padding: 16px clamp(10px, 2vw, 22px) 14px;
       border-radius: 22px 22px 40px 40px;
       background:
@@ -1652,22 +1654,51 @@
       text-align: center;
     }
 
-    /* 화면: 실제 DS처럼 중성 흰색 LCD */
+    /* 화면: 실제 DS처럼 중성 흰색 LCD + 유리/픽셀 필터 */
     .ds-lcd {
       width: 100%;
       max-width: none;
       aspect-ratio: 4 / 3;
-      border-radius: 2px;
+      border-radius: 3px;
       background: radial-gradient(120% 100% at 50% 0%, #FFFFFF 0%, #FAFBF9 42%, #EEF0ED 100%);
       color: #1B1E24;
-      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55), inset 0 0 28px rgba(20, 24, 30, 0.08);
+      box-shadow:
+        inset 0 0 0 1px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 0 28px rgba(20, 24, 30, 0.08),
+        inset 0 0 60px rgba(205, 222, 245, 0.06),
+        0 0 24px rgba(232, 243, 255, 0.18);
+    }
+    .ds-lcd::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      border-radius: inherit;
+      background:
+        radial-gradient(120% 90% at var(--gx, 28%) var(--gy, 12%),
+          rgba(255, 255, 255, 0.24) 0%,
+          rgba(255, 255, 255, 0.10) 16%,
+          rgba(255, 255, 255, 0) 42%),
+        linear-gradient(118deg,
+          rgba(255, 255, 255, 0.15) 0%,
+          rgba(255, 255, 255, 0.035) 20%,
+          rgba(255, 255, 255, 0) 34%,
+          rgba(255, 255, 255, 0) 70%,
+          rgba(255, 255, 255, 0.045) 100%),
+        linear-gradient(180deg, rgba(210, 228, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 55%, rgba(190, 205, 225, 0.03) 100%),
+        radial-gradient(140% 120% at 50% 50%, transparent 56%, rgba(175, 198, 230, 0.09) 100%);
+      transition: opacity 0.2s ease;
     }
     .ds-lcd::after {
+      z-index: 5;
       background:
-        repeating-linear-gradient(to bottom, rgba(20, 24, 30, 0.035) 0 1px, transparent 1px 3px),
-        linear-gradient(115deg, rgba(255, 255, 255, 0.34) 0%, transparent 30%),
-        radial-gradient(120% 90% at 50% 50%, transparent 62%, rgba(20, 24, 30, 0.07) 100%);
+        repeating-linear-gradient(to bottom, rgba(20, 24, 30, 0.018) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(to right, rgba(20, 24, 30, 0.007) 0 1px, transparent 1px 4px),
+        radial-gradient(125% 95% at 50% 50%, transparent 62%, rgba(15, 20, 30, 0.08) 100%);
     }
+    .ds-lcd.ds-flat::before { opacity: 0; }
     .ds-status { border-bottom-color: rgba(27, 30, 36, 0.22); }
     .ds-tag { background: #1B1E24; color: #F7F8F4; }
     .ds-qcount, .ds-qno, .ds-bhead, .ds-feedback, .ds-bfoot, .ds-modelabel,
@@ -1844,7 +1875,6 @@
       text-align: center;
       background:
         radial-gradient(circle at 50% 16%, rgba(254, 203, 0, 0.10), transparent 45%),
-        repeating-linear-gradient(45deg, rgba(13, 14, 18, 0.018) 0 2px, transparent 2px 8px),
         linear-gradient(180deg, #FFFFFF 0%, #F3F4F0 100%);
     }
     .ds-ht-brand {
@@ -1898,9 +1928,7 @@
     .ds-ht-hint b { color: var(--crimson-sobr); font-family: 'Silkscreen', monospace; }
 
     .ds-home-bottom {
-      background:
-        radial-gradient(rgba(27, 30, 36, 0.07) 0.6px, transparent 0.6px) 0 0 / 10px 10px,
-        linear-gradient(180deg, #FFFFFF 0%, #F2F3EF 100%);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F2F3EF 100%);
       padding: clamp(6px, 2cqw, 12px);
     }
     .ds-home-head {
@@ -3287,7 +3315,7 @@
       <div class="ug-row"><span class="ug-btn">⚡ 자동 넘김 · 켜짐/꺼짐</span><span>켜짐이면 정답을 맞힌 뒤 잠시 후 다음 문제로 저절로 넘어갑니다. 꺼짐(수동)이면 직접 <strong>[다음 문제 ▶]</strong>를 눌러야 넘어갑니다.</span></div>
       <div class="ug-row"><span class="ug-btn">🖥 데스크탑</span><span>가상 컴퓨터 바탕화면을 엽니다. 아이콘을 눌러 문제 창·오답노트·성적·설정을 열고, 창을 끌어 옮기며 실제 PC처럼 씁니다.</span></div>
       <div class="ug-row"><span class="ug-btn">◈ 모드 선택</span><span>시작할 때 나오는 <strong>모드 선택 화면</strong>을 다시 엽니다. 데스크탑 모드와 닌텐도 모드 중에서 고릅니다.</span></div>
-      <div class="ug-row"><span class="ug-btn">🎮 닌텐도 모드</span><span>실제 <strong>DS 기기</strong>처럼 부팅 로고가 나오고 <strong>홈 메뉴</strong>에서 1편·2편·3편·오답 복습·데스크탑을 고릅니다. <strong>방향키·A·START</strong> 또는 터치로 조작하고, <strong>MENU</strong> 버튼으로 언제든 홈으로 돌아옵니다. 부팅 로고는 <strong>POWER</strong>로 다시 볼 수 있고, <strong>Esc</strong>나 [✕ 일반 화면]으로 나갑니다. 해설이 길면 <strong>[해설 크게]</strong>를 누릅니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">🎮 닌텐도 모드</span><span>실제 <strong>DS 기기</strong>처럼 부팅 로고가 나오고 <strong>홈 메뉴</strong>에서 1편·2편·3편·오답 복습·데스크탑을 고릅니다. <strong>방향키·A·START</strong> 또는 터치로 조작하고, <strong>MENU</strong> 버튼으로 언제든 홈으로 돌아옵니다. 부팅 로고는 <strong>POWER</strong>로 다시 볼 수 있고, <strong>Esc</strong>나 [✕ 일반 화면]으로 나갑니다. 해설이 길면 <strong>[해설 크게]</strong>를 누릅니다. 화면에는 유리 반사·픽셀 그리드 필터가 입혀지며, 기기 아래 <strong>LCD</strong> 버튼으로 끌 수 있습니다.</span></div>
       <div class="ug-row"><span class="ug-btn">🌙 1-BIT 인버트</span><span>화면 색을 어둡게 바꾸는 <strong>다크 모드</strong>입니다. 밤에 눈이 편합니다.</span></div>
       <div class="ug-row"><span class="ug-btn">A− / A+</span><span>글자를 작게 / 크게 합니다.</span></div>
       <div class="ug-row"><span class="ug-btn">🔀 셔플</span><span>문제 순서를 무작위로 섞습니다.</span></div>
@@ -5355,7 +5383,7 @@
       <div class="ds-face">
         <div class="ds-leds">
           <button type="button" class="ds-led ds-on" id="dsSoundBtn" title="소리 켜기/끄기 (M)">SOUND</button>
-          <button type="button" class="ds-led ds-on" id="dsLcdBtn" title="액정 필터 켜기/끄기">LCD</button>
+          <button type="button" class="ds-led ds-on" id="dsLcdBtn" title="화면 필터(유리 반사·픽셀 그리드) 켜기/끄기">LCD</button>
         </div>
         <button type="button" class="ds-powerbtn" id="dsPowerBtn" title="전원을 다시 켭니다 (부팅 로고)"><span aria-hidden="true">⏻</span> POWER</button>
         <div class="ds-grill" aria-hidden="true">
@@ -6366,6 +6394,26 @@
     ['dsBootTop', 'dsBootBottom'].forEach(id => {
       dsEl(id).addEventListener('click', () => { if (dsState.booting) dsBootDone(); });
     });
+
+    /* 화면 유리 반사 — 포인터를 따라 미세하게 움직임 (마우스 환경) */
+    (function dsGlassGlare() {
+      const dev = document.querySelector('.ds-device');
+      if (!dev || !window.matchMedia || !window.matchMedia('(hover: hover)').matches) return;
+      let raf = 0;
+      let gx = 28, gy = 12;
+      dev.addEventListener('pointermove', e => {
+        const r = dev.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        gx = Math.max(8, Math.min(92, ((e.clientX - r.left) / r.width) * 100));
+        gy = Math.max(6, Math.min(94, ((e.clientY - r.top) / r.height) * 100));
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          dev.style.setProperty('--gx', gx.toFixed(1) + '%');
+          dev.style.setProperty('--gy', gy.toFixed(1) + '%');
+        });
+      });
+    })();
 
     document.addEventListener('keydown', function (e) {
       if (!document.body.classList.contains('ds-mode')) return;
