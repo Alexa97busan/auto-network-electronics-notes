@@ -2000,6 +2000,12 @@
       .ds-tile-name { font-size: 7.5px; }
       .ds-hinge { margin-inline: 4px; }
     }
+    @media (max-width: 480px) {
+      .ds-brand { display: none; }
+      .ds-topbar { justify-content: flex-end; }
+      .ds-topbar-actions { gap: 4px; }
+      .ds-overlay .btn { padding: 5px 7px; font-size: 9px; }
+    }
     @media (max-height: 980px) and (min-width: 881px) {
       .ds-toprow { grid-template-columns: 1fr minmax(0, 430px) 1fr; }
       .ds-bezel { width: min(430px, 100%); }
