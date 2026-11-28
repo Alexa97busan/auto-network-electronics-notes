@@ -5824,6 +5824,15 @@
       os.hidden = false;
       document.body.classList.add('desk-mode');
       if (first) {
+        osState.prevNotes = document.body.classList.contains('notes-mode');
+        osState.prevRecall = document.body.classList.contains('recall-mode');
+        osState.prevFocus = document.body.classList.contains('focus-mode');
+        if (osState.prevNotes) {
+          document.body.classList.remove('notes-mode');
+          document.body.classList.add('quiz-mode');
+        }
+        if (osState.prevRecall) document.body.classList.remove('recall-mode');
+        if (osState.prevFocus) document.body.classList.remove('focus-mode');
         osCacheCards();
         osStartClock();
         osState.cascade = 0;
@@ -5850,6 +5859,13 @@
       document.body.classList.remove('desk-mode');
       osState.open = false;
       osSetPageInert(false);
+      if (osState.prevNotes) {
+        document.body.classList.remove('quiz-mode');
+        document.body.classList.add('notes-mode');
+      }
+      if (osState.prevRecall) document.body.classList.add('recall-mode');
+      if (osState.prevFocus) document.body.classList.add('focus-mode');
+      osState.prevNotes = osState.prevRecall = osState.prevFocus = false;
       if (osState.clock) { clearInterval(osState.clock); osState.clock = null; }
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
