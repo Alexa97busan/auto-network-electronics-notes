@@ -2458,6 +2458,10 @@
     .os-icon:active .os-folder { transform: translateY(1px); }
     .os-icon.dragging { cursor: grabbing; z-index: 4; }
     .os-icon.dragging .os-folder { transform: translateY(-3px); box-shadow: var(--os-sh-lg), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
+    /* 자유 배치 레이어: 아이콘을 옮기면 바탕화면 어디든 놓을 수 있음 */
+    .os-free { position: absolute; inset: 34px 0 0 0; z-index: 2; pointer-events: none; }
+    .os-free .os-icon { position: absolute; left: 0; top: 0; pointer-events: auto; }
+    .os-slot { display: block; flex: none; }
 
     .os-folder {
       position: relative;
@@ -7208,23 +7212,43 @@
       osOpenApp(a);
     }
 
-    /* ---------- 데스크톱 아이콘 드래그 (위치 저장) ---------- */
+    /* ---------- 데스크톱 아이콘 드래그 (바탕화면 어디든, 위치 저장) ---------- */
     (function osIconDrag() {
       const box = document.getElementById('osIcons');
-      if (!box) return;
-      const KEY = 'os-icon-pos-v1';
+      const desk = document.getElementById('deskOS');
+      if (!box || !desk) return;
+      let layer = desk.querySelector('.os-free');
+      if (!layer) {
+        layer = document.createElement('div');
+        layer.className = 'os-free';
+        desk.appendChild(layer);
+      }
+      const KEY = 'os-icon-pos-v2';
       let saved = {};
       try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
       const keyOf = el => (el.querySelector('.os-icon-name')?.textContent || el.dataset.app || '').trim();
-      const place = (el, p) => { el.style.transform = p ? `translate(${p.x}px, ${p.y}px)` : ''; };
+      // 아이콘을 자유 배치 레이어로 옮기고, 격자에는 같은 크기의 빈 칸을 남겨 다른 아이콘이 밀리지 않게 함
+      const detach = (el, left, top) => {
+        if (el.parentElement === layer) return;
+        const slot = document.createElement('span');
+        slot.className = 'os-slot';
+        slot.style.width = (el.offsetWidth || 92) + 'px';
+        slot.style.height = (el.offsetHeight || 104) + 'px';
+        el.parentNode.insertBefore(slot, el);
+        layer.appendChild(el);
+        el.style.left = left + 'px';
+        el.style.top = top + 'px';
+      };
       const icons = [...box.querySelectorAll('.os-icon')];
-      icons.forEach(el => place(el, saved[keyOf(el)]));
+      icons.forEach(el => {
+        const p = saved[keyOf(el)];
+        if (p) detach(el, p.x, p.y);
+      });
       let drag = null, lastDragEnd = 0;
       icons.forEach(el => {
         el.addEventListener('pointerdown', e => {
           if (e.button !== 0) return;
-          const cur = saved[keyOf(el)] || { x: 0, y: 0 };
-          drag = { el, id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: cur.x, oy: cur.y, moved: false };
+          drag = { el, id: e.pointerId, sx: e.clientX, sy: e.clientY, moved: false };
         });
         el.addEventListener('pointermove', e => {
           if (!drag || drag.el !== el || drag.id !== e.pointerId) return;
@@ -7232,14 +7256,18 @@
           if (!drag.moved) {
             if (Math.hypot(dx, dy) < 5) return;
             drag.moved = true;
+            const r = el.getBoundingClientRect(), lr = layer.getBoundingClientRect();
+            drag.ox = r.left - lr.left;
+            drag.oy = r.top - lr.top;
+            detach(el, drag.ox, drag.oy);
             el.setPointerCapture(e.pointerId);
             el.classList.add('dragging');
           }
-          const minX = -el.offsetLeft, maxX = box.clientWidth - el.offsetWidth - el.offsetLeft;
-          const minY = -el.offsetTop, maxY = box.clientHeight - el.offsetHeight - el.offsetTop;
-          drag.x = Math.min(maxX, Math.max(minX, drag.ox + dx));
-          drag.y = Math.min(maxY, Math.max(minY, drag.oy + dy));
-          place(el, { x: drag.x, y: drag.y });
+          const maxX = layer.clientWidth - el.offsetWidth, maxY = layer.clientHeight - el.offsetHeight;
+          drag.x = Math.min(maxX, Math.max(0, drag.ox + dx));
+          drag.y = Math.min(maxY, Math.max(0, drag.oy + dy));
+          el.style.left = drag.x + 'px';
+          el.style.top = drag.y + 'px';
         });
         const end = () => {
           if (!drag || drag.el !== el) return;
@@ -7254,8 +7282,8 @@
         el.addEventListener('pointerup', end);
         el.addEventListener('pointercancel', end);
       });
-      // 드래그로 끝난 클릭은 앱을 열지 않음
-      box.addEventListener('click', e => {
+      // 드래그로 끝난 클릭은 앱을 열지 않음 (아이콘이 레이어로 옮겨져도 동작하도록 데스크 전체에서 확인)
+      desk.addEventListener('click', e => {
         if (Date.now() - lastDragEnd < 350) { e.stopPropagation(); e.preventDefault(); }
       }, true);
     })();
