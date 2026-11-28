@@ -2306,6 +2306,11 @@
       background: #0B1220;
     }
     .desk-os[hidden] { display: none; }
+    .desk-os {
+      --os-sh-sm: 0 1px 2px rgba(0, 0, 0, 0.2), 0 3px 8px rgba(0, 0, 0, 0.14);
+      --os-sh-md: 0 2px 4px rgba(0, 0, 0, 0.12), 0 8px 18px rgba(0, 0, 0, 0.2), 0 18px 36px rgba(0, 0, 0, 0.14);
+      --os-sh-lg: 0 4px 8px rgba(0, 0, 0, 0.16), 0 16px 32px rgba(0, 0, 0, 0.26), 0 36px 72px rgba(0, 0, 0, 0.24);
+    }
     .os-menubar, .os-icons, .os-dock, .os-win-bar, .os-hint { user-select: none; }
 
     .os-bg {
@@ -2334,7 +2339,7 @@
       padding: 0 8px;
       background: var(--bg-pure);
       border-bottom: 1.5px solid var(--ink-black);
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28);
+      box-shadow: var(--os-sh-sm);
     }
     .os-apple {
       display: grid;
@@ -2348,7 +2353,7 @@
       font-size: 13px;
       font-weight: 700;
       color: #0D0E12;
-      box-shadow: 1px 1px 0 rgba(13, 14, 18, 0.5);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
     }
     .os-menuleft, .os-menuright { display: flex; align-items: center; gap: 2px; min-width: 0; }
     .os-menuright { margin-left: auto; gap: 6px; }
@@ -2385,7 +2390,7 @@
       padding: 4px;
       background: var(--bg-pure);
       border: 1.5px solid var(--ink-black);
-      box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.32);
+      box-shadow: var(--os-sh-md);
       font-size: 12px;
     }
     .os-menu-pop[hidden] { display: none; }
@@ -2440,7 +2445,9 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      cursor: pointer;
+      cursor: grab;
+      touch-action: none;
+      position: relative;
       text-align: center;
     }
     .os-icon:hover, .os-icon:focus-visible {
@@ -2449,6 +2456,8 @@
       outline: none;
     }
     .os-icon:active .os-folder { transform: translateY(1px); }
+    .os-icon.dragging { cursor: grabbing; z-index: 4; }
+    .os-icon.dragging .os-folder { transform: translateY(-3px); box-shadow: var(--os-sh-lg), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
 
     .os-folder {
       position: relative;
@@ -2459,8 +2468,8 @@
       background: var(--grad-gold);
       border: 1.5px solid var(--ink-black);
       border-radius: 2px;
-      box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: var(--os-sh-sm), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
     }
     .os-folder::before {
       content: "";
@@ -2484,7 +2493,7 @@
     }
     .os-icon:hover .os-folder, .os-icon:focus-visible .os-folder {
       transform: translateY(-2px);
-      box-shadow: 3px 5px 0 rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      box-shadow: var(--os-sh-md), inset 0 1px 0 rgba(255, 255, 255, 0.55);
     }
     .os-folder.cobalt { background: var(--grad-cobalt); }
     .os-folder.crimson { background: var(--grad-crimson); }
@@ -2545,7 +2554,7 @@
       padding: 5px 8px;
       background: var(--bg-pure);
       border: 1.5px solid var(--ink-black);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+      box-shadow: var(--os-sh-md), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
     .os-dockbtn {
       position: relative;
@@ -2560,9 +2569,50 @@
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease;
+      transform-origin: 50% 100%;
+      box-shadow: var(--os-sh-sm);
+      transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
     }
-    .os-dockbtn:hover { transform: translateY(-4px); }
+    .os-dockbtn:hover, .os-dockbtn:focus-visible {
+      transform: translateY(-10px) scale(1.2);
+      box-shadow: var(--os-sh-md);
+      z-index: 2;
+      outline: none;
+    }
+    .os-dockbtn:hover + .os-dockbtn, .os-dockbtn:has(+ .os-dockbtn:hover) { transform: translateY(-5px) scale(1.09); }
+    .os-dockbtn::before, .os-dockbtn::after {
+      position: absolute;
+      left: 50%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .os-dockbtn::after {
+      content: attr(data-tip);
+      bottom: calc(100% + 13px);
+      transform: translate(-50%, 4px);
+      padding: 4px 9px;
+      background: rgba(13, 14, 18, 0.9);
+      color: #FFFFFF;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+      border-radius: 6px;
+      box-shadow: var(--os-sh-md);
+    }
+    .os-dockbtn::before {
+      content: "";
+      bottom: calc(100% + 9px);
+      width: 8px;
+      height: 8px;
+      background: rgba(13, 14, 18, 0.9);
+      transform: translate(-50%, 4px) rotate(45deg);
+    }
+    .os-dockbtn:hover::before, .os-dockbtn:hover::after, .os-dockbtn:focus-visible::before, .os-dockbtn:focus-visible::after { opacity: 1; }
+    .os-dockbtn:hover::after, .os-dockbtn:focus-visible::after { transform: translate(-50%, 0); }
+    .os-dockbtn:hover::before, .os-dockbtn:focus-visible::before { transform: translate(-50%, 0) rotate(45deg); }
     .os-dockbtn.cobalt { background: var(--grad-cobalt); color: #FFFFFF; }
     .os-dockbtn.crimson { background: var(--grad-crimson); color: #FFFFFF; }
     .os-dockbtn.gold { background: var(--grad-gold); }
@@ -2606,11 +2656,12 @@
       max-height: calc(100vh - 128px);
       background: var(--bg-pure);
       border: 1.5px solid var(--ink-black);
-      box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.3), var(--shadow-layer-3);
+      box-shadow: var(--os-sh-md);
+      transition: box-shadow 0.3s ease;
       pointer-events: auto;
       overflow: hidden;
     }
-    .os-win.os-active { box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.38), 0 20px 54px rgba(0, 0, 0, 0.55); }
+    .os-win.os-active { box-shadow: var(--os-sh-lg); }
     .os-win.os-win-max { left: 6px !important; top: 6px !important; width: calc(100vw - 12px) !important; height: calc(100vh - 128px) !important; max-height: none; }
     .os-win.os-win-min { display: none; }
 
@@ -2789,7 +2840,7 @@
       place-items: center;
       background: var(--grad-gold);
       border: 1.5px solid var(--ink-black);
-      box-shadow: 3px 3px 0 rgba(13, 14, 18, 0.25);
+      box-shadow: var(--os-sh-sm);
       font-family: 'Silkscreen', monospace;
       font-size: 26px;
     }
@@ -2838,7 +2889,7 @@
       font-weight: 700;
       padding: 6px 12px;
       cursor: pointer;
-      box-shadow: 0 2px 0 rgba(13, 14, 18, 0.25);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
     }
     .os-btn:hover { background: var(--grad-gold); }
     .os-btn:active { transform: translateY(1px); box-shadow: none; }
@@ -3192,15 +3243,15 @@
     <div class="os-windows" id="osWindows"></div>
 
     <div class="os-dock" id="osDock" role="toolbar" aria-label="독">
-      <button class="os-dockbtn gold" data-app="quiz" title="문제 풀기"><span>✓</span><i class="os-run"></i></button>
-      <button class="os-dockbtn crimson os-desk-hide" data-app="wrong" title="오답노트"><span>✕</span><i class="os-run"></i></button>
-      <button class="os-dockbtn os-desk-hide" data-app="stats" title="학습 성적"><span>%</span><i class="os-run"></i></button>
-      <button class="os-dockbtn" data-app="settings" title="시스템 설정"><span>⚙</span><i class="os-run"></i></button>
-      <button class="os-dockbtn os-desk-hide" data-app="print" title="인쇄 / PDF"><span>▣</span><i class="os-run"></i></button>
+      <button class="os-dockbtn gold" data-app="quiz" data-tip="문제 풀기" aria-label="문제 풀기"><span>✓</span><i class="os-run"></i></button>
+      <button class="os-dockbtn crimson os-desk-hide" data-app="wrong" data-tip="오답노트" aria-label="오답노트"><span>✕</span><i class="os-run"></i></button>
+      <button class="os-dockbtn os-desk-hide" data-app="stats" data-tip="학습 성적" aria-label="학습 성적"><span>%</span><i class="os-run"></i></button>
+      <button class="os-dockbtn" data-app="settings" data-tip="시스템 설정" aria-label="시스템 설정"><span>⚙</span><i class="os-run"></i></button>
+      <button class="os-dockbtn os-desk-hide" data-app="print" data-tip="인쇄 / PDF" aria-label="인쇄 / PDF"><span>▣</span><i class="os-run"></i></button>
       <span class="os-docksep" aria-hidden="true"></span>
-      <button class="os-dockbtn" data-act="nintendo" title="닌텐도 모드"><span class="os-mini-ds-dock"><i></i><i></i></span></button>
-      <button class="os-dockbtn os-desk-hide" data-act="classic" title="클래식 화면"><span>▤</span></button>
-      <button class="os-dockbtn" data-act="modesel" title="모드 선택"><span>◈</span></button>
+      <button class="os-dockbtn" data-act="nintendo" data-tip="닌텐도 모드" aria-label="닌텐도 모드"><span class="os-mini-ds-dock"><i></i><i></i></span></button>
+      <button class="os-dockbtn os-desk-hide" data-act="classic" data-tip="클래식 화면" aria-label="클래식 화면"><span>▤</span></button>
+      <button class="os-dockbtn" data-act="modesel" data-tip="모드 선택" aria-label="모드 선택"><span>◈</span></button>
     </div>
 
     <div class="os-hint">† 정비노트 OS — 아이콘을 누르면 열립니다 · 창은 제목 부분을 끌어 옮깁니다</div>
@@ -7156,6 +7207,58 @@
       if (/^part[123]$/.test(a)) { osOpenApp('quiz', { part: a }); return; }
       osOpenApp(a);
     }
+
+    /* ---------- 데스크톱 아이콘 드래그 (위치 저장) ---------- */
+    (function osIconDrag() {
+      const box = document.getElementById('osIcons');
+      if (!box) return;
+      const KEY = 'os-icon-pos-v1';
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+      const keyOf = el => (el.querySelector('.os-icon-name')?.textContent || el.dataset.app || '').trim();
+      const place = (el, p) => { el.style.transform = p ? `translate(${p.x}px, ${p.y}px)` : ''; };
+      const icons = [...box.querySelectorAll('.os-icon')];
+      icons.forEach(el => place(el, saved[keyOf(el)]));
+      let drag = null, lastDragEnd = 0;
+      icons.forEach(el => {
+        el.addEventListener('pointerdown', e => {
+          if (e.button !== 0) return;
+          const cur = saved[keyOf(el)] || { x: 0, y: 0 };
+          drag = { el, id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: cur.x, oy: cur.y, moved: false };
+        });
+        el.addEventListener('pointermove', e => {
+          if (!drag || drag.el !== el || drag.id !== e.pointerId) return;
+          const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+          if (!drag.moved) {
+            if (Math.hypot(dx, dy) < 5) return;
+            drag.moved = true;
+            el.setPointerCapture(e.pointerId);
+            el.classList.add('dragging');
+          }
+          const minX = -el.offsetLeft, maxX = box.clientWidth - el.offsetWidth - el.offsetLeft;
+          const minY = -el.offsetTop, maxY = box.clientHeight - el.offsetHeight - el.offsetTop;
+          drag.x = Math.min(maxX, Math.max(minX, drag.ox + dx));
+          drag.y = Math.min(maxY, Math.max(minY, drag.oy + dy));
+          place(el, { x: drag.x, y: drag.y });
+        });
+        const end = () => {
+          if (!drag || drag.el !== el) return;
+          if (drag.moved) {
+            saved[keyOf(el)] = { x: drag.x, y: drag.y };
+            try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (err) { /* 저장 불가 환경은 무시 */ }
+            el.classList.remove('dragging');
+            lastDragEnd = Date.now();
+          }
+          drag = null;
+        };
+        el.addEventListener('pointerup', end);
+        el.addEventListener('pointercancel', end);
+      });
+      // 드래그로 끝난 클릭은 앱을 열지 않음
+      box.addEventListener('click', e => {
+        if (Date.now() - lastDragEnd < 350) { e.stopPropagation(); e.preventDefault(); }
+      }, true);
+    })();
 
     /* ---------- 아이콘 · 독 · 동기화 ---------- */
     document.querySelectorAll('#osIcons .os-icon').forEach(btn => {
