@@ -1085,6 +1085,7 @@
     body.ds-mode > .mode-banner,
     body.ds-mode > .document-wrapper,
     body.ds-mode > .triband-footer,
+    body.ds-mode > .desk-os,
     body.ds-mode > .focus-bar { display: none !important; }
     .ds-overlay {
       position: fixed;
@@ -1811,6 +1812,771 @@
       .ms-head { padding-top: 14px; padding-bottom: 10px; }
     }
 
+    /* ================================================================
+       데스크탑 OS — 가상 컴퓨터 (클래식 Mac OS / CDE 데스크톱 레퍼런스)
+       ================================================================ */
+    body.desk-mode { overflow: hidden; }
+    @media print { body.desk-mode { overflow: visible !important; } body.desk-mode .document-wrapper { display: block !important; } }
+
+    .desk-os {
+      position: fixed;
+      inset: 0;
+      z-index: 450;
+      overflow: hidden;
+      font-family: 'Noto Sans KR', -apple-system, 'Malgun Gothic', sans-serif;
+      color: var(--ink-black);
+      background: #0B1220;
+    }
+    .desk-os[hidden] { display: none; }
+    .os-menubar, .os-icons, .os-dock, .os-win-bar, .os-hint { user-select: none; }
+
+    .os-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 22% 16%, rgba(0, 35, 149, 0.55), transparent 44%),
+        radial-gradient(circle at 82% 86%, rgba(158, 11, 15, 0.36), transparent 48%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05), transparent 60%),
+        linear-gradient(160deg, #0A1020 0%, #111A33 46%, #0A0D16 100%);
+    }
+    .os-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.11) 0.8px, transparent 0.8px);
+      background-size: 16px 16px;
+      opacity: 0.6;
+    }
+    .os-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 7px);
+    }
+    .os-emblem {
+      position: absolute;
+      right: -3vw;
+      bottom: -14vh;
+      width: min(720px, 66vw);
+      height: auto;
+      color: var(--gold-sovereign);
+      opacity: 0.13;
+      pointer-events: none;
+    }
+
+    /* ---------- 메뉴바 ---------- */
+    .os-menubar {
+      position: relative;
+      z-index: 30;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 8px;
+      background: var(--bg-pure);
+      border-bottom: 1.5px solid var(--ink-black);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28);
+    }
+    .os-apple {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      margin-right: 4px;
+      background: var(--grad-gold);
+      border: 1.5px solid var(--ink-black);
+      font-family: 'Silkscreen', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0D0E12;
+      box-shadow: 1px 1px 0 rgba(13, 14, 18, 0.5);
+    }
+    .os-menuleft, .os-menuright { display: flex; align-items: center; gap: 2px; min-width: 0; }
+    .os-menuright { margin-left: auto; gap: 6px; }
+    .os-mbtn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-black);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .os-mbtn:hover, .os-mbtn.os-open { background: var(--grad-gold); border-color: var(--ink-black); }
+    .os-chip {
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border: 1px solid var(--ink-black);
+      background: var(--bg-pure);
+      color: var(--ink-black);
+      white-space: nowrap;
+    }
+    .os-mbtn.os-mode { border: 1px solid var(--ink-black); background: var(--bg-pure); font-size: 10.5px; padding: 2px 8px; }
+
+    .os-menu-pop {
+      position: absolute;
+      top: 32px;
+      left: 40px;
+      z-index: 40;
+      min-width: 230px;
+      padding: 4px;
+      background: var(--bg-pure);
+      border: 1.5px solid var(--ink-black);
+      box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.32);
+      font-size: 12px;
+    }
+    .os-menu-pop[hidden] { display: none; }
+    .os-menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      width: 100%;
+      padding: 5px 8px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-black);
+      font: inherit;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+    }
+    .os-menu-item:hover { background: var(--grad-gold); }
+    .os-menu-item kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+    .os-menu-sep { height: 1px; margin: 4px 6px; background: var(--ink-black); opacity: 0.25; }
+
+    /* ---------- 데스크톱 아이콘 ---------- */
+    .os-icons {
+      position: absolute;
+      z-index: 2;
+      top: 50px;
+      left: 16px;
+      bottom: 72px;
+      display: grid;
+      grid-template-columns: repeat(2, 92px);
+      grid-auto-rows: min-content;
+      align-content: start;
+      gap: 10px 6px;
+      overflow-y: auto;
+      padding: 4px 6px;
+      scrollbar-width: none;
+    }
+    .os-icons::-webkit-scrollbar { display: none; }
+    .os-icon {
+      width: 92px;
+      padding: 9px 4px 5px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #FFFFFF;
+      font: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .os-icon:hover, .os-icon:focus-visible {
+      border-color: rgba(254, 203, 0, 0.55);
+      background: rgba(255, 255, 255, 0.055);
+      outline: none;
+    }
+    .os-icon:active .os-folder { transform: translateY(1px); }
+
+    .os-folder {
+      position: relative;
+      display: block;
+      width: 60px;
+      height: 46px;
+      margin-top: 8px;
+      background: var(--grad-gold);
+      border: 1.5px solid var(--ink-black);
+      border-radius: 2px;
+      box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .os-folder::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 5px;
+      width: 26px;
+      height: 10px;
+      background: inherit;
+      border: 1.5px solid var(--ink-black);
+      border-bottom: 0;
+      border-radius: 2px 2px 0 0;
+    }
+    .os-folder::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: repeating-linear-gradient(45deg, rgba(13, 14, 18, 0.07) 0 2px, transparent 2px 6px);
+      pointer-events: none;
+    }
+    .os-icon:hover .os-folder, .os-icon:focus-visible .os-folder {
+      transform: translateY(-2px);
+      box-shadow: 3px 5px 0 rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .os-folder.cobalt { background: var(--grad-cobalt); }
+    .os-folder.crimson { background: var(--grad-crimson); }
+    .os-folder.paper { background: linear-gradient(180deg, #FFFFFF 0%, #E8ECF4 100%); }
+    .os-folder.ink { background: var(--grad-ink); }
+    .os-glyph {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-black);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .os-folder.cobalt .os-glyph { color: #FFFFFF; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5); }
+    .os-folder.crimson .os-glyph { color: #FFFFFF; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5); }
+    .os-folder.ink .os-glyph { color: var(--gold-sovereign); }
+    .os-mini-ds { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; gap: 2px; }
+    .os-mini-ds i {
+      display: block;
+      width: 22px;
+      height: 13px;
+      background: #DFEBC4;
+      border: 1.5px solid #0D0E12;
+      box-shadow: inset 0 0 0 2px #FBF8F0;
+    }
+    .os-icon-name {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.25;
+      padding: 1px 5px;
+      background: rgba(13, 14, 18, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      white-space: nowrap;
+    }
+    .os-icon-sub {
+      font-family: 'Silkscreen', monospace;
+      font-size: 7px;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.55);
+      white-space: nowrap;
+    }
+
+    /* ---------- 독 ---------- */
+    .os-dock {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      z-index: 25;
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      padding: 5px 8px;
+      background: var(--bg-pure);
+      border: 1.5px solid var(--ink-black);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+    }
+    .os-dockbtn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid var(--ink-black);
+      background: linear-gradient(180deg, #FFFFFF 0%, #E6EAF2 100%);
+      color: var(--ink-black);
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .os-dockbtn:hover { transform: translateY(-4px); }
+    .os-dockbtn.cobalt { background: var(--grad-cobalt); color: #FFFFFF; }
+    .os-dockbtn.crimson { background: var(--grad-crimson); color: #FFFFFF; }
+    .os-dockbtn.gold { background: var(--grad-gold); }
+    .os-dockbtn .os-run {
+      display: none;
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      margin-left: -2px;
+      background: var(--crimson-sobr);
+      border-radius: 50%;
+    }
+    .os-dockbtn.running .os-run { display: block; }
+    .os-docksep { width: 1px; align-self: stretch; margin: 4px 3px; background: var(--ink-black); opacity: 0.45; }
+    .os-mini-ds-dock { display: grid; gap: 1px; }
+    .os-mini-ds-dock i { display: block; width: 13px; height: 8px; background: #DFEBC4; border: 1px solid #0D0E12; }
+    .os-hint {
+      position: absolute;
+      left: 18px;
+      bottom: 16px;
+      z-index: 2;
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: 8.5px;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.5);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 5px;
+    }
+
+    /* ---------- 창 ---------- */
+    .os-windows { position: absolute; inset: 34px 0 0; z-index: 5; pointer-events: none; }
+    .os-win {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      min-width: 250px;
+      max-width: calc(100vw - 16px);
+      max-height: calc(100vh - 128px);
+      background: var(--bg-pure);
+      border: 1.5px solid var(--ink-black);
+      box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.3), var(--shadow-layer-3);
+      pointer-events: auto;
+      overflow: hidden;
+    }
+    .os-win.os-active { box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.38), 0 20px 54px rgba(0, 0, 0, 0.55); }
+    .os-win.os-win-max { left: 6px !important; top: 6px !important; width: calc(100vw - 12px) !important; height: calc(100vh - 128px) !important; max-height: none; }
+    .os-win.os-win-min { display: none; }
+
+    .os-win-bar {
+      position: relative;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      height: 28px;
+      padding: 0 6px;
+      background:
+        repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.75) 0 1px, rgba(13, 14, 18, 0.05) 1px 2px),
+        var(--bg-pure);
+      border-bottom: 1.5px solid var(--ink-black);
+      cursor: grab;
+      touch-action: none;
+    }
+    .os-win-bar:active { cursor: grabbing; }
+    .os-wlights { display: flex; gap: 4px; z-index: 1; }
+    .os-wl {
+      width: 14px;
+      height: 14px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1.5px solid var(--ink-black);
+      background: var(--bg-pure);
+      color: var(--ink-black);
+      font-family: 'Silkscreen', monospace;
+      font-size: 8px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .os-wl:hover { background: var(--grad-gold); }
+    .os-wl.close:hover { background: var(--grad-crimson); color: #fff; }
+    .os-win-title {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: calc(100% - 120px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink-black);
+    }
+    .os-win-tag {
+      margin-left: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      z-index: 1;
+    }
+    .os-win-body { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+
+    /* ---------- 문제 풀기 앱 ---------- */
+    .os-appbar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      padding: 6px 8px;
+      border-bottom: 1.5px solid var(--ink-black);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(13, 14, 18, 0.03));
+    }
+    .os-tabs { display: flex; gap: 3px; }
+    .os-tab {
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: 9px;
+      letter-spacing: 0.03em;
+      border: 1px solid var(--ink-black);
+      background: var(--bg-pure);
+      color: var(--ink-black);
+      padding: 3px 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .os-tab:hover { background: rgba(254, 203, 0, 0.35); }
+    .os-tab.active { background: var(--grad-gold); font-weight: 700; }
+    .os-appbar-meta {
+      margin-left: auto;
+      font-family: 'JetBrains Mono', 'Noto Sans KR', monospace;
+      font-size: 9.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .os-chipbtn {
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: 9px;
+      border: 1px solid var(--ink-black);
+      background: var(--bg-pure);
+      color: var(--ink-black);
+      padding: 3px 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .os-chipbtn:hover { background: var(--grad-gold); }
+    .os-chipbtn.crimson { background: var(--grad-crimson); color: #fff; }
+    .os-chipbtn.crimson:hover { background: var(--grad-gold); color: var(--ink-black); }
+
+    .os-quiz-split { flex: 1; min-height: 0; min-width: 0; width: 100%; display: grid; grid-template-columns: 218px minmax(0, 1fr); }
+    .os-qnav { min-height: 0; min-width: 0; display: flex; flex-direction: column; border-right: 1.5px solid var(--ink-black); background: rgba(13, 14, 18, 0.025); }
+    .os-qnav-head {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--ink-black);
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: 8.5px;
+      letter-spacing: 0.05em;
+    }
+    .os-qnav-head span { color: var(--ink-muted); }
+    .os-qnav-list { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+    .os-qrow {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+      padding: 5px 8px;
+      border: 0;
+      border-bottom: 1px solid rgba(13, 14, 18, 0.14);
+      background: transparent;
+      color: var(--ink-black);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 10.5px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .os-qrow:hover { background: rgba(254, 203, 0, 0.3); }
+    .os-qrow.active { background: var(--ink-black); color: var(--bg-pure); }
+    .os-qrow .st {
+      flex: 0 0 14px;
+      text-align: center;
+      font-family: 'Silkscreen', monospace;
+      font-size: 9px;
+      color: var(--ink-muted);
+    }
+    .os-qrow .st.ok { color: var(--cerulean-band); }
+    .os-qrow .st.no { color: var(--crimson-sobr); }
+    .os-qrow .st.part { color: var(--ochre-emblem); }
+    .os-qrow.active .st { color: var(--gold-sovereign); }
+    .os-qrow .tt { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .os-qrow .nn { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: var(--ink-muted); }
+    .os-qrow.active .nn { color: rgba(255, 255, 255, 0.55); }
+
+    .os-qmain { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+    .os-qhost { flex: 1; min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px; }
+    .os-qhost .q-card { margin: 0; max-width: 100%; box-shadow: none; }
+    .os-qhost .q-figure img { max-width: 100%; height: auto; }
+    .os-qhost .q-card .q-figure img { max-height: 320px; object-fit: contain; }
+    .os-qempty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 24px;
+      text-align: center;
+      background: var(--bg-pure);
+    }
+    .os-qempty[hidden] { display: none; }
+    .os-qempty .big {
+      width: 74px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      background: var(--grad-gold);
+      border: 1.5px solid var(--ink-black);
+      box-shadow: 3px 3px 0 rgba(13, 14, 18, 0.25);
+      font-family: 'Silkscreen', monospace;
+      font-size: 26px;
+    }
+    .os-qempty h3 { font-size: 14px; font-weight: 800; }
+    .os-qempty p { font-size: 11.5px; color: var(--ink-muted); word-break: keep-all; max-width: 320px; }
+    .os-quizfoot {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-top: 1.5px solid var(--ink-black);
+    }
+    .os-quizfoot .now {
+      flex: 1;
+      text-align: center;
+      font-family: 'JetBrains Mono', 'Noto Sans KR', monospace;
+      font-size: 9.5px;
+      color: var(--ink-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ---------- 공통 앱 요소 ---------- */
+    .os-app { padding: 12px; overflow-y: auto; flex: 1; min-height: 0; }
+    .os-app h2 {
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      padding-bottom: 7px;
+      margin-bottom: 10px;
+      border-bottom: 1.5px solid var(--ink-black);
+    }
+    .os-app h2 small { display: block; font-family: 'Noto Sans KR', sans-serif; font-size: 10px; font-weight: 500; color: var(--ink-muted); letter-spacing: 0; margin-top: 3px; }
+    .os-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 1.5px solid var(--ink-black);
+      background: linear-gradient(180deg, #FFFFFF 0%, #E9ECF3 100%);
+      color: var(--ink-black);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      cursor: pointer;
+      box-shadow: 0 2px 0 rgba(13, 14, 18, 0.25);
+    }
+    .os-btn:hover { background: var(--grad-gold); }
+    .os-btn:active { transform: translateY(1px); box-shadow: none; }
+    .os-btn.gold { background: var(--grad-gold); }
+    .os-btn.cobalt { background: var(--grad-cobalt); color: #fff; }
+    .os-btn.danger { background: var(--grad-crimson); color: #fff; }
+    .os-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .os-btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .os-note { font-size: 11px; color: var(--ink-muted); line-height: 1.65; word-break: keep-all; }
+    .os-kv { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed rgba(13, 14, 18, 0.25); font-size: 11.5px; }
+    .os-kv strong { font-family: 'JetBrains Mono', monospace; }
+
+    .os-list { display: flex; flex-direction: column; gap: 6px; }
+    .os-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid var(--ink-black);
+      background: var(--bg-pure);
+      color: var(--ink-black);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 11.5px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .os-row:hover { background: var(--grad-gold); }
+    .os-row .badge {
+      flex: 0 0 auto;
+      font-family: 'Silkscreen', monospace;
+      font-size: 8px;
+      padding: 2px 5px;
+      border: 1px solid var(--ink-black);
+      background: var(--grad-crimson);
+      color: #fff;
+    }
+    .os-row .tt { flex: 1; font-weight: 700; }
+    .os-row .go { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-muted); }
+    .os-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 26px 16px;
+      text-align: center;
+      border: 1.5px dashed rgba(13, 14, 18, 0.4);
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      line-height: 1.6;
+    }
+    .os-empty .em { font-family: 'Silkscreen', monospace; font-size: 26px; color: var(--ochre-emblem); }
+
+    .os-bars { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .os-bar-row { font-size: 10.5px; }
+    .os-bar-row .cap { display: flex; justify-content: space-between; margin-bottom: 3px; font-family: 'JetBrains Mono', 'Noto Sans KR', monospace; }
+    .os-bar-track { height: 12px; border: 1.5px solid var(--ink-black); background: var(--bg-pure); padding: 2px; }
+    .os-bar-fill { height: 100%; background: var(--grad-cobalt); transition: width 0.4s ease; }
+    .os-bar-row:nth-child(2) .os-bar-fill { background: var(--grad-crimson); }
+    .os-bar-row:nth-child(3) .os-bar-fill { background: var(--grad-gold); }
+
+    .os-setrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(13, 14, 18, 0.18);
+    }
+    .os-setrow .info { flex: 1; min-width: 0; }
+    .os-setrow .info b { display: block; font-size: 11.5px; }
+    .os-setrow .info span { display: block; font-size: 9.5px; color: var(--ink-muted); margin-top: 1px; word-break: keep-all; }
+    .os-switch {
+      flex: 0 0 auto;
+      width: 40px;
+      height: 20px;
+      border: 1.5px solid var(--ink-black);
+      background: var(--bg-pure);
+      padding: 2px;
+      cursor: pointer;
+    }
+    .os-switch i { display: block; width: 50%; height: 100%; background: var(--ink-black); transition: transform 0.18s ease; }
+    .os-switch.on { background: var(--grad-gold); }
+    .os-switch.on i { transform: translateX(100%); }
+    .os-fsbtn {
+      border: 1.5px solid var(--ink-black);
+      background: var(--bg-pure);
+      color: var(--ink-black);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      padding: 2px 7px;
+      cursor: pointer;
+    }
+    .os-fsval { font-family: 'JetBrains Mono', monospace; font-size: 10px; min-width: 38px; text-align: center; }
+
+    .os-aboutmark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1.5px solid var(--ink-black);
+      background:
+        repeating-linear-gradient(45deg, rgba(254, 203, 0, 0.16) 0 3px, transparent 3px 9px),
+        var(--bg-pure);
+      margin-bottom: 12px;
+    }
+    .os-aboutmark .mark {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      background: var(--grad-ink);
+      color: var(--gold-sovereign);
+      border: 1.5px solid var(--ink-black);
+      font-family: 'Silkscreen', monospace;
+      font-size: 22px;
+    }
+    .os-aboutmark b { font-size: 14px; display: block; }
+    .os-aboutmark span { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: var(--ink-muted); letter-spacing: 0.08em; }
+    .os-keys { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .os-keys kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      padding: 1px 5px;
+      border: 1px solid var(--ink-black);
+      border-bottom-width: 2px;
+      background: var(--bg-pure);
+    }
+
+    /* 다크 모드 보정 */
+    body.dark .os-btn { background: linear-gradient(180deg, #232733 0%, #1A1D25 100%); color: var(--ink-black); }
+    body.dark .os-btn:hover { background: var(--grad-gold); color: #0D0E12; }
+    body.dark .os-btn.gold { color: #0D0E12; }
+    body.dark .os-btn.cobalt, body.dark .os-btn.danger { color: #FFFFFF; }
+    body.dark .os-chipbtn { background: linear-gradient(180deg, #232733 0%, #1A1D25 100%); }
+    body.dark .os-chipbtn:hover { background: var(--grad-gold); color: #0D0E12; }
+    body.dark .os-chipbtn.crimson { color: #FFFFFF; }
+    body.dark .os-tab { background: linear-gradient(180deg, #232733 0%, #1A1D25 100%); }
+    body.dark .os-tab.active { background: var(--grad-gold); color: #0D0E12; }
+    body.dark .os-fsbtn { background: #232733; }
+    body.dark .os-switch { background: #232733; }
+    body.dark .os-switch i { background: var(--ink-black); }
+    body.dark .os-switch.on { background: var(--grad-gold); }
+    body.dark .os-switch.on i { background: #0D0E12; }
+    body.dark .os-row:hover { background: var(--grad-gold); color: #0D0E12; }
+    body.dark .os-empty { border-color: rgba(232, 234, 242, 0.35); }
+    body.dark .os-qrow .st.ok { color: #7FB3E0; }
+    body.dark .os-qrow .st.no { color: #E05A60; }
+    body.dark .os-qrow .st.part { color: var(--gold-sovereign); }
+    body.dark .os-qrow:hover { background: rgba(254, 203, 0, 0.22); color: var(--ink-black); }
+    body.dark .os-qrow.active { background: var(--ink-black); color: #0D0E12; }
+    body.dark .os-qrow.active .nn { color: rgba(13, 14, 18, 0.6); }
+    body.dark .os-qrow.active .st { color: var(--crimson-sobr); }
+    body.dark .os-win-bar { background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 0 1px, rgba(0, 0, 0, 0.2) 1px 2px), var(--bg-pure); }
+    body.dark .os-dockbtn { background: linear-gradient(180deg, #F7F6F1 0%, #E6E2D8 100%); color: #0D0E12; }
+    body.dark .os-dockbtn.cobalt { background: var(--grad-cobalt); color: #FFFFFF; }
+    body.dark .os-dockbtn.crimson { background: var(--grad-crimson); color: #FFFFFF; }
+    body.dark .os-dockbtn.gold { background: var(--grad-gold); color: #0D0E12; }
+    body.dark .os-mbtn:hover, body.dark .os-mbtn.os-open { color: #0D0E12; }
+    body.dark .os-menu-item:hover { color: #0D0E12; }
+    body.dark .os-tab:hover { color: #0D0E12; }
+    body.dark .os-wl:hover { color: #0D0E12; }
+
+    /* ---------- 반응형 ---------- */
+    @media (max-width: 900px) {
+      .os-icons { grid-template-columns: repeat(2, 86px); left: 8px; }
+      .os-icon { width: 86px; }
+      .os-emblem { right: -18vw; width: 90vw; opacity: 0.1; }
+    }
+    @media (max-width: 620px) {
+      .os-menuleft .os-mbtn { display: none; }
+      .os-menuright .os-chip.os-date { display: none; }
+      .os-icons {
+        right: 8px;
+        grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+        gap: 8px 4px;
+        max-height: 42vh;
+        overflow-y: auto;
+      }
+      .os-icon { width: 100%; }
+      .os-folder { width: 52px; height: 40px; }
+      .os-folder::before { width: 22px; height: 9px; top: -7px; }
+      .os-glyph { font-size: 17px; }
+      .os-icon-name { font-size: 10px; }
+      .os-icon-sub { font-size: 6.5px; }
+      .os-dock { bottom: 8px; gap: 4px; padding: 5px 6px; }
+      .os-dockbtn { width: 34px; height: 34px; font-size: 13px; }
+      .os-dockbtn.os-desk-hide { display: none; }
+      .os-hint { display: none; }
+      .os-win { max-height: calc(100vh - 140px); }
+      .os-quiz-split { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+      .os-qnav { border-right: 0; border-bottom: 1.5px solid var(--ink-black); max-height: 96px; }
+      .os-qnav-list { display: flex; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+      .os-qnav-list::-webkit-scrollbar { display: none; }
+      .os-qrow { width: auto; border-bottom: 0; border-right: 1px solid rgba(13, 14, 18, 0.16); white-space: nowrap; padding: 5px 7px; }
+      .os-qrow .tt { max-width: 90px; }
+      .os-qhost { padding: 8px; }
+    }
+
   </style>
 </head>
 <body class="quiz-mode mode-select-open">
@@ -1844,8 +2610,8 @@
           </span>
           <span class="ms-body">
             <span class="ms-namerow"><span class="ms-name">데스크탑 모드</span><span class="ms-en">DESKTOP</span></span>
-            <span class="ms-desc">정리노트와 48문제를 한 화면에 쭉 펼쳐 봅니다. 검색·PDF 저장·한 문제씩 보기까지 모든 도구를 큰 화면에 맞춰 씁니다.</span>
-            <span class="ms-tags"><span class="ms-tag">전체 문서</span><span class="ms-tag">검색 · PDF</span><span class="ms-tag">키보드 · 마우스</span></span>
+            <span class="ms-desc">가상 컴퓨터가 켜집니다. 바탕화면 아이콘을 눌러 문제 창을 열고, 창을 끌거나 겹쳐 놓으며 실제 PC처럼 공부합니다.</span>
+            <span class="ms-tags"><span class="ms-tag">가상 데스크탑</span><span class="ms-tag">아이콘 클릭</span><span class="ms-tag">창 · 독</span></span>
           </span>
           <span class="ms-cta"><span>데스크탑으로 시작</span><span class="ms-cta-go" aria-hidden="true">→</span></span>
         </button>
@@ -1885,6 +2651,112 @@
     </div>
   </div>
 
+  <!-- ============ 데스크탑 OS (가상 컴퓨터) ============ -->
+  <div class="desk-os no-print" id="deskOS" hidden aria-label="정비노트 데스크탑">
+    <div class="os-bg" aria-hidden="true"></div>
+    <svg class="os-emblem" viewBox="0 0 400 400" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="200" cy="200" r="152"/>
+        <circle cx="200" cy="200" r="186" stroke-dasharray="5 10"/>
+        <path d="M200 14 L226 142 L386 200 L226 258 L200 386 L174 258 L14 200 L174 142 Z" fill="currentColor" fill-opacity="0.10"/>
+        <path d="M200 48 L214 160 L352 200 L214 240 L200 352 L186 240 L48 200 L186 160 Z"/>
+        <path d="M200 14 V386 M14 200 H386" stroke-dasharray="3 9"/>
+        <circle cx="200" cy="200" r="34"/>
+        <circle cx="200" cy="200" r="8" fill="currentColor"/>
+      </g>
+    </svg>
+
+    <div class="os-menubar">
+      <div class="os-menuleft">
+        <span class="os-apple" aria-hidden="true">†</span>
+        <button class="os-mbtn" data-menu="file" onclick="osToggleMenu('file', this)">파일</button>
+        <button class="os-mbtn" data-menu="view" onclick="osToggleMenu('view', this)">보기</button>
+        <button class="os-mbtn" data-menu="go" onclick="osToggleMenu('go', this)">이동</button>
+        <button class="os-mbtn" data-menu="help" onclick="osToggleMenu('help', this)">도움말</button>
+      </div>
+      <div class="os-menuright">
+        <span class="os-chip" id="osScoreChip">SCORE 0/48</span>
+        <span class="os-chip os-date" id="osDate">--</span>
+        <button class="os-mbtn os-mode" onclick="openModeSelect()" title="시작 화면으로 돌아갑니다">◈ 모드 선택</button>
+      </div>
+      <div class="os-menu-pop" id="osMenuPop" hidden></div>
+    </div>
+
+    <div class="os-icons" id="osIcons">
+      <button class="os-icon" data-app="quiz" data-part="all" title="문제 풀기 — 아이콘을 누르면 열립니다">
+        <span class="os-folder"><span class="os-glyph">✓</span></span>
+        <span class="os-icon-name">문제 풀기</span>
+        <span class="os-icon-sub">QUIZ.APP</span>
+      </button>
+      <button class="os-icon" data-app="quiz" data-part="part1" title="1편 네트워크 기초 문제">
+        <span class="os-folder cobalt"><span class="os-glyph">1</span></span>
+        <span class="os-icon-name">1편 네트워크</span>
+        <span class="os-icon-sub">PART01</span>
+      </button>
+      <button class="os-icon" data-app="quiz" data-part="part2" title="2편 네트워크 고장진단 문제">
+        <span class="os-folder cobalt"><span class="os-glyph">2</span></span>
+        <span class="os-icon-name">2편 진단</span>
+        <span class="os-icon-sub">PART02</span>
+      </button>
+      <button class="os-icon" data-app="quiz" data-part="part3" title="3편 편의장치정비 문제">
+        <span class="os-folder crimson"><span class="os-glyph">3</span></span>
+        <span class="os-icon-name">3편 편의장치</span>
+        <span class="os-icon-sub">PART03</span>
+      </button>
+      <button class="os-icon" data-app="wrong" title="틀린 문제 모아 보기">
+        <span class="os-folder paper"><span class="os-glyph" style="color:#9E0B0F">✕</span></span>
+        <span class="os-icon-name">오답노트</span>
+        <span class="os-icon-sub">ERRATA.APP</span>
+      </button>
+      <button class="os-icon" data-app="stats" title="점수와 진도 보기">
+        <span class="os-folder ink"><span class="os-glyph">%</span></span>
+        <span class="os-icon-name">학습 성적</span>
+        <span class="os-icon-sub">STATS.APP</span>
+      </button>
+      <button class="os-icon" data-app="settings" title="화면·글자·진행 설정">
+        <span class="os-folder paper"><span class="os-glyph">⚙</span></span>
+        <span class="os-icon-name">시스템 설정</span>
+        <span class="os-icon-sub">CONTROL.APP</span>
+      </button>
+      <button class="os-icon" data-app="print" title="PDF 저장 / 인쇄">
+        <span class="os-folder paper"><span class="os-glyph">▣</span></span>
+        <span class="os-icon-name">인쇄 · PDF</span>
+        <span class="os-icon-sub">PRINT.APP</span>
+      </button>
+      <button class="os-icon" data-app="about" title="정비노트 정보와 사용법">
+        <span class="os-folder paper"><span class="os-glyph" style="color:#002395">?</span></span>
+        <span class="os-icon-name">정비노트 정보</span>
+        <span class="os-icon-sub">README.TXT</span>
+      </button>
+      <button class="os-icon" data-act="nintendo" title="닌텐도 DS 모드로 전환">
+        <span class="os-folder"><span class="os-mini-ds"><i></i><i></i></span></span>
+        <span class="os-icon-name">닌텐도 모드</span>
+        <span class="os-icon-sub">DS.ROM</span>
+      </button>
+      <button class="os-icon" data-act="classic" title="기존 문서 화면으로 전환">
+        <span class="os-folder paper"><span class="os-glyph">▤</span></span>
+        <span class="os-icon-name">클래식 화면</span>
+        <span class="os-icon-sub">LEGACY.APP</span>
+      </button>
+    </div>
+
+    <div class="os-windows" id="osWindows"></div>
+
+    <div class="os-dock" id="osDock" role="toolbar" aria-label="독">
+      <button class="os-dockbtn gold" data-app="quiz" title="문제 풀기"><span>✓</span><i class="os-run"></i></button>
+      <button class="os-dockbtn crimson os-desk-hide" data-app="wrong" title="오답노트"><span>✕</span><i class="os-run"></i></button>
+      <button class="os-dockbtn os-desk-hide" data-app="stats" title="학습 성적"><span>%</span><i class="os-run"></i></button>
+      <button class="os-dockbtn" data-app="settings" title="시스템 설정"><span>⚙</span><i class="os-run"></i></button>
+      <button class="os-dockbtn os-desk-hide" data-app="print" title="인쇄 / PDF"><span>▣</span><i class="os-run"></i></button>
+      <span class="os-docksep" aria-hidden="true"></span>
+      <button class="os-dockbtn" data-act="nintendo" title="닌텐도 모드"><span class="os-mini-ds-dock"><i></i><i></i></span></button>
+      <button class="os-dockbtn os-desk-hide" data-act="classic" title="클래식 화면"><span>▤</span></button>
+      <button class="os-dockbtn" data-act="modesel" title="모드 선택"><span>◈</span></button>
+    </div>
+
+    <div class="os-hint">† 정비노트 OS — 아이콘을 누르면 열립니다 · 창은 제목 부분을 끌어 옮깁니다</div>
+  </div>
+
   <!-- 상단 고정 툴바 -->
   <div class="toolbar no-print">
     <div class="toolbar-title">
@@ -1912,6 +2784,7 @@
       <button class="btn btn-toggle" id="blindBtn" onclick="toggleBlindMode()" title="정답과 해설을 가려서 스스로 맞혀 보는 암기 모드입니다.">🙈 정답 가리기 (암기모드)</button>
       <button class="btn btn-pdf" onclick="window.print()" title="인쇄 창에서 'PDF로 저장'을 고르면 문제·정답·해설이 A4로 저장됩니다.">🖨️ PDF 저장 / 인쇄하기</button>
       <button class="btn" id="usageBtn" onclick="toggleUsage()" aria-controls="usageGuide" aria-expanded="false" title="이 상단바의 버튼들이 무슨 일을 하는지 쉬운 말로 설명해 줍니다.">❓ 사용법</button>
+      <button class="btn" id="deskModeBtn" onclick="deskOpen()" title="가상 컴퓨터 데스크탑을 엽니다. 아이콘을 눌러 문제를 풉니다.">🖥 데스크탑</button>
       <button class="btn" id="modeSelectBtn" onclick="openModeSelect()" title="시작 화면으로 돌아가 데스크탑 모드와 닌텐도 모드 중에서 고릅니다.">◈ 모드 선택</button>
       <button class="btn" id="dsModeBtn" onclick="dsOpen()" title="닌텐도 DS처럼 생긴 기기 화면에서 문제를 풉니다. 점수·오답 기록은 그대로 이어집니다.">🎮 닌텐도 모드</button>
     </div>
@@ -1930,6 +2803,7 @@
       <button class="tool-btn" title="전체 보기" onclick="filterPart('all', this)">ALL</button>
       <button class="tool-btn" title="암기모드 토글" onclick="toggleBlindMode()">🙈</button>
       <button class="tool-btn" title="닌텐도 모드" onclick="dsOpen()">🎮</button>
+      <button class="tool-btn" title="데스크탑 OS" onclick="deskOpen()">🖥</button>
       <button class="tool-btn" title="모드 선택" onclick="openModeSelect()">◈</button>
       <button class="tool-btn" title="PDF 저장 / 인쇄" onclick="window.print()">🖨</button>
     </div>
@@ -1963,6 +2837,7 @@
       <div class="ug-row"><span class="ug-btn">📄 한 문제씩</span><span>한 화면에 문제 <strong>하나만</strong> 크게 보여 줍니다. 집중해서 풀 때 좋습니다.</span></div>
       <div class="ug-row"><span class="ug-btn">◀ 이전 문제 / 다음 문제 ▶</span><span>한 문제씩 볼 때 화면 아래 막대에서 앞 문제·뒤 문제로 넘깁니다. 키보드 <strong>← →</strong> 키도 됩니다.</span></div>
       <div class="ug-row"><span class="ug-btn">⚡ 자동 넘김 · 켜짐/꺼짐</span><span>켜짐이면 정답을 맞힌 뒤 잠시 후 다음 문제로 저절로 넘어갑니다. 꺼짐(수동)이면 직접 <strong>[다음 문제 ▶]</strong>를 눌러야 넘어갑니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">🖥 데스크탑</span><span>가상 컴퓨터 바탕화면을 엽니다. 아이콘을 눌러 문제 창·오답노트·성적·설정을 열고, 창을 끌어 옮기며 실제 PC처럼 씁니다.</span></div>
       <div class="ug-row"><span class="ug-btn">◈ 모드 선택</span><span>시작할 때 나오는 <strong>모드 선택 화면</strong>을 다시 엽니다. 데스크탑 모드와 닌텐도 모드 중에서 고릅니다.</span></div>
       <div class="ug-row"><span class="ug-btn">🎮 닌텐도 모드</span><span>닌텐도 DS처럼 생긴 <strong>기기 화면</strong>에서 문제를 풉니다. 들어가면 <strong>부팅 로고</strong>가 잠깐 나오고(누르면 건너뜀), 기기 위 <strong>POWER</strong> 버튼으로 다시 볼 수 있습니다. 점수·오답 기록은 일반 화면과 똑같이 이어지고, <strong>Esc</strong>나 [✕ 일반 화면]으로 돌아옵니다. 해설이 길면 <strong>[해설 크게]</strong>를 눌러 화면 전체로 볼 수 있습니다.</span></div>
       <div class="ug-row"><span class="ug-btn">🌙 1-BIT 인버트</span><span>화면 색을 어둡게 바꾸는 <strong>다크 모드</strong>입니다. 밤에 눈이 편합니다.</span></div>
@@ -4264,6 +5139,7 @@
       const correct = document.querySelectorAll('.quiz-q[data-result="ok"]').length;
       const el = document.getElementById('scoreBadge');
       if (el) el.textContent = 'SCORE ' + correct + '/' + total;
+      if (typeof osSync === 'function') osSync();
     }
     function updateWrongBtn() {
       const b = document.getElementById('wrongRetryBtn');
@@ -4879,6 +5755,7 @@
       msCards().forEach(c => c.classList.remove('ms-sel'));
       msIndex = 0;
       if (mode === 'nintendo') dsOpen();
+      else deskOpen();
     }
 
     function openModeSelect() {
@@ -4917,6 +5794,744 @@
         cards[1] && cards[1].click();
       }
     }, true);
+
+    /* ============================================================
+       데스크탑 OS — 가상 컴퓨터
+       창 관리 · 바탕화면 아이콘 · 앱(문제/오답/성적/설정/인쇄/정보)
+       ============================================================ */
+    const osState = {
+      open: false, z: 30, wins: {}, active: null, cards: [], moved: null,
+      part: 'all', menu: null, clock: null, cascade: 0
+    };
+
+    const OS_APP = {
+      quiz:     { title: '정비노트 — 문제 풀기', tag: 'QUIZ.APP',    w: 940, h: 640 },
+      wrong:    { title: '오답노트',              tag: 'ERRATA.APP',  w: 560, h: 520 },
+      stats:    { title: '학습 성적',             tag: 'STATS.APP',   w: 540, h: 450 },
+      settings: { title: '시스템 설정',           tag: 'CONTROL.APP', w: 520, h: 540 },
+      print:    { title: '인쇄 · PDF',            tag: 'PRINT.APP',   w: 470, h: 350 },
+      about:    { title: '정비노트 정보',         tag: 'README.TXT',  w: 500, h: 480 }
+    };
+
+    function osEl(id) { return document.getElementById(id); }
+    function osParent() { return osEl('osWindows'); }
+
+    function deskOpen() {
+      const os = osEl('deskOS');
+      if (!os) return;
+      const first = !osState.open;
+      osState.open = true;
+      os.hidden = false;
+      document.body.classList.add('desk-mode');
+      if (first) {
+        osCacheCards();
+        osStartClock();
+        osState.cascade = 0;
+        osSetPageInert(true);
+      }
+      osSync();
+    }
+
+    function osSetPageInert(on) {
+      document.querySelectorAll('body > *').forEach(el => {
+        if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return;
+        if (el.id === 'deskOS' || el.id === 'modeSelect' || el.id === 'dsOverlay') return;
+        if (on) el.setAttribute('inert', '');
+        else el.removeAttribute('inert');
+      });
+    }
+
+    function deskToClassic() {
+      const os = osEl('deskOS');
+      if (!os || !osState.open) return;
+      osReturnCard();
+      Object.keys(osState.wins).forEach(app => osCloseWin(app, true));
+      os.hidden = true;
+      document.body.classList.remove('desk-mode');
+      osState.open = false;
+      osSetPageInert(false);
+      if (osState.clock) { clearInterval(osState.clock); osState.clock = null; }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function osCacheCards() {
+      osState.cards = [...document.querySelectorAll('.q-card')].map((card, i) => {
+        const sec = card.closest('section');
+        const numEl = card.querySelector('.q-num');
+        return {
+          card,
+          idx: i,
+          part: sec && /^part[123]$/.test(sec.id) ? sec.id : 'part1',
+          title: numEl ? numEl.textContent.trim() : ('문제 ' + (i + 1))
+        };
+      });
+    }
+
+    function osStartClock() {
+      const tick = () => {
+        const el = osEl('osDate');
+        if (!el) return;
+        const now = new Date();
+        const hhmm = now.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false });
+        const dd = now.toLocaleDateString('ko-KR', { month: '2-digit', day: '2-digit', weekday: 'short' });
+        el.textContent = dd + ' ' + hhmm;
+      };
+      tick();
+      clearInterval(osState.clock);
+      osState.clock = setInterval(tick, 20000);
+    }
+
+    /* ---------- 창 관리 ---------- */
+    function osCreateWin(app) {
+      const spec = OS_APP[app];
+      const win = document.createElement('section');
+      win.className = 'os-win';
+      win.dataset.app = app;
+      win.setAttribute('role', 'dialog');
+      win.setAttribute('aria-label', spec.title);
+
+      const dw = window.innerWidth, dh = window.innerHeight;
+      const mobile = dw <= 760;
+      const gutter = mobile ? 0 : 214;
+      const w = Math.max(280, Math.min(spec.w, dw - gutter - 16));
+      const h = Math.max(240, Math.min(spec.h, dh - (mobile ? 150 : 132)));
+      const n = osState.cascade++ % 5;
+      let left = mobile ? Math.round((dw - w) / 2) : Math.max(gutter, Math.round((dw - w) / 2) - 84 + n * 34);
+      left = Math.max(4, Math.min(dw - w - 4, left));
+      const top = Math.min(Math.max(4, 14 + n * 30), Math.max(4, dh - 160 - h));
+
+      win.style.cssText = 'left:' + Math.round(left) + 'px;top:' + Math.round(top) + 'px;width:' + Math.round(w) + 'px;height:' + Math.round(h) + 'px;z-index:' + (++osState.z) + ';';
+
+      win.innerHTML =
+        '<div class="os-win-bar">' +
+          '<span class="os-wlights">' +
+            '<button class="os-wl close" data-wact="close" title="닫기" aria-label="닫기">×</button>' +
+            '<button class="os-wl" data-wact="min" title="내리기" aria-label="내리기">–</button>' +
+            '<button class="os-wl" data-wact="max" title="확대" aria-label="확대">□</button>' +
+          '</span>' +
+          '<span class="os-win-title">' + spec.title + '</span>' +
+          '<span class="os-win-tag">' + spec.tag + '</span>' +
+        '</div>' +
+        '<div class="os-win-body">' + (app === 'quiz' ? osQuizShell() : '<div class="os-app" id="osBody-' + app + '"></div>') + '</div>';
+
+      osParent().appendChild(win);
+      win.addEventListener('pointerdown', () => osFocusWin(win));
+      win.querySelectorAll('[data-wact]').forEach(b => {
+        b.addEventListener('click', e => { e.stopPropagation(); osWinAct(win, b.dataset.wact); });
+      });
+      osMakeDraggable(win);
+      osFocusWin(win);
+      return win;
+    }
+
+    function osOpenApp(app, opts) {
+      if (!OS_APP[app]) return;
+      if (!osState.open) deskOpen();
+      opts = opts || {};
+      let win = osState.wins[app];
+      if (!win) {
+        win = osCreateWin(app);
+        osState.wins[app] = win;
+      } else {
+        win.classList.remove('os-win-min');
+        osFocusWin(win);
+      }
+      if (app === 'quiz') osRenderQuiz(opts);
+      else osRenderApp(app);
+      osSyncDock();
+      return win;
+    }
+
+    function osCloseWin(app, silent) {
+      const win = osState.wins[app];
+      if (!win) return;
+      if (app === 'quiz') osReturnCard();
+      win.remove();
+      delete osState.wins[app];
+      if (!silent) osSyncDock();
+    }
+
+    function osWinAct(win, act) {
+      if (!win) return;
+      const app = win.dataset.app;
+      if (act === 'close') { osCloseWin(app, false); return; }
+      if (act === 'min') { win.classList.add('os-win-min'); osSyncDock(); return; }
+      if (act === 'max') { win.classList.toggle('os-win-max'); osFocusWin(win); }
+    }
+
+    function osFocusWin(win) {
+      if (!win) return;
+      win.style.zIndex = ++osState.z;
+      document.querySelectorAll('.os-win.os-active').forEach(w => w.classList.remove('os-active'));
+      win.classList.add('os-active');
+      osState.active = win;
+    }
+
+    function osMakeDraggable(win) {
+      const bar = win.querySelector('.os-win-bar');
+      if (!bar) return;
+      let drag = null;
+      bar.addEventListener('pointerdown', e => {
+        if (e.target.closest('button')) return;
+        osFocusWin(win);
+        if (win.classList.contains('os-win-max')) return;
+        drag = {
+          sx: e.clientX, sy: e.clientY,
+          left: parseFloat(win.style.left) || 0,
+          top: parseFloat(win.style.top) || 0
+        };
+        try { bar.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      bar.addEventListener('pointermove', e => {
+        if (!drag) return;
+        const host = osParent();
+        const nx = drag.left + e.clientX - drag.sx;
+        const ny = drag.top + e.clientY - drag.sy;
+        win.style.left = Math.max(-60, Math.min(host.clientWidth - 90, nx)) + 'px';
+        win.style.top = Math.max(0, Math.min(host.clientHeight - 40, ny)) + 'px';
+      });
+      const end = e => {
+        if (!drag) return;
+        drag = null;
+        try { bar.releasePointerCapture(e.pointerId); } catch (err) {}
+      };
+      bar.addEventListener('pointerup', end);
+      bar.addEventListener('pointercancel', end);
+    }
+
+    function osSyncDock() {
+      const dock = osEl('osDock');
+      if (!dock) return;
+      dock.querySelectorAll('[data-app]').forEach(b => {
+        const win = osState.wins[b.dataset.app];
+        b.classList.toggle('running', !!win);
+        b.classList.toggle('mini', !!win && win.classList.contains('os-win-min'));
+      });
+    }
+
+    /* ---------- 문제 풀기 앱 ---------- */
+    function osQuizShell() {
+      return '<div class="os-appbar">' +
+          '<div class="os-tabs" id="osTabs">' +
+            '<button class="os-tab" data-p="all" onclick="osSetPart(\'all\')">전체</button>' +
+            '<button class="os-tab" data-p="part1" onclick="osSetPart(\'part1\')">1편</button>' +
+            '<button class="os-tab" data-p="part2" onclick="osSetPart(\'part2\')">2편</button>' +
+            '<button class="os-tab" data-p="part3" onclick="osSetPart(\'part3\')">3편</button>' +
+          '</div>' +
+          '<span class="os-appbar-meta" id="osQuizMeta">0 / 48</span>' +
+          '<button class="os-chipbtn" onclick="osOpenApp(\'wrong\')">오답노트</button>' +
+        '</div>' +
+        '<div class="os-quiz-split">' +
+          '<aside class="os-qnav">' +
+            '<div class="os-qnav-head"><b>문항 목록</b><span id="osNavCount">0개</span></div>' +
+            '<div class="os-qnav-list" id="osQNav"></div>' +
+          '</aside>' +
+          '<div class="os-qmain">' +
+            '<div class="os-qhost" id="osQHost"></div>' +
+            '<div class="os-qempty" id="osQEmpty">' +
+              '<span class="big">✓</span>' +
+              '<h3>문항을 골라 주세요</h3>' +
+              '<p>왼쪽 목록에서 문제를 누르면 이 창에 문제가 열립니다. 바탕화면 아이콘으로 실제 컴퓨터처럼 공부해 보세요.</p>' +
+              '<button class="os-btn gold" onclick="osStep(1)">첫 문제 열기</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="os-quizfoot">' +
+          '<button class="os-chipbtn" onclick="osStep(-1)" title="이전 문제">← 이전</button>' +
+          '<span class="now" id="osQNow">문항을 선택하세요</span>' +
+          '<button class="os-chipbtn" onclick="osStep(1)" title="다음 문제">다음 →</button>' +
+        '</div>';
+    }
+
+    function osRenderQuiz(opts) {
+      opts = opts || {};
+      const nav = osEl('osQNav');
+      if (!nav) return;
+      if (opts.part) osState.part = opts.part;
+      osSetTabs();
+      osBuildNav();
+      const cur = osState.moved ? osState.cards.find(x => x.card === osState.moved.card) : null;
+      const items = osNavItems();
+      if (opts.qid) {
+        osShowByQid(opts.qid);
+      } else if (cur && items.includes(cur)) {
+        osUpdateNavStatus();
+      } else {
+        osReturnCard();
+        osClearHost();
+        const pick = items.find(x => !x.card.classList.contains('complete')) || items[0];
+        if (pick) osShowCard(pick.card);
+      }
+      osUpdateMeta();
+    }
+
+    function osNavItems() {
+      return osState.cards.filter(x => osState.part === 'all' || x.part === osState.part);
+    }
+
+    function osSetPart(part) {
+      osState.part = part;
+      osSetTabs();
+      osBuildNav();
+      const cur = osState.moved ? osState.cards.find(x => x.card === osState.moved.card) : null;
+      const items = osNavItems();
+      if (cur && items.includes(cur)) {
+        osUpdateNavStatus();
+      } else {
+        osReturnCard();
+        osClearHost();
+        const pick = items.find(x => !x.card.classList.contains('complete')) || items[0];
+        if (pick) osShowCard(pick.card);
+      }
+      osUpdateMeta();
+    }
+
+    function osSetTabs() {
+      document.querySelectorAll('#osTabs .os-tab').forEach(t => t.classList.toggle('active', t.dataset.p === osState.part));
+    }
+
+    function osBuildNav() {
+      const nav = osEl('osQNav');
+      if (!nav) return;
+      const items = osNavItems();
+      nav.innerHTML = items.map(x => {
+        const st = osCardStatus(x.card);
+        const active = osState.moved && osState.moved.card === x.card;
+        return '<button class="os-qrow' + (active ? ' active' : '') + '" data-idx="' + x.idx + '" onclick="osShowCardIdx(' + x.idx + ')">' +
+          '<span class="st ' + st.cls + '">' + st.glyph + '</span>' +
+          '<span class="tt">' + dsEsc(x.title) + '</span>' +
+          '<span class="nn">' + x.card.querySelectorAll('.quiz-q').length + '</span>' +
+        '</button>';
+      }).join('');
+      const cnt = osEl('osNavCount');
+      if (cnt) cnt.textContent = items.length + '개';
+    }
+
+    function osCardStatus(card) {
+      const qs = [...card.querySelectorAll('.quiz-q')];
+      const ans = qs.filter(q => q.dataset.answered === '1').length;
+      const wrong = qs.some(q => q.dataset.result === 'no');
+      if (wrong) return { cls: 'no', glyph: '✕' };
+      if (qs.length && ans === qs.length) return { cls: 'ok', glyph: '✓' };
+      if (ans > 0) return { cls: 'part', glyph: '◐' };
+      return { cls: '', glyph: '·' };
+    }
+
+    function osShowCardIdx(idx) {
+      const e = osState.cards.find(x => x.idx === idx);
+      if (!e) return;
+      if (osState.part !== 'all' && e.part !== osState.part) {
+        osState.part = e.part;
+        osSetTabs();
+        osBuildNav();
+      }
+      osShowCard(e.card);
+    }
+
+    function osShowByQid(qid) {
+      const q = [...document.querySelectorAll('.quiz-q')].find(x => x.dataset.qid === String(qid));
+      const card = q && q.closest('.q-card');
+      const e = osState.cards.find(x => x.card === card);
+      if (!e) return;
+      osState.part = e.part;
+      osSetTabs();
+      osBuildNav();
+      osShowCard(card);
+    }
+
+    function osShowCard(card) {
+      if (!card || !osState.open) return;
+      const host = osEl('osQHost');
+      if (!host) return;
+      if (osState.moved && osState.moved.card === card) { osUpdateMeta(); return; }
+      osReturnCard();
+      const parent = card.parentNode;
+      const next = card.nextSibling;
+      const wasHidden = card.classList.contains('hidden-card');
+      card.classList.remove('hidden-card');
+      card.classList.add('os-in-host');
+      osState.moved = { card, parent, next, wasHidden };
+      host.appendChild(card);
+      host.scrollTop = 0;
+      const empty = osEl('osQEmpty');
+      if (empty) empty.hidden = true;
+      osUpdateNavStatus();
+      osUpdateMeta();
+      const head = card.querySelector('.q-stem');
+      if (head) head.setAttribute('tabindex', '-1');
+    }
+
+    function osReturnCard() {
+      const m = osState.moved;
+      if (!m) return;
+      m.card.classList.remove('os-in-host');
+      if (m.wasHidden) m.card.classList.add('hidden-card');
+      if (m.next && m.next.parentNode === m.parent) m.parent.insertBefore(m.card, m.next);
+      else m.parent.appendChild(m.card);
+      osState.moved = null;
+    }
+
+    function osClearHost() {
+      const host = osEl('osQHost');
+      if (host) host.innerHTML = '';
+      const empty = osEl('osQEmpty');
+      if (empty) empty.hidden = false;
+    }
+
+    function osStep(delta) {
+      const items = osNavItems();
+      if (!items.length) return;
+      const pos = osState.moved ? items.findIndex(x => x.card === osState.moved.card) : -1;
+      let n;
+      if (pos === -1) n = delta > 0 ? 0 : items.length - 1;
+      else n = (pos + delta + items.length) % items.length;
+      osShowCard(items[n].card);
+    }
+
+    function osUpdateNavStatus() {
+      const nav = osEl('osQNav');
+      if (!nav) return;
+      nav.querySelectorAll('.os-qrow').forEach(row => {
+        const entry = osState.cards.find(x => x.idx === +row.dataset.idx);
+        if (!entry) return;
+        const st = osCardStatus(entry.card);
+        const s = row.querySelector('.st');
+        if (s) { s.className = 'st ' + st.cls; s.textContent = st.glyph; }
+        row.classList.toggle('active', !!osState.moved && osState.moved.card === entry.card);
+      });
+    }
+
+    function osUpdateMeta() {
+      const meta = osEl('osQuizMeta');
+      if (meta) {
+        const qs = [...document.querySelectorAll('.quiz-q')];
+        const ans = qs.filter(q => q.dataset.answered === '1').length;
+        const ok = qs.filter(q => q.dataset.result === 'ok').length;
+        meta.textContent = ans + ' / ' + qs.length + ' 풀이 · ' + ok + ' 정답';
+      }
+      const now = osEl('osQNow');
+      if (now) {
+        const e = osState.moved ? osState.cards.find(x => x.card === osState.moved.card) : null;
+        now.textContent = e ? e.title : '문항을 선택하세요';
+      }
+    }
+
+    /* ---------- 오답노트 ---------- */
+    function osRenderWrong() {
+      const body = osEl('osBody-wrong');
+      if (!body) return;
+      const rows = [];
+      osState.cards.forEach(e => {
+        const n = e.card.querySelectorAll('.quiz-q[data-result="no"]').length;
+        if (n) rows.push({ e, n });
+      });
+      if (!rows.length) {
+        body.innerHTML = '<h2>오답노트<small>틀린 문제만 모아 봅니다</small></h2>' +
+          '<div class="os-empty"><span class="em">✓</span>지금은 오답이 없습니다.<br>문제를 풀면 틀린 문제가 여기에 쌓입니다.</div>' +
+          '<div class="os-btn-row"><button class="os-btn gold" onclick="osOpenApp(\'quiz\')">문제 풀기</button></div>';
+        return;
+      }
+      body.innerHTML = '<h2>오답노트<small>틀린 문제 ' + rows.length + '개 — 눌러서 다시 풀기</small></h2>' +
+        '<div class="os-list">' + rows.map(r =>
+          '<button class="os-row" onclick="osJumpToCard(' + r.e.idx + ')">' +
+            '<span class="badge">✕ ' + r.n + '</span>' +
+            '<span class="tt">' + dsEsc(r.e.title) + '</span>' +
+            '<span class="go">열기 →</span>' +
+          '</button>'
+        ).join('') + '</div>' +
+        '<div class="os-btn-row"><button class="os-btn" onclick="osOpenApp(\'stats\')">성적 보기</button></div>';
+    }
+
+    function osJumpToCard(idx) {
+      const e = osState.cards.find(x => x.idx === idx);
+      if (!e) return;
+      osOpenApp('quiz', { part: e.part, qid: e.card.querySelector('.quiz-q').dataset.qid });
+    }
+
+    /* ---------- 학습 성적 ---------- */
+    function osRenderStats() {
+      const body = osEl('osBody-stats');
+      if (!body) return;
+      const all = [...document.querySelectorAll('.quiz-q')];
+      const ans = all.filter(q => q.dataset.answered === '1').length;
+      const ok = all.filter(q => q.dataset.result === 'ok').length;
+      const no = all.filter(q => q.dataset.result === 'no').length;
+      const pct = all.length ? Math.round(ans / all.length * 100) : 0;
+      const byPart = { part1: [], part2: [], part3: [] };
+      osState.cards.forEach(e => {
+        e.card.querySelectorAll('.quiz-q').forEach(q => { if (byPart[e.part]) byPart[e.part].push(q); });
+      });
+      const parts = [['part1', '1편 네트워크 기초'], ['part2', '2편 고장진단'], ['part3', '3편 편의장치정비']].map(p => {
+        const list = byPart[p[0]];
+        const a = list.filter(q => q.dataset.answered === '1').length;
+        const o = list.filter(q => q.dataset.result === 'ok').length;
+        return { name: p[1], total: list.length, ans: a, ok: o, pct: list.length ? Math.round(a / list.length * 100) : 0 };
+      });
+      body.innerHTML = '<h2>학습 성적<small>이 기기에 저장되는 진행 상황</small></h2>' +
+        '<div class="os-kv"><span>전체 진행</span><strong>' + ans + ' / ' + all.length + ' (' + pct + '%)</strong></div>' +
+        '<div class="os-kv"><span>정답</span><strong>' + ok + '개</strong></div>' +
+        '<div class="os-kv"><span>오답</span><strong>' + no + '개</strong></div>' +
+        '<div class="os-bars">' + parts.map(p =>
+          '<div class="os-bar-row"><div class="cap"><span>' + p.name + '</span><span>' + p.ans + '/' + p.total + ' · 정답 ' + p.ok + '</span></div>' +
+          '<div class="os-bar-track"><div class="os-bar-fill" style="width:' + p.pct + '%"></div></div></div>'
+        ).join('') + '</div>' +
+        '<div class="os-btn-row">' +
+          '<button class="os-btn gold" onclick="osOpenApp(\'quiz\')">계속 풀기</button>' +
+          '<button class="os-btn" onclick="osOpenApp(\'wrong\')">오답노트</button>' +
+          '<button class="os-btn danger" onclick="osResetConfirm()">진행 초기화</button>' +
+        '</div>';
+    }
+
+    function osResetConfirm() {
+      if (!window.confirm('점수·오답·진행 기록을 모두 지울까요? 되돌릴 수 없습니다.')) return;
+      resetQuiz();
+      osSyncAll();
+    }
+
+    /* ---------- 시스템 설정 ---------- */
+    function osRenderSettings() {
+      const body = osEl('osBody-settings');
+      if (!body) return;
+      const fsPct = Math.round((quizState.fs || 1) * 100);
+      const blind = document.body.classList.contains('blind-mode');
+      body.innerHTML = '<h2>시스템 설정<small>화면과 진행을 이 기기에 맞춥니다</small></h2>' +
+        '<div class="os-setrow"><div class="info"><b>1-BIT 인버트</b><span>어두운 화면으로 바꿉니다.</span></div>' +
+          '<button class="os-switch ' + (quizState.dark ? 'on' : '') + '" onclick="osSetting(\'dark\')" aria-label="다크 모드"><i></i></button></div>' +
+        '<div class="os-setrow"><div class="info"><b>정답 가리기</b><span>정답·해설을 가리고 스스로 맞혀 봅니다.</span></div>' +
+          '<button class="os-switch ' + (blind ? 'on' : '') + '" onclick="osSetting(\'blind\')" aria-label="정답 가리기"><i></i></button></div>' +
+        '<div class="os-setrow"><div class="info"><b>글자 크기</b><span>문제·해설 글자를 조절합니다.</span></div>' +
+          '<div style="display:flex;align-items:center;gap:4px">' +
+            '<button class="os-fsbtn" onclick="osSetting(\'fs-\')">A−</button>' +
+            '<span class="os-fsval">' + fsPct + '%</span>' +
+            '<button class="os-fsbtn" onclick="osSetting(\'fs+\')">A+</button>' +
+          '</div></div>' +
+        '<div class="os-setrow"><div class="info"><b>문제 순서 섞기</b><span>새로 푸는 문제 순서를 무작위로 바꿉니다.</span></div>' +
+          '<button class="os-switch ' + (quizState.shuffle ? 'on' : '') + '" onclick="osSetting(\'shuffle\')" aria-label="셔플"><i></i></button></div>' +
+        '<div class="os-btn-row">' +
+          '<button class="os-btn gold" onclick="osOpenApp(\'stats\')">성적 보기</button>' +
+          '<button class="os-btn" onclick="osPrint()">인쇄 · PDF</button>' +
+          '<button class="os-btn" onclick="osOpenApp(\'about\')">정보</button>' +
+        '</div>' +
+        '<h2 style="margin-top:16px">모드 전환</h2>' +
+        '<div class="os-btn-row">' +
+          '<button class="os-btn cobalt" onclick="dsOpen()">닌텐도 모드</button>' +
+          '<button class="os-btn" onclick="deskToClassic()">클래식 화면</button>' +
+          '<button class="os-btn" onclick="openModeSelect()">모드 선택</button>' +
+        '</div>';
+    }
+
+    function osSetting(k) {
+      if (k === 'dark') toggleDark();
+      else if (k === 'blind') toggleBlindMode();
+      else if (k === 'fs+') setFs(0.1);
+      else if (k === 'fs-') setFs(-0.1);
+      else if (k === 'shuffle') toggleShuffle();
+      if (osState.wins.settings) osRenderSettings();
+      osSync();
+    }
+
+    /* ---------- 인쇄 · 정보 ---------- */
+    function osRenderPrint() {
+      const body = osEl('osBody-print');
+      if (!body) return;
+      body.innerHTML = '<h2>인쇄 · PDF<small>48문항 전체를 A4로 저장합니다</small></h2>' +
+        '<p class="os-note">아래 버튼을 누르면 인쇄 창이 열립니다. 인쇄 대상에서 <b>PDF로 저장</b>을 고르면 문제·정답·해설·회로도가 A4로 저장됩니다.</p>' +
+        '<div class="os-btn-row"><button class="os-btn gold" onclick="osPrint()">인쇄 창 열기</button>' +
+        '<button class="os-btn" onclick="osOpenApp(\'about\')">사용법 보기</button></div>' +
+        '<p class="os-note" style="margin-top:12px">인쇄 중에는 열어 둔 문제가 원래 문서 위치로 돌아갔다가, 인쇄가 끝나면 다시 열립니다.</p>';
+    }
+
+    function osPrint() {
+      const m = osState.moved ? osState.moved.card : null;
+      osReturnCard();
+      window.print();
+      if (m && osState.open) setTimeout(() => osShowCard(m), 80);
+    }
+
+    function osRenderAbout() {
+      const body = osEl('osBody-about');
+      if (!body) return;
+      body.innerHTML = '<h2>정비노트 정보<small>가상 데스크탑 사용법</small></h2>' +
+        '<div class="os-aboutmark"><span class="mark">†</span><div><b>정비노트 OS</b><span>AUTO NETWORK · ELECTRONICS NOTES / V9.0</span></div></div>' +
+        '<p class="os-note">바탕화면 아이콘을 한 번 누르면 앱이 열립니다. 창 제목 부분을 끌어 옮기고, 왼쪽 위 버튼으로 닫거나 내립니다. 점수와 오답 기록은 닌텐도 모드·클래식 화면과 그대로 이어집니다.</p>' +
+        '<div class="os-keys"><kbd>아이콘 클릭</kbd><kbd>창 끌기</kbd><kbd>Esc 창 닫기</kbd></div>' +
+        '<p class="os-note" style="margin-top:10px">디자인 참고: 클래식 Mac OS / CDE 데스크톱 레퍼런스와 사이트의 Cyber-Heraldic 토큰을 조합했습니다.</p>' +
+        '<div class="os-btn-row"><button class="os-btn" onclick="deskToClassic()">클래식 화면 열기</button>' +
+        '<button class="os-btn cobalt" onclick="dsOpen()">닌텐도 모드</button></div>';
+    }
+
+    function osRenderApp(app) {
+      if (app === 'wrong') osRenderWrong();
+      else if (app === 'stats') osRenderStats();
+      else if (app === 'settings') osRenderSettings();
+      else if (app === 'print') osRenderPrint();
+      else if (app === 'about') osRenderAbout();
+    }
+
+    /* ---------- 메뉴바 ---------- */
+    const OS_MENUS = {
+      file: [
+        { t: '문제 풀기', a: 'quiz', k: '⌘1' },
+        { t: '오답노트', a: 'wrong', k: '⌘2' },
+        { t: '학습 성적', a: 'stats', k: '⌘3' },
+        { t: '인쇄 · PDF', a: 'print', k: '⌘P' },
+        { sep: true },
+        { t: '클래식 문서 화면', a: 'classic' },
+        { t: '닌텐도 모드', a: 'nintendo' },
+        { t: '모드 선택 화면', a: 'modesel' }
+      ],
+      view: [
+        { t: '다크 모드 전환', a: 'dark' },
+        { t: '글자 크게', a: 'fs+' },
+        { t: '글자 작게', a: 'fs-' },
+        { t: '문제 순서 섞기', a: 'shuffle' },
+        { sep: true },
+        { t: '모든 창 닫기', a: 'closeall' }
+      ],
+      go: [
+        { t: '1편 네트워크 기초', a: 'part1' },
+        { t: '2편 네트워크 고장진단', a: 'part2' },
+        { t: '3편 편의장치정비', a: 'part3' },
+        { sep: true },
+        { t: '오답노트', a: 'wrong' },
+        { t: '학습 성적', a: 'stats' }
+      ],
+      help: [
+        { t: '사용법 · 정보', a: 'about' },
+        { t: '인쇄 안내', a: 'print' },
+        { t: '모드 선택 화면', a: 'modesel' }
+      ]
+    };
+
+    function osToggleMenu(name, btn) {
+      const pop = osEl('osMenuPop');
+      if (!pop) return;
+      if (osState.menu === name) { osHideMenu(); return; }
+      osState.menu = name;
+      document.querySelectorAll('.os-mbtn[data-menu]').forEach(b => b.classList.toggle('os-open', b.dataset.menu === name));
+      const items = OS_MENUS[name] || [];
+      pop.innerHTML = items.map(it => it.sep
+        ? '<div class="os-menu-sep"></div>'
+        : '<button class="os-menu-item" onclick="osMenuAction(\'' + it.a + '\')"><span>' + it.t + '</span>' + (it.k ? '<kbd>' + it.k + '</kbd>' : '') + '</button>'
+      ).join('');
+      const bar = btn.closest('.os-menubar');
+      const r = btn.getBoundingClientRect();
+      const br = bar.getBoundingClientRect();
+      pop.hidden = false;
+      pop.style.left = Math.max(4, Math.min(window.innerWidth - 244, r.left - br.left)) + 'px';
+    }
+
+    function osHideMenu() {
+      const pop = osEl('osMenuPop');
+      if (pop) pop.hidden = true;
+      osState.menu = null;
+      document.querySelectorAll('.os-mbtn[data-menu]').forEach(b => b.classList.remove('os-open'));
+    }
+
+    function osMenuAction(a) {
+      osHideMenu();
+      if (a === 'nintendo') { dsOpen(); return; }
+      if (a === 'classic') { deskToClassic(); return; }
+      if (a === 'modesel') { openModeSelect(); return; }
+      if (a === 'dark') { osSetting('dark'); return; }
+      if (a === 'fs+') { osSetting('fs+'); return; }
+      if (a === 'fs-') { osSetting('fs-'); return; }
+      if (a === 'shuffle') { osSetting('shuffle'); return; }
+      if (a === 'closeall') {
+        osReturnCard();
+        Object.keys(osState.wins).forEach(app => osCloseWin(app));
+        osSyncDock();
+        return;
+      }
+      if (/^part[123]$/.test(a)) { osOpenApp('quiz', { part: a }); return; }
+      osOpenApp(a);
+    }
+
+    /* ---------- 아이콘 · 독 · 동기화 ---------- */
+    document.querySelectorAll('#osIcons .os-icon').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.act;
+        if (act === 'nintendo') { dsOpen(); return; }
+        if (act === 'classic') { deskToClassic(); return; }
+        if (btn.dataset.app === 'quiz') osOpenApp('quiz', { part: btn.dataset.part || 'all' });
+        else if (btn.dataset.app) osOpenApp(btn.dataset.app);
+      });
+    });
+
+    document.querySelectorAll('#osDock [data-app], #osDock [data-act]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.act;
+        if (act === 'nintendo') { dsOpen(); return; }
+        if (act === 'classic') { deskToClassic(); return; }
+        if (act === 'modesel') { openModeSelect(); return; }
+        if (btn.dataset.app) osOpenApp(btn.dataset.app);
+      });
+    });
+
+    document.addEventListener('pointerdown', e => {
+      if (!osState.menu) return;
+      if (e.target.closest('.os-menu-pop') || e.target.closest('.os-mbtn[data-menu]')) return;
+      osHideMenu();
+    }, true);
+
+    document.addEventListener('keydown', e => {
+      if (!document.body.classList.contains('desk-mode')) return;
+      if (document.body.classList.contains('ds-mode') || modeSelectVisible()) return;
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      if (osState.menu) { osHideMenu(); return; }
+      const wins = [...document.querySelectorAll('.os-win:not(.os-win-min)')];
+      if (!wins.length) return;
+      wins.sort((a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0));
+      osWinAct(wins[0], 'close');
+    });
+
+    function osSync() {
+      const chip = osEl('osScoreChip');
+      if (chip) {
+        const total = document.querySelectorAll('.quiz-q').length;
+        const ok = document.querySelectorAll('.quiz-q[data-result="ok"]').length;
+        chip.textContent = 'SCORE ' + ok + '/' + total;
+      }
+      if (!osState.open) return;
+      if (osState.wins.quiz) { osUpdateNavStatus(); osUpdateMeta(); }
+      if (osState.wins.stats) osRenderStats();
+      if (osState.wins.wrong) osRenderWrong();
+      if (osState.wins.settings) osRenderSettings();
+    }
+
+    function osSyncAll() { osSync(); osSyncDock(); }
+
+    window.addEventListener('resize', () => {
+      if (!osState.open) return;
+      const dw = window.innerWidth, dh = window.innerHeight;
+      const mobile = dw <= 760;
+      Object.values(osState.wins).forEach(win => {
+        if (win.classList.contains('os-win-max')) return;
+        const w = Math.max(280, Math.min(parseFloat(win.style.width) || 420, dw - (mobile ? 12 : 20)));
+        const h = Math.max(240, Math.min(parseFloat(win.style.height) || 420, dh - (mobile ? 150 : 130)));
+        win.style.width = w + 'px';
+        win.style.height = h + 'px';
+        const left = Math.max(4, Math.min(dw - w - 4, parseFloat(win.style.left) || 4));
+        const top = Math.max(4, Math.min(dh - 160 - h, parseFloat(win.style.top) || 4));
+        win.style.left = left + 'px';
+        win.style.top = top + 'px';
+      });
+    });
+
+    window.addEventListener('beforeprint', () => {
+      if (osState.open && osState.moved) {
+        osState.printCard = osState.moved.card;
+        osReturnCard();
+      }
+    });
+    window.addEventListener('afterprint', () => {
+      if (osState.printCard) {
+        const c = osState.printCard;
+        osState.printCard = null;
+        if (osState.open) osShowCard(c);
+      }
+    });
 
     loadQuiz();
     restoreQuiz();
