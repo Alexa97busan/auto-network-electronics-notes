@@ -1570,6 +1570,448 @@
     }
 
     /* ================================================================
+       닌텐도 DS 리디자인 — DS Lite 스타일 실기기 셸 + 홈 메뉴
+       ================================================================ */
+    .ds-device {
+      width: min(800px, 100%);
+      padding: 16px clamp(10px, 2vw, 22px) 14px;
+      border-radius: 22px 22px 40px 40px;
+      background:
+        radial-gradient(130% 70% at 50% -4%, #FFFFFF 0%, rgba(255, 255, 255, 0) 58%),
+        linear-gradient(180deg, #FCFCF9 0%, #F4F4EF 38%, #E7E7E1 72%, #DDDDD7 100%);
+      border: 1px solid #BDBCB4;
+      box-shadow:
+        inset 0 2px 0 #FFFFFF,
+        inset 0 -10px 0 rgba(110, 110, 100, 0.08),
+        inset 2px 0 3px rgba(255, 255, 255, 0.9),
+        inset -2px 0 3px rgba(120, 120, 110, 0.12),
+        0 46px 80px -36px rgba(0, 0, 0, 0.9),
+        0 18px 36px -18px rgba(0, 0, 0, 0.6);
+    }
+    .ds-edge { display: none; }
+    .ds-powerbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 7.5px;
+      letter-spacing: 0.08em;
+      color: #5F5F59;
+      background: linear-gradient(180deg, #FFFFFF, #E0E0DA);
+      border: 1px solid #A4A49C;
+      border-radius: 99px;
+      padding: 3px 10px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 #fff, 0 1px 0 rgba(0, 0, 0, 0.1);
+    }
+    .ds-powerbtn:hover { background: var(--grad-gold); color: #0D0E12; }
+    .ds-powerbtn span { color: var(--crimson-sobr); font-size: 9px; }
+    .ds-topbar { width: min(800px, 100%); }
+
+    .ds-toprow {
+      display: grid;
+      grid-template-columns: 1fr minmax(0, 480px) 1fr;
+      align-items: center;
+      gap: clamp(6px, 1.4vw, 14px);
+    }
+    .ds-speakers {
+      display: grid;
+      grid-template-columns: repeat(2, 4px);
+      gap: 6px 7px;
+      justify-content: center;
+      opacity: 0.8;
+    }
+    .ds-speakers i {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #6E6E68, #2F2F2B 70%);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5);
+    }
+    .ds-slot { display: grid; place-items: center; min-width: 0; }
+    .ds-bezel {
+      width: min(470px, 100%);
+      margin: 0 auto;
+      border-radius: 10px;
+      padding: 9px 12px 12px;
+    }
+    .ds-bezel-top {
+      background: linear-gradient(180deg, #292C32 0%, #17191E 55%, #0B0C0F 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 20px rgba(0, 0, 0, 0.35);
+    }
+    .ds-bezel-bottom {
+      background: linear-gradient(180deg, #3A3D43 0%, #23252A 55%, #141518 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 16px rgba(0, 0, 0, 0.3);
+    }
+    .ds-topbrand {
+      margin-top: 7px;
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: 7.5px;
+      letter-spacing: 0.18em;
+      color: #A2A29A;
+      text-align: center;
+    }
+
+    /* 화면: 실제 DS처럼 중성 흰색 LCD */
+    .ds-lcd {
+      width: 100%;
+      max-width: none;
+      aspect-ratio: 4 / 3;
+      border-radius: 2px;
+      background: radial-gradient(120% 100% at 50% 0%, #FFFFFF 0%, #FAFBF9 42%, #EEF0ED 100%);
+      color: #1B1E24;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55), inset 0 0 28px rgba(20, 24, 30, 0.08);
+    }
+    .ds-lcd::after {
+      background:
+        repeating-linear-gradient(to bottom, rgba(20, 24, 30, 0.035) 0 1px, transparent 1px 3px),
+        linear-gradient(115deg, rgba(255, 255, 255, 0.34) 0%, transparent 30%),
+        radial-gradient(120% 90% at 50% 50%, transparent 62%, rgba(20, 24, 30, 0.07) 100%);
+    }
+    .ds-status { border-bottom-color: rgba(27, 30, 36, 0.22); }
+    .ds-tag { background: #1B1E24; color: #F7F8F4; }
+    .ds-qcount, .ds-qno, .ds-bhead, .ds-feedback, .ds-bfoot, .ds-modelabel,
+    .ds-stem .ds-qno, .ds-sub, .ds-hintline { color: #5C626D; }
+    .ds-score { border-color: #1B1E24; }
+    .ds-segments span { background: rgba(27, 30, 36, 0.13); border-color: rgba(27, 30, 36, 0.2); }
+    .ds-segments span.ok { background: #2C6B3A; }
+    .ds-segments span.no { background: #A6301F; }
+    .ds-segments span.now { outline-color: #1B1E24; }
+    .ds-choice {
+      color: #1B1E24;
+      background: #FFFFFF;
+      border-color: rgba(27, 30, 36, 0.42);
+    }
+    .ds-choice .ds-num { color: #5C626D; }
+    .ds-choice:hover { background: rgba(27, 30, 36, 0.06); }
+    .ds-choice.ds-sel { background: #1B1E24; color: #F7F8F4; border-color: #1B1E24; }
+    .ds-choice.ds-sel .ds-num { color: #F7F8F4; }
+    .ds-choice.ds-sel::after { color: var(--gold-sovereign); }
+    .ds-choice.ds-ok { background: #2C6B3A; border-color: #2C6B3A; color: #F4F9F0; }
+    .ds-choice.ds-ok .ds-num { color: #CDE8C9; }
+    .ds-choice.ds-no { background: #A6301F; border-color: #A6301F; color: #FDF0EC; }
+    .ds-choice.ds-no .ds-num { color: #F3CFC6; }
+    .ds-feedback { border-top-color: rgba(27, 30, 36, 0.35); color: #5C626D; scrollbar-color: rgba(27, 30, 36, 0.5) transparent; }
+    .ds-feedback strong { color: #1B1E24; }
+    .ds-chip { color: #1B1E24; border-color: rgba(27, 30, 36, 0.5); }
+    .ds-chip.ds-on { background: var(--grad-gold); border-color: #1B1E24; }
+    .ds-bar { border-color: #1B1E24; }
+    .ds-bar i { background: #1B1E24; }
+
+    .ds-hinge {
+      position: relative;
+      height: 18px;
+      margin: 8px 8px 4px;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #E9E9E3 48%, #CFCFC9 55%, #DDDDD7 100%);
+      box-shadow: inset 0 1px 0 #fff, inset 0 -2px 2px rgba(110, 110, 100, 0.25), 0 2px 3px rgba(0, 0, 0, 0.12);
+    }
+    .ds-hinge::before, .ds-hinge::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 14px;
+      height: 12px;
+      margin-top: -6px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #D5D5CE, #B7B7B0);
+      box-shadow: inset 0 1px 0 #fff;
+    }
+    .ds-hinge::before { left: 6%; }
+    .ds-hinge::after { right: 6%; }
+    .ds-hinge-led {
+      position: absolute;
+      right: calc(6% + 24px);
+      top: 50%;
+      width: 5px;
+      height: 5px;
+      margin-top: -2.5px;
+      border-radius: 50%;
+      background: #7ED487;
+      box-shadow: 0 0 5px rgba(90, 210, 120, 0.9);
+    }
+
+    .ds-lower {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr) 108px;
+      align-items: start;
+      gap: 8px;
+      padding-top: 12px;
+    }
+    .ds-rightcol { grid-area: dright; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .ds-sysbtns { display: flex; flex-direction: column; gap: 5px; }
+    .ds-pill {
+      font-family: 'Silkscreen', monospace;
+      font-size: 7.5px;
+      letter-spacing: 0.08em;
+      color: #5F5F59;
+      background: linear-gradient(180deg, #FFFFFF, #E0E0DA);
+      border: 1px solid #A4A49C;
+      border-radius: 999px;
+      padding: 2px 11px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 #fff, 0 1px 0 rgba(0, 0, 0, 0.1);
+    }
+    .ds-pill:hover { background: var(--grad-gold); color: #0D0E12; }
+    .ds-pill:active { transform: translateY(1px); }
+
+    .ds-dpad { width: 94px; height: 94px; margin-top: 18px; position: relative; }
+    .ds-dpad::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #F6F6F1 0%, #DEDED7 60%, #CFCFC8 100%);
+      clip-path: polygon(33.4% 0, 66.6% 0, 66.6% 33.4%, 100% 33.4%, 100% 66.6%, 66.6% 66.6%, 66.6% 100%, 33.4% 100%, 33.4% 66.6%, 0 66.6%, 0 33.4%, 33.4% 33.4%);
+      filter: drop-shadow(0 0 1px #A7A79F) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
+    }
+    .ds-dpad button {
+      position: relative;
+      z-index: 1;
+      background: transparent;
+      border: 0;
+      color: #5F5F59;
+      font-size: 9px;
+      box-shadow: none;
+    }
+    .ds-dpad button:hover { color: #1B1E24; }
+    .ds-dpad button:active { transform: none; color: #1B1E24; }
+    .ds-dpad-center { display: none; }
+    .ds-abxy { width: 100px; height: 100px; }
+    .ds-abxy .ds-key {
+      border: 1px solid #A4A49C;
+      background: linear-gradient(180deg, #FDFDFA 0%, #E7E7E1 55%, #D2D2CB 100%);
+      color: #5A5A54;
+      box-shadow: inset 0 2px 0 #fff, inset 0 -3px 0 rgba(0, 0, 0, 0.08), 0 3px 5px rgba(0, 0, 0, 0.18);
+    }
+    .ds-key[data-dskey="x"] { color: #3D5B95; }
+    .ds-key[data-dskey="y"] { color: #4F7D4C; }
+    .ds-key[data-dskey="b"] { color: #8A6A1F; }
+    .ds-key[data-dskey="a"] { color: #A23B2E; }
+    .ds-key:active { transform: translateY(1px); }
+
+    .ds-homebar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 10px 0 2px;
+    }
+    .ds-homebtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 8px;
+      letter-spacing: 0.08em;
+      color: #5F5F59;
+      background: linear-gradient(180deg, #FFFFFF, #E3E3DD);
+      border: 1px solid #A8A8A0;
+      border-radius: 999px;
+      padding: 4px 14px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 #fff, 0 2px 0 rgba(0, 0, 0, 0.08);
+    }
+    .ds-homebtn span { font-size: 10px; }
+    .ds-homebtn:hover { background: var(--grad-gold); color: #0D0E12; }
+    .ds-mic {
+      width: 10px;
+      height: 4px;
+      border-radius: 2px;
+      background: #8A8A83;
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.4);
+    }
+    .ds-leds-inline { display: flex; gap: 6px; }
+    .ds-leds-inline i { width: 5px; height: 5px; border-radius: 50%; background: #C8C8C1; }
+    .ds-leds-inline i.on { background: #7ED487; box-shadow: 0 0 4px rgba(90, 210, 120, 0.8); }
+
+    .ds-touchlabel {
+      margin-top: 5px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 6.5px;
+      letter-spacing: 0.16em;
+      color: #A8A8A0;
+      text-align: center;
+    }
+    .ds-grill i { background: #C9C9C2; }
+
+    /* ---------- DS 홈 메뉴 ---------- */
+    .ds-home { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; }
+    .ds-home[hidden] { display: none; }
+    .ds-home-top {
+      align-items: center;
+      justify-content: center;
+      gap: clamp(6px, 1.8cqw, 12px);
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 16%, rgba(254, 203, 0, 0.10), transparent 45%),
+        repeating-linear-gradient(45deg, rgba(13, 14, 18, 0.018) 0 2px, transparent 2px 8px),
+        linear-gradient(180deg, #FFFFFF 0%, #F3F4F0 100%);
+    }
+    .ds-ht-brand {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 900;
+      font-size: clamp(22px, 8cqw, 42px);
+      letter-spacing: 0.08em;
+      color: #14161A;
+      line-height: 1;
+    }
+    .ds-ht-brand span {
+      font-family: 'Silkscreen', monospace;
+      font-size: 1.15em;
+      color: var(--crimson-sobr);
+      margin-left: 0.15em;
+      letter-spacing: 0;
+    }
+    .ds-ht-sub {
+      font-family: 'Silkscreen', monospace;
+      font-size: clamp(6px, 1.7cqw, 9px);
+      letter-spacing: 0.24em;
+      color: #7A808B;
+    }
+    .ds-ht-scoreline {
+      display: flex;
+      gap: clamp(8px, 2.4cqw, 16px);
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: clamp(8px, 2.1cqw, 11px);
+      color: #1B1E24;
+    }
+    .ds-ht-scoreline span { border: 1px solid rgba(27, 30, 36, 0.5); padding: 2px 7px; background: #FFFFFF; }
+    .ds-ht-bar { width: min(70%, 300px); height: 7px; border: 1px solid #1B1E24; padding: 1px; background: #FFFFFF; }
+    .ds-ht-bar i { display: block; height: 100%; width: 0%; background: var(--grad-gold); transition: width 0.3s ease; }
+    .ds-ht-sel {
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: clamp(7.5px, 2.1cqw, 12px);
+      letter-spacing: 0.03em;
+      color: #1B1E24;
+      border-left: 4px solid var(--crimson-sobr);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 3px 9px;
+      border-top: 1px solid rgba(27, 30, 36, 0.2);
+      border-bottom: 1px solid rgba(27, 30, 36, 0.2);
+    }
+    .ds-ht-hint {
+      font-family: 'JetBrains Mono', 'Noto Sans KR', monospace;
+      font-size: clamp(6px, 1.7cqw, 9px);
+      color: #7A808B;
+      letter-spacing: 0.02em;
+    }
+    .ds-ht-hint b { color: var(--crimson-sobr); font-family: 'Silkscreen', monospace; }
+
+    .ds-home-bottom {
+      background:
+        radial-gradient(rgba(27, 30, 36, 0.07) 0.6px, transparent 0.6px) 0 0 / 10px 10px,
+        linear-gradient(180deg, #FFFFFF 0%, #F2F3EF 100%);
+      padding: clamp(6px, 2cqw, 12px);
+    }
+    .ds-home-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: clamp(7px, 2cqw, 10.5px);
+      letter-spacing: 0.1em;
+      color: #FFFFFF;
+      background: #1B1E24;
+      padding: 3px 8px;
+      border: 1px solid #1B1E24;
+    }
+    .ds-home-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 1fr;
+      gap: clamp(4px, 1.4cqw, 9px);
+      padding: clamp(5px, 1.8cqw, 10px) 0;
+    }
+    .ds-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 0;
+      border: 1.5px solid #1B1E24;
+      background: #FFFFFF;
+      cursor: pointer;
+      padding: 3px;
+      font: inherit;
+      color: #1B1E24;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .ds-tile:hover { transform: translateY(-1px); }
+    .ds-tile.sel {
+      box-shadow: 0 0 0 2px var(--gold-sovereign), 2px 2px 0 rgba(13, 14, 18, 0.25);
+      transform: translateY(-1px);
+    }
+    .ds-tile-icon {
+      width: clamp(26px, 10cqw, 54px);
+      height: clamp(24px, 9cqw, 48px);
+      display: grid;
+      place-items: center;
+      border: 1.5px solid #1B1E24;
+      font-family: 'Silkscreen', monospace;
+      font-weight: 700;
+      font-size: clamp(14px, 5cqw, 26px);
+      color: #0D0E12;
+      box-shadow: 2px 2px 0 rgba(13, 14, 18, 0.22);
+    }
+    .ds-tile-icon.t-gold { background: var(--grad-gold); }
+    .ds-tile-icon.t-cobalt { background: var(--grad-cobalt); color: #FFFFFF; }
+    .ds-tile-icon.t-cerulean { background: linear-gradient(160deg, #0D5C8C, #083A57); color: #FFFFFF; }
+    .ds-tile-icon.t-crimson { background: var(--grad-crimson); color: #FFFFFF; }
+    .ds-tile-icon.t-ink { background: var(--grad-ink); color: var(--gold-sovereign); }
+    .ds-tile-name {
+      font-size: clamp(7.5px, 2.1cqw, 11px);
+      font-weight: 700;
+      line-height: 1.2;
+      word-break: keep-all;
+      text-align: center;
+    }
+    .ds-home-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: 'Silkscreen', 'Noto Sans KR', monospace;
+      font-size: clamp(6px, 1.7cqw, 9px);
+      letter-spacing: 0.04em;
+      color: #7A808B;
+      border-top: 1px solid rgba(27, 30, 36, 0.2);
+      padding-top: 4px;
+    }
+
+    @media (max-width: 880px) {
+      .ds-toprow { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .ds-speakers { display: none; }
+      .ds-lower { grid-template-columns: 1fr 1fr; grid-template-areas: "screen screen" "dleft dright"; row-gap: 10px; }
+      .ds-rightcol { grid-area: dright; justify-self: end; margin-right: 10px; }
+      .ds-dpad { grid-area: dleft; justify-self: start; margin: 10px 0 0 10px; }
+      .ds-abxy { grid-area: auto; }
+    }
+    @media (max-width: 700px) {
+      .ds-edge { display: none; }
+      .ds-device { padding-inline: 8px; }
+      .ds-bezel { width: 100%; }
+    }
+    @media (max-width: 560px) {
+      .ds-device { border-radius: 20px 20px 32px 32px; }
+      .ds-home-grid { gap: 4px; }
+      .ds-tile-name { font-size: 7.5px; }
+      .ds-hinge { margin-inline: 4px; }
+    }
+    @media (max-height: 980px) and (min-width: 881px) {
+      .ds-toprow { grid-template-columns: 1fr minmax(0, 430px) 1fr; }
+      .ds-bezel { width: min(430px, 100%); }
+      .ds-device { padding-top: 12px; }
+      .ds-hinge { margin-top: 6px; margin-bottom: 3px; }
+      .ds-lower { padding-top: 8px; }
+      .ds-dpad { width: 84px; height: 84px; margin-top: 12px; }
+      .ds-abxy { width: 92px; height: 92px; }
+      .ds-homebar { padding-top: 7px; }
+    }
+
+    /* ================================================================
        시작 화면 — 모드 선택 (데스크탑 / 닌텐도)
        ================================================================ */
     body.mode-select-open { overflow: hidden; }
@@ -2638,8 +3080,8 @@
           </span>
           <span class="ms-body">
             <span class="ms-namerow"><span class="ms-name">닌텐도 모드</span><span class="ms-en">NINTENDO DS</span></span>
-            <span class="ms-desc">DS처럼 생긴 기기 화면에서 한 문제씩 풉니다. 방향키와 A·B 버튼, 터치로 조작하고 해설은 [해설 크게]로 넓게 봅니다.</span>
-            <span class="ms-tags"><span class="ms-tag">한 문제씩</span><span class="ms-tag">기기 UI</span><span class="ms-tag">터치 조작</span></span>
+            <span class="ms-desc">실제 DS처럼 부팅 로고와 홈 메뉴가 나옵니다. 방향키·A·START로 과목을 고르고, 터치로도 조작합니다.</span>
+            <span class="ms-tags"><span class="ms-tag">DS 홈 메뉴</span><span class="ms-tag">기기 UI</span><span class="ms-tag">터치 · 버튼</span></span>
           </span>
           <span class="ms-cta"><span>닌텐도로 시작</span><span class="ms-cta-go" aria-hidden="true">→</span></span>
         </button>
@@ -2839,7 +3281,7 @@
       <div class="ug-row"><span class="ug-btn">⚡ 자동 넘김 · 켜짐/꺼짐</span><span>켜짐이면 정답을 맞힌 뒤 잠시 후 다음 문제로 저절로 넘어갑니다. 꺼짐(수동)이면 직접 <strong>[다음 문제 ▶]</strong>를 눌러야 넘어갑니다.</span></div>
       <div class="ug-row"><span class="ug-btn">🖥 데스크탑</span><span>가상 컴퓨터 바탕화면을 엽니다. 아이콘을 눌러 문제 창·오답노트·성적·설정을 열고, 창을 끌어 옮기며 실제 PC처럼 씁니다.</span></div>
       <div class="ug-row"><span class="ug-btn">◈ 모드 선택</span><span>시작할 때 나오는 <strong>모드 선택 화면</strong>을 다시 엽니다. 데스크탑 모드와 닌텐도 모드 중에서 고릅니다.</span></div>
-      <div class="ug-row"><span class="ug-btn">🎮 닌텐도 모드</span><span>닌텐도 DS처럼 생긴 <strong>기기 화면</strong>에서 문제를 풉니다. 들어가면 <strong>부팅 로고</strong>가 잠깐 나오고(누르면 건너뜀), 기기 위 <strong>POWER</strong> 버튼으로 다시 볼 수 있습니다. 점수·오답 기록은 일반 화면과 똑같이 이어지고, <strong>Esc</strong>나 [✕ 일반 화면]으로 돌아옵니다. 해설이 길면 <strong>[해설 크게]</strong>를 눌러 화면 전체로 볼 수 있습니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">🎮 닌텐도 모드</span><span>실제 <strong>DS 기기</strong>처럼 부팅 로고가 나오고 <strong>홈 메뉴</strong>에서 1편·2편·3편·오답 복습·데스크탑을 고릅니다. <strong>방향키·A·START</strong> 또는 터치로 조작하고, <strong>MENU</strong> 버튼으로 언제든 홈으로 돌아옵니다. 부팅 로고는 <strong>POWER</strong>로 다시 볼 수 있고, <strong>Esc</strong>나 [✕ 일반 화면]으로 나갑니다. 해설이 길면 <strong>[해설 크게]</strong>를 누릅니다.</span></div>
       <div class="ug-row"><span class="ug-btn">🌙 1-BIT 인버트</span><span>화면 색을 어둡게 바꾸는 <strong>다크 모드</strong>입니다. 밤에 눈이 편합니다.</span></div>
       <div class="ug-row"><span class="ug-btn">A− / A+</span><span>글자를 작게 / 크게 합니다.</span></div>
       <div class="ug-row"><span class="ug-btn">🔀 셔플</span><span>문제 순서를 무작위로 섞습니다.</span></div>
@@ -4755,45 +5197,60 @@
     <div class="ds-topbar">
       <span class="ds-brand">NINTENDO MODE · 정비노트 DS</span>
       <span class="ds-topbar-actions">
+        <button class="btn" onclick="dsShowHome()" title="홈 메뉴로 돌아갑니다">⌂ 홈</button>
         <button class="btn" onclick="openModeSelect()" title="모드 선택 화면으로 돌아갑니다">◈ 모드 선택</button>
         <button class="btn" onclick="dsClose()" title="일반 화면으로 돌아갑니다 (Esc)">✕ 일반 화면</button>
       </span>
     </div>
 
     <div class="ds-device">
-      <div class="ds-shelltop">
-        <span class="ds-cam" aria-hidden="true"></span>
-        <button class="ds-pwr" id="dsPowerBtn" type="button" title="부팅 화면을 다시 봅니다">POWER <i aria-hidden="true">⏻</i></button>
-      </div>
+      <span class="ds-edge ds-edge-l" aria-hidden="true"><span>VOL</span><i></i></span>
+      <span class="ds-edge ds-edge-r" aria-hidden="true"><span>PWR</span><i></i></span>
 
-      <div class="ds-slot">
-        <div class="ds-bezel">
-          <div class="ds-lcd" id="dsTop">
-            <div class="ds-status">
-              <span class="ds-tag" id="dsTag">1편</span>
-              <span class="ds-qcount" id="dsCount">Q 1 / 48</span>
-              <span class="ds-score" id="dsScore">0 / 0</span>
-            </div>
-            <div class="ds-stem" id="dsStem"></div>
-            <div class="ds-topfoot">
-              <div class="ds-segments" id="dsSegments" aria-hidden="true"></div>
-              <span class="ds-modelabel" id="dsModeLabel">자동 넘김 ON</span>
-            </div>
-            <div class="ds-boot" id="dsBootTop" aria-hidden="true">
-              <div class="dsb-logo">
-                <span class="dsb-word">정비노트</span>
-                <span class="dsb-sq a"></span>
-                <span class="dsb-sq b"></span>
-                <span class="dsb-ds">DS</span>
+      <div class="ds-toprow">
+        <div class="ds-speakers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="ds-slot">
+          <div class="ds-bezel ds-bezel-top">
+            <div class="ds-lcd" id="dsTop">
+              <div class="ds-status">
+                <span class="ds-tag" id="dsTag">1편</span>
+                <span class="ds-qcount" id="dsCount">Q 1 / 48</span>
+                <span class="ds-score" id="dsScore">0 / 0</span>
               </div>
-              <div class="dsb-oval">정비노트<sup>®</sup></div>
-              <div class="dsb-tagline">AUTO NETWORK · ELECTRONICS NOTES</div>
+              <div class="ds-stem" id="dsStem"></div>
+              <div class="ds-topfoot">
+                <div class="ds-segments" id="dsSegments" aria-hidden="true"></div>
+                <span class="ds-modelabel" id="dsModeLabel">자동 넘김 ON</span>
+              </div>
+              <div class="ds-boot" id="dsBootTop" aria-hidden="true">
+                <div class="dsb-logo">
+                  <span class="dsb-word">정비노트</span>
+                  <span class="dsb-sq a"></span>
+                  <span class="dsb-sq b"></span>
+                  <span class="dsb-ds">DS</span>
+                </div>
+                <div class="dsb-oval">정비노트<sup>®</sup></div>
+                <div class="dsb-tagline">AUTO NETWORK · ELECTRONICS NOTES</div>
+              </div>
+              <div class="ds-home ds-home-top" id="dsHomeTop" hidden>
+                <div class="ds-ht-brand">정비노트 <span>DS</span></div>
+                <div class="ds-ht-sub">AUTO NETWORK · ELECTRONICS NOTES</div>
+                <div class="ds-ht-scoreline">
+                  <span id="dsHomeScore">SCORE 0/48</span>
+                  <span id="dsHomeProg">진행 0%</span>
+                </div>
+                <div class="ds-ht-bar"><i id="dsHomeBar"></i></div>
+                <div class="ds-ht-sel" id="dsHomeSel">▸ 문제 풀기 — 전체 48문항</div>
+                <div class="ds-ht-hint">방향키로 고르고 <b>A</b>로 열기 · <b>START</b> 전체 시작</div>
+              </div>
             </div>
           </div>
+          <div class="ds-topbrand" aria-hidden="true">정비노트 DS · TOUCH GENERATION</div>
         </div>
+        <div class="ds-speakers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
 
-      <div class="ds-hinge" aria-hidden="true"></div>
+      <div class="ds-hinge" aria-hidden="true"><span class="ds-hinge-led"></span></div>
 
       <div class="ds-lower">
         <div class="ds-dpad" role="group" aria-label="방향키">
@@ -4805,7 +5262,7 @@
         </div>
 
         <div class="ds-slot ds-slot-bottom">
-          <div class="ds-bezel">
+          <div class="ds-bezel ds-bezel-bottom">
             <div class="ds-lcd" id="dsBottom">
               <div class="ds-bhead">
                 <span class="ds-prompt" id="dsPrompt">보기를 고르세요</span>
@@ -4834,21 +5291,59 @@
                   <span class="ds-hintline">LOADING QUIZ DATA</span>
                 </div>
               </div>
+              <div class="ds-home ds-home-bottom" id="dsHome" hidden>
+                <div class="ds-home-head"><span>HOME MENU</span><span id="dsHomeClock">--:--</span></div>
+                <div class="ds-home-grid" id="dsHomeGrid">
+                  <button type="button" class="ds-tile" data-tile="all" title="전체 문제 풀기">
+                    <span class="ds-tile-icon t-gold">✓</span>
+                    <span class="ds-tile-name">문제 풀기</span>
+                  </button>
+                  <button type="button" class="ds-tile" data-tile="part1" title="1편 네트워크 기초">
+                    <span class="ds-tile-icon t-cobalt">1</span>
+                    <span class="ds-tile-name">1편 네트워크</span>
+                  </button>
+                  <button type="button" class="ds-tile" data-tile="part2" title="2편 네트워크 고장진단">
+                    <span class="ds-tile-icon t-cerulean">2</span>
+                    <span class="ds-tile-name">2편 고장진단</span>
+                  </button>
+                  <button type="button" class="ds-tile" data-tile="part3" title="3편 편의장치정비">
+                    <span class="ds-tile-icon t-crimson">3</span>
+                    <span class="ds-tile-name">3편 편의장치</span>
+                  </button>
+                  <button type="button" class="ds-tile" data-tile="wrong" title="틀린 문제와 해설을 복습합니다">
+                    <span class="ds-tile-icon t-crimson">✕</span>
+                    <span class="ds-tile-name">오답 복습</span>
+                  </button>
+                  <button type="button" class="ds-tile" data-tile="desktop" title="데스크탑 OS로 이동">
+                    <span class="ds-tile-icon t-ink">▣</span>
+                    <span class="ds-tile-name">데스크탑</span>
+                  </button>
+                </div>
+                <div class="ds-home-foot"><span>정비노트 DS</span><span><b>A</b> 열기 · <b>START</b> 전체 시작</span></div>
+              </div>
             </div>
           </div>
+          <div class="ds-touchlabel" aria-hidden="true">TOUCH SCREEN</div>
         </div>
 
-        <div class="ds-abxy" role="group" aria-label="버튼">
-          <button type="button" class="ds-key" data-dskey="x" title="자동 넘김">X</button>
-          <button type="button" class="ds-key" data-dskey="y" title="소리 켜기/끄기">Y</button>
-          <button type="button" class="ds-key" data-dskey="b" title="이전 문제">B</button>
-          <button type="button" class="ds-key" data-dskey="a" title="확정">A</button>
+        <div class="ds-rightcol">
+          <div class="ds-abxy" role="group" aria-label="버튼">
+            <button type="button" class="ds-key" data-dskey="x" title="자동 넘김">X</button>
+            <button type="button" class="ds-key" data-dskey="y" title="소리 켜기/끄기">Y</button>
+            <button type="button" class="ds-key" data-dskey="b" title="이전 문제">B</button>
+            <button type="button" class="ds-key" data-dskey="a" title="확정">A</button>
+          </div>
+          <div class="ds-sysbtns">
+            <button type="button" class="ds-pill" data-dskey="start" title="다음 문제 / 전체 시작">START</button>
+            <button type="button" class="ds-pill" data-dskey="select" title="자동 넘김 켜기/끄기 (S)">SELECT</button>
+          </div>
         </div>
       </div>
 
-      <div class="ds-meta">
-        <button type="button" class="ds-pill" data-dskey="select" title="자동 넘김 켜기/끄기 (S)">SELECT</button>
-        <button type="button" class="ds-pill" data-dskey="start" title="다음 문제">START</button>
+      <div class="ds-homebar">
+        <button type="button" class="ds-homebtn" data-dskey="home" title="홈 메뉴로 (MENU)"><span aria-hidden="true">⌂</span> MENU</button>
+        <span class="ds-mic" aria-hidden="true"></span>
+        <span class="ds-leds-inline" aria-hidden="true"><i class="on"></i><i></i></span>
       </div>
 
       <div class="ds-face">
@@ -4856,6 +5351,7 @@
           <button type="button" class="ds-led ds-on" id="dsSoundBtn" title="소리 켜기/끄기 (M)">SOUND</button>
           <button type="button" class="ds-led ds-on" id="dsLcdBtn" title="액정 필터 켜기/끄기">LCD</button>
         </div>
+        <button type="button" class="ds-powerbtn" id="dsPowerBtn" title="전원을 다시 켭니다 (부팅 로고)"><span aria-hidden="true">⏻</span> POWER</button>
         <div class="ds-grill" aria-hidden="true">
           <i></i><i></i><i></i><i></i><i></i><i></i>
         </div>
@@ -5393,7 +5889,7 @@
        닌텐도 모드 — 현재 사이트의 문제 DOM을 그대로 읽어 기기 화면에 표시
        채점은 기존 choose()를 호출하므로 점수·오답노트·복습 기록이 그대로 쌓인다.
        ============================================================ */
-    let dsState = { i: 0, sel: 0, list: [], auto: true, sound: true, lcd: true, timer: null, bootTimer: null, booting: false, prevNotes: false, prevRecall: false, paused: false };
+    let dsState = { i: 0, sel: 0, list: [], auto: true, sound: true, lcd: true, timer: null, bootTimer: null, booting: false, prevNotes: false, prevRecall: false, paused: false, screen: 'home', homeSel: 0, mode: 'all', clockTimer: null };
 
     function dsEl(id) { return document.getElementById(id); }
 
@@ -5409,14 +5905,20 @@
       const first = dsState.list.findIndex(q => q.dataset.answered === '0');
       dsState.i = first >= 0 ? first : 0;
       dsState.sel = 0;
+      dsState.mode = 'all';
+      dsState.homeSel = 0;
       document.body.classList.add('ds-mode');
       dsEl('dsOverlay').hidden = false;
       dsRender();
+      dsShowHome(true);
       dsBoot(true);
+      dsStartClock();
     }
 
     function dsClose() {
       clearTimeout(dsState.timer);
+      clearInterval(dsState.clockTimer);
+      dsState.clockTimer = null;
       document.body.classList.remove('ds-mode');
       dsEl('dsOverlay').hidden = true;
       dsEl('dsBootTop').classList.remove('ds-on');
@@ -5425,6 +5927,132 @@
       if (dsState.prevRecall && !document.body.classList.contains('recall-mode')) toggleRecall();
       if (dsState.prevNotes) { dsState.prevNotes = false; toggleMode(); }
       dsState.prevRecall = false;
+    }
+
+    /* ---------- DS 홈 메뉴 ---------- */
+    function dsShowHome(silent) {
+      if (!document.body.classList.contains('ds-mode')) return;
+      clearTimeout(dsState.timer);
+      dsState.screen = 'home';
+      dsState.paused = false;
+      dsState.homeSel = 0;
+      dsEl('dsHome').hidden = false;
+      dsEl('dsHomeTop').hidden = false;
+      dsSetQuizInert(true);
+      dsEl('dsBottom').classList.remove('ds-expanded');
+      const ex = dsEl('dsExpandBtn');
+      if (ex) { ex.hidden = true; ex.textContent = '해설 크게'; }
+      dsRenderHome();
+      if (!silent) dsSfx.move();
+    }
+
+    function dsHideHome() {
+      dsState.screen = 'quiz';
+      dsEl('dsHome').hidden = true;
+      dsEl('dsHomeTop').hidden = true;
+      dsSetQuizInert(false);
+    }
+
+    function dsSetQuizInert(on) {
+      const sel = ['#dsTop > .ds-status', '#dsTop > .ds-stem', '#dsTop > .ds-topfoot',
+        '#dsBottom > .ds-bhead', '#dsBottom > .ds-choices', '#dsBottom > .ds-feedback', '#dsBottom > .ds-bfoot'];
+      document.querySelectorAll(sel.join(',')).forEach(el => {
+        if (on) el.setAttribute('inert', '');
+        else el.removeAttribute('inert');
+      });
+    }
+
+    function dsRenderHome() {
+      const all = [...document.querySelectorAll('.quiz-q')];
+      const done = all.filter(q => q.dataset.answered === '1').length;
+      const ok = all.filter(q => q.dataset.result === 'ok').length;
+      const wrongN = all.filter(q => q.dataset.result === 'no').length;
+      const pct = all.length ? Math.round(done / all.length * 100) : 0;
+      const sc = dsEl('dsHomeScore');
+      if (sc) sc.textContent = 'SCORE ' + ok + '/' + all.length;
+      const pr = dsEl('dsHomeProg');
+      if (pr) pr.textContent = '진행 ' + done + '/' + all.length + ' (' + pct + '%)';
+      const bar = dsEl('dsHomeBar');
+      if (bar) bar.style.width = pct + '%';
+      const wt = document.querySelector('#dsHomeGrid .ds-tile[data-tile="wrong"] .ds-tile-name');
+      if (wt) wt.textContent = wrongN ? '오답 복습 ' + wrongN : '오답 복습';
+      const selNames = { all: '문제 풀기', part1: '1편 네트워크', part2: '2편 고장진단', part3: '3편 편의장치', wrong: '오답 복습', desktop: '데스크탑' };
+      const selKey = Object.keys(selNames)[dsState.homeSel] || 'all';
+      let selText = '';
+      if (selKey === 'all') selText = '전체 ' + all.length + '문항';
+      else if (selKey === 'wrong') selText = wrongN ? '틀린 문제 ' + wrongN + '문항' : '틀린 문제 없음';
+      else if (selKey === 'desktop') selText = '가상 컴퓨터 데스크탑으로 이동';
+      else selText = '이 파트 ' + all.filter(q => dsPartOf(q) === selKey).length + '문항';
+      const selEl = dsEl('dsHomeSel');
+      if (selEl) selEl.textContent = '▸ ' + selNames[selKey] + ' — ' + selText;
+      document.querySelectorAll('#dsHomeGrid .ds-tile').forEach((t, idx) => t.classList.toggle('sel', idx === dsState.homeSel));
+      dsRenderHomeClock();
+    }
+
+    function dsRenderHomeClock() {
+      const el = dsEl('dsHomeClock');
+      if (!el) return;
+      el.textContent = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false });
+    }
+
+    function dsStartClock() {
+      clearInterval(dsState.clockTimer);
+      dsState.clockTimer = setInterval(() => { if (dsState.screen === 'home') dsRenderHomeClock(); }, 20000);
+    }
+
+    function dsHomeMove(delta) {
+      dsState.homeSel = (dsState.homeSel + delta + 6) % 6;
+      dsSfx.move();
+      dsRenderHome();
+    }
+
+    function dsHomePick() {
+      const tiles = document.querySelectorAll('#dsHomeGrid .ds-tile');
+      const t = tiles[dsState.homeSel];
+      if (t) dsStartTile(t.dataset.tile);
+    }
+
+    function dsStartTile(mode) {
+      dsSfx.pick();
+      if (mode === 'desktop') { dsToDesktop(); return; }
+      dsBuildModeList(mode);
+      if (!dsState.list.length) {
+        dsSfx.no();
+        const wt = document.querySelector('#dsHomeGrid .ds-tile[data-tile="wrong"] .ds-tile-name');
+        if (wt) wt.textContent = '오답 없음';
+        return;
+      }
+      dsState.mode = mode;
+      dsHideHome();
+      const first = dsState.list.findIndex(q => q.dataset.answered === '0');
+      dsState.i = first >= 0 ? first : 0;
+      dsState.sel = 0;
+      dsState.paused = false;
+      dsRender();
+      dsSfx.ok();
+    }
+
+    function dsBuildModeList(mode) {
+      const all = [...document.querySelectorAll('.quiz-q')];
+      if (mode === 'wrong') { dsState.list = all.filter(q => q.dataset.result === 'no'); return; }
+      if (mode === 'all') { dsState.list = all; return; }
+      dsState.list = all.filter(q => dsPartOf(q) === mode);
+    }
+
+    function dsPartOf(q) {
+      const sec = q.closest('section');
+      if (sec && /^part[123]$/.test(sec.id)) return sec.id;
+      if (typeof osState !== 'undefined' && osState.cards) {
+        const card = q.closest('.q-card');
+        const e = osState.cards.find(x => x.card === card);
+        if (e) return e.part;
+      }
+      return '';
+    }
+
+    function dsToDesktop() {
+      dsClose();
+      if (typeof deskOpen === 'function') deskOpen();
     }
 
     function dsBuildList(forceAll) {
@@ -5458,7 +6086,7 @@
 
       const done = dsState.list.filter(x => x.dataset.answered === '1').length;
       const ok = dsState.list.filter(x => x.dataset.result === 'ok').length;
-      dsEl('dsScore').textContent = ok + ' / ' + done;
+      dsEl('dsScore').textContent = ok + ' / ' + dsState.list.length;
 
       let stem = '';
       const stemEl = q.querySelector('.q-stem');
@@ -5676,6 +6304,13 @@
     document.querySelectorAll('[data-dsdir]').forEach(btn => {
       btn.addEventListener('click', () => {
         const dir = btn.dataset.dsdir;
+        if (dsState.screen === 'home') {
+          if (dir === 'up') dsHomeMove(-3);
+          else if (dir === 'down') dsHomeMove(3);
+          else if (dir === 'left') dsHomeMove(-1);
+          else dsHomeMove(1);
+          return;
+        }
         if (dir === 'up') dsMove(-1);
         else if (dir === 'down') dsMove(1);
         else if (dir === 'left') dsGo(-1);
@@ -5686,6 +6321,14 @@
     document.querySelectorAll('[data-dskey]').forEach(btn => {
       btn.addEventListener('click', () => {
         const k = btn.dataset.dskey;
+        if (k === 'home') { dsShowHome(); return; }
+        if (dsState.screen === 'home') {
+          if (k === 'a') dsHomePick();
+          else if (k === 'start') dsStartTile('all');
+          else if (k === 'select' || k === 'x') dsToggleAuto();
+          else if (k === 'y') dsToggleSound();
+          return;
+        }
         if (k === 'a') {
           const q = dsState.list[dsState.i];
           if (q && q.dataset.answered === '0') dsPick(dsState.sel);
@@ -5699,11 +6342,21 @@
       });
     });
 
+    document.querySelectorAll('#dsHomeGrid .ds-tile').forEach((t, idx) => {
+      t.addEventListener('click', () => { dsState.homeSel = idx; dsStartTile(t.dataset.tile); });
+      t.addEventListener('mouseenter', () => {
+        if (dsState.screen === 'home' && dsState.homeSel !== idx) {
+          dsState.homeSel = idx;
+          dsRenderHome();
+        }
+      });
+    });
+
     dsEl('dsAutoBtn').addEventListener('click', dsToggleAuto);
     dsEl('dsExpandBtn').addEventListener('click', dsToggleExpand);
     dsEl('dsSoundBtn').addEventListener('click', dsToggleSound);
     dsEl('dsLcdBtn').addEventListener('click', dsToggleLcd);
-    dsEl('dsPowerBtn').addEventListener('click', () => dsBoot(true));
+    dsEl('dsPowerBtn').addEventListener('click', () => { dsShowHome(); dsBoot(true); });
     ['dsBootTop', 'dsBootBottom'].forEach(id => {
       dsEl(id).addEventListener('click', () => { if (dsState.booting) dsBootDone(); });
     });
@@ -5714,6 +6367,20 @@
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
       const k = e.key;
       if (k === 'Escape') { e.preventDefault(); dsClose(); return; }
+      if (k === 'h' || k === 'H' || k === 'Home') { e.preventDefault(); dsShowHome(); return; }
+      if (dsState.screen === 'home') {
+        const hmap = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', ' ', 's', 'S', 'm', 'M'];
+        if (!hmap.includes(k)) return;
+        e.preventDefault();
+        if (k === 'ArrowLeft') dsHomeMove(-1);
+        else if (k === 'ArrowRight') dsHomeMove(1);
+        else if (k === 'ArrowUp') dsHomeMove(-3);
+        else if (k === 'ArrowDown') dsHomeMove(3);
+        else if (k === 'Enter' || k === ' ') dsHomePick();
+        else if (k === 's' || k === 'S') dsToggleAuto();
+        else if (k === 'm' || k === 'M') dsToggleSound();
+        return;
+      }
       const map = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', ' ', 's', 'S', 'm', 'M', 'b', 'B'];
       if (!map.includes(k)) return;
       e.preventDefault();
