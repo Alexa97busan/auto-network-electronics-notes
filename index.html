@@ -6522,16 +6522,20 @@
       if (!osState.open) return;
       const dw = window.innerWidth, dh = window.innerHeight;
       const mobile = dw <= 760;
-      Object.values(osState.wins).forEach(win => {
+      const gutter = mobile ? 0 : 214;
+      Object.entries(osState.wins).forEach(([app, win]) => {
         if (win.classList.contains('os-win-max')) return;
-        const w = Math.max(280, Math.min(parseFloat(win.style.width) || 420, dw - (mobile ? 12 : 20)));
-        const h = Math.max(240, Math.min(parseFloat(win.style.height) || 420, dh - (mobile ? 150 : 130)));
+        const spec = OS_APP[app];
+        if (!spec) return;
+        const w = Math.max(280, Math.min(spec.w, dw - gutter - 16));
+        const h = Math.max(240, Math.min(spec.h, dh - (mobile ? 150 : 132)));
         win.style.width = w + 'px';
         win.style.height = h + 'px';
-        const left = Math.max(4, Math.min(dw - w - 4, parseFloat(win.style.left) || 4));
-        const top = Math.max(4, Math.min(dh - 160 - h, parseFloat(win.style.top) || 4));
-        win.style.left = left + 'px';
-        win.style.top = top + 'px';
+        let left = parseFloat(win.style.left) || 4;
+        if (!mobile && left < gutter) left = gutter;
+        const top = parseFloat(win.style.top) || 4;
+        win.style.left = Math.max(4, Math.min(dw - w - 4, left)) + 'px';
+        win.style.top = Math.max(4, Math.min(dh - 160 - h, top)) + 'px';
       });
     });
 
