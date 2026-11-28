@@ -2317,7 +2317,7 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #0A2A61 url('images/os-wallpaper.jpg') center center / cover no-repeat;
+      background: #0A2A61 url('images/wallpapers/greenblue-sky.jpg') center center / cover no-repeat;
     }
     .os-bg::after {
       content: "";
@@ -2327,6 +2327,11 @@
       background: linear-gradient(180deg, rgba(4, 10, 22, 0.18) 0%, rgba(4, 10, 22, 0) 20%, rgba(4, 10, 22, 0) 76%, rgba(4, 10, 22, 0.26) 100%);
     }
     body.dark .os-bg { filter: brightness(0.76) saturate(0.9); }
+    .os-wallgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-bottom: 4px; }
+    .os-wall { position: relative; padding: 0; aspect-ratio: 16 / 10; border: 1.5px solid var(--ink-black); background: var(--bg-pure); cursor: pointer; overflow: hidden; }
+    .os-wall img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .os-wall:hover { border-color: var(--gold-sovereign); }
+    .os-wall.on { outline: 3px solid var(--gold-sovereign); outline-offset: 1px; }
 
     /* ---------- 메뉴바 ---------- */
     .os-menubar {
@@ -7054,6 +7059,40 @@
     }
 
     /* ---------- 시스템 설정 ---------- */
+    /* ---------- 배경화면 ---------- */
+    const OS_WALLPAPERS = [
+      'images/wallpapers/greenblue-sky.jpg',
+      'images/wallpapers/2839612834d7b48c9281b1ea65344aea.jpg',
+      'images/wallpapers/535c77768d4e6e800183575be5ce14cb.jpg',
+      'images/wallpapers/553b0aae3ba7eda4219ca319af4d60cb.jpg',
+      'images/wallpapers/7690198168_34d8f35d60_b.jpg',
+      'images/wallpapers/8567bab3653c77d443870bbdfc460ccd.jpg',
+      'images/wallpapers/EV9JOsdU8AAbfNu.jpg',
+      'images/wallpapers/ad8cc46fc1d1f56e003a630aef9235b5.jpg'
+    ];
+    const OS_WALL_DEFAULT = 'images/wallpapers/greenblue-sky.jpg';
+    function osCurrentWallpaper() {
+      let v = null;
+      try { v = localStorage.getItem('os-wallpaper'); } catch (e) { v = null; }
+      return OS_WALLPAPERS.includes(v) ? v : OS_WALL_DEFAULT;
+    }
+    function osApplyWallpaper(src) {
+      const bg = document.querySelector('.os-bg');
+      if (bg) bg.style.backgroundImage = "url('" + src + "')";
+    }
+    function osPickWallpaper(src) {
+      try { localStorage.setItem('os-wallpaper', src); } catch (e) { /* 저장 불가 환경은 무시 */ }
+      osApplyWallpaper(src);
+      if (osState.wins.settings) osRenderSettings();
+    }
+    function osWallpaperHTML() {
+      const cur = osCurrentWallpaper();
+      return '<div class="os-wallgrid">' + OS_WALLPAPERS.map((src, i) =>
+        '<button class="os-wall' + (src === cur ? ' on' : '') + '" onclick="osPickWallpaper(\'' + src + '\')" aria-label="배경화면 ' + (i + 1) + '" title="' + (src === OS_WALL_DEFAULT ? '기본 배경화면' : '배경화면 ' + (i + 1)) + '">' +
+          '<img src="' + src + '" alt="" loading="lazy" decoding="async"></button>').join('') + '</div>';
+    }
+    osApplyWallpaper(osCurrentWallpaper());
+
     function osRenderSettings() {
       const body = osEl('osBody-settings');
       if (!body) return;
@@ -7072,6 +7111,7 @@
           '</div></div>' +
         '<div class="os-setrow"><div class="info"><b>문제 순서 섞기</b><span>새로 푸는 문제 순서를 무작위로 바꿉니다.</span></div>' +
           '<button class="os-switch ' + (quizState.shuffle ? 'on' : '') + '" onclick="osSetting(\'shuffle\')" aria-label="셔플"><i></i></button></div>' +
+        '<h2 style="margin-top:16px">배경화면</h2>' + osWallpaperHTML() +
         '<div class="os-btn-row">' +
           '<button class="os-btn gold" onclick="osOpenApp(\'stats\')">성적 보기</button>' +
           '<button class="os-btn" onclick="osPrint()">인쇄 · PDF</button>' +
