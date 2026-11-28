@@ -2309,36 +2309,35 @@
     .os-bg {
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(circle at 22% 16%, rgba(0, 35, 149, 0.55), transparent 44%),
-        radial-gradient(circle at 82% 86%, rgba(158, 11, 15, 0.36), transparent 48%),
-        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05), transparent 60%),
-        linear-gradient(160deg, #0A1020 0%, #111A33 46%, #0A0D16 100%);
+      overflow: hidden;
+      background: linear-gradient(180deg, #040B1C 0%, #082353 32%, #0F477F 58%, #2C7DB4 78%, #8BC4E0 92%, #D4ECF5 100%);
+    }
+    .os-skyart {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
     .os-bg::before {
       content: "";
       position: absolute;
       inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.11) 0.8px, transparent 0.8px);
+      z-index: 2;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.075) 0.8px, transparent 0.8px);
       background-size: 16px 16px;
-      opacity: 0.6;
+      opacity: 0.5;
     }
     .os-bg::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 7px);
+      z-index: 2;
+      background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 7px);
     }
-    .os-emblem {
-      position: absolute;
-      right: -3vw;
-      bottom: -14vh;
-      width: min(720px, 66vw);
-      height: auto;
-      color: var(--gold-sovereign);
-      opacity: 0.13;
-      pointer-events: none;
-    }
+    body.dark .os-bg { filter: brightness(0.76) saturate(0.9); }
 
     /* ---------- 메뉴바 ---------- */
     .os-menubar {
@@ -3129,18 +3128,117 @@
 
   <!-- ============ 데스크탑 OS (가상 컴퓨터) ============ -->
   <div class="desk-os no-print" id="deskOS" hidden aria-label="정비노트 데스크탑">
-    <div class="os-bg" aria-hidden="true"></div>
-    <svg class="os-emblem" viewBox="0 0 400 400" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="200" cy="200" r="152"/>
-        <circle cx="200" cy="200" r="186" stroke-dasharray="5 10"/>
-        <path d="M200 14 L226 142 L386 200 L226 258 L200 386 L174 258 L14 200 L174 142 Z" fill="currentColor" fill-opacity="0.10"/>
-        <path d="M200 48 L214 160 L352 200 L214 240 L200 352 L186 240 L48 200 L186 160 Z"/>
-        <path d="M200 14 V386 M14 200 H386" stroke-dasharray="3 9"/>
-        <circle cx="200" cy="200" r="34"/>
-        <circle cx="200" cy="200" r="8" fill="currentColor"/>
-      </g>
-    </svg>
+    <div class="os-bg" aria-hidden="true">
+      <svg class="os-skyart" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="osSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#040B1C"/>
+            <stop offset="0.32" stop-color="#082353"/>
+            <stop offset="0.58" stop-color="#0F477F"/>
+            <stop offset="0.78" stop-color="#2C7DB4"/>
+            <stop offset="0.92" stop-color="#8BC4E0"/>
+            <stop offset="1" stop-color="#D4ECF5"/>
+          </linearGradient>
+          <linearGradient id="osSea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0A2340"/>
+            <stop offset="1" stop-color="#04101F"/>
+          </linearGradient>
+          <radialGradient id="osSun" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#FFF7DC" stop-opacity="0.95"/>
+            <stop offset="0.34" stop-color="#FFE7A6" stop-opacity="0.5"/>
+            <stop offset="1" stop-color="#FFE7A6" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="osBlur5" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+          <filter id="osBlur8" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+          <filter id="osBlur14" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+          <filter id="osBlur22" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+        </defs>
+
+        <rect width="1600" height="900" fill="url(#osSky)"/>
+        <circle cx="1120" cy="540" r="360" fill="url(#osSun)"/>
+        <circle cx="1120" cy="528" r="22" fill="#FFF9E8" opacity="0.9" filter="url(#osBlur5)"/>
+
+        <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+          <path d="M-120 120 C 360 200 820 320 1700 590" stroke-width="38" opacity="0.24" filter="url(#osBlur14)"/>
+          <path d="M-120 120 C 360 200 820 320 1700 590" stroke-width="15" opacity="0.14" filter="url(#osBlur5)"/>
+          <path d="M-120 120 C 360 200 820 320 1700 590" stroke-width="1.2" opacity="0.22"/>
+
+          <path d="M1700 -40 C 1150 120 620 380 90 760" stroke-width="40" opacity="0.21" filter="url(#osBlur14)"/>
+          <path d="M1700 -40 C 1150 120 620 380 90 760" stroke-width="15" opacity="0.13" filter="url(#osBlur5)"/>
+          <path d="M1700 -40 C 1150 120 620 380 90 760" stroke-width="1.1" opacity="0.20"/>
+
+          <path d="M-100 560 C 400 470 1000 360 1700 260" stroke-width="30" opacity="0.17" filter="url(#osBlur14)"/>
+          <path d="M-100 560 C 400 470 1000 360 1700 260" stroke-width="11" opacity="0.10" filter="url(#osBlur5)"/>
+          <path d="M-100 560 C 400 470 1000 360 1700 260" stroke-width="1" opacity="0.18"/>
+
+          <path d="M980 -60 C 1040 200 1140 460 1280 820" stroke-width="26" opacity="0.15" filter="url(#osBlur14)"/>
+          <path d="M980 -60 C 1040 200 1140 460 1280 820" stroke-width="10" opacity="0.09" filter="url(#osBlur5)"/>
+          <path d="M980 -60 C 1040 200 1140 460 1280 820" stroke-width="0.9" opacity="0.16"/>
+        </g>
+
+        <g filter="url(#osBlur22)" opacity="0.85" fill="#F4FBFF">
+          <ellipse cx="180" cy="662" rx="210" ry="70"/>
+          <ellipse cx="400" cy="640" rx="180" ry="58"/>
+          <ellipse cx="650" cy="682" rx="250" ry="70"/>
+          <ellipse cx="910" cy="648" rx="165" ry="48"/>
+          <ellipse cx="1190" cy="690" rx="230" ry="62"/>
+          <ellipse cx="1440" cy="658" rx="190" ry="56"/>
+        </g>
+        <g filter="url(#osBlur14)" opacity="0.55" fill="#FFFFFF">
+          <ellipse cx="150" cy="618" rx="150" ry="34"/>
+          <ellipse cx="740" cy="602" rx="180" ry="30"/>
+          <ellipse cx="1310" cy="612" rx="210" ry="36"/>
+        </g>
+        <g filter="url(#osBlur8)" opacity="0.78" fill="#FFFFFF">
+          <ellipse cx="120" cy="690" rx="86" ry="46"/>
+          <ellipse cx="250" cy="672" rx="70" ry="52"/>
+          <ellipse cx="380" cy="692" rx="96" ry="42"/>
+          <ellipse cx="520" cy="676" rx="64" ry="44"/>
+          <ellipse cx="640" cy="694" rx="92" ry="46"/>
+          <ellipse cx="780" cy="676" rx="60" ry="38"/>
+          <ellipse cx="930" cy="692" rx="86" ry="42"/>
+          <ellipse cx="1080" cy="676" rx="72" ry="46"/>
+          <ellipse cx="1230" cy="692" rx="94" ry="44"/>
+          <ellipse cx="1390" cy="674" rx="66" ry="40"/>
+          <ellipse cx="1510" cy="694" rx="84" ry="42"/>
+        </g>
+
+        <rect x="0" y="730" width="1600" height="170" fill="url(#osSea)"/>
+        <rect x="0" y="728" width="1600" height="2" fill="#CFE8F5" opacity="0.5"/>
+        <path d="M-40 828 C 300 786 520 764 820 900 L -40 900 Z" fill="#05101E" opacity="0.85"/>
+        <path d="M-40 828 C 300 786 520 764 820 900" stroke="#9AC2D8" stroke-width="2" fill="none" opacity="0.22"/>
+
+        <g stroke="#0A1A30" stroke-width="2.5" opacity="0.32" fill="none">
+          <line x1="470" y1="730" x2="470" y2="632"/>
+          <g transform="translate(470 632) rotate(14)">
+            <line x1="0" y1="0" x2="0" y2="-72"/>
+            <line x1="0" y1="0" x2="62" y2="36"/>
+            <line x1="0" y1="0" x2="-62" y2="36"/>
+            <circle cx="0" cy="0" r="5" fill="#0A1A30"/>
+          </g>
+        </g>
+
+        <g fill="#EAF5FF" opacity="0.88">
+          <g transform="translate(1480 542) rotate(18) scale(1.1)">
+            <path d="M0 0 L-5 22 L-1.5 22 L0 14 L1.5 22 L5 22 Z"/>
+            <path d="M0 4 L-25 14 L-25 17 L0 10 L25 17 L25 14 Z"/>
+            <path d="M0 20 L-9 27 L9 27 Z"/>
+          </g>
+          <g transform="translate(610 392) rotate(198) scale(0.72)">
+            <path d="M0 0 L-5 22 L-1.5 22 L0 14 L1.5 22 L5 22 Z"/>
+            <path d="M0 4 L-25 14 L-25 17 L0 10 L25 17 L25 14 Z"/>
+            <path d="M0 20 L-9 27 L9 27 Z"/>
+          </g>
+        </g>
+
+        <g transform="translate(1290 260)" fill="none" stroke="#FECB00" stroke-width="1.5" opacity="0.07">
+          <circle r="120"/>
+          <circle r="150" stroke-dasharray="4 10"/>
+          <path d="M0 -168 L14 -42 L168 0 L14 42 L0 168 L-14 42 L-168 0 L-14 -42 Z"/>
+          <path d="M0 -168 V168 M-168 0 H168" stroke-dasharray="3 9"/>
+        </g>
+      </svg>
+    </div>
 
     <div class="os-menubar">
       <div class="os-menuleft">
