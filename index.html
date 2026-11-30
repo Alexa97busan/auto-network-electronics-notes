@@ -2685,10 +2685,8 @@
       cursor: pointer; transition: opacity 0.3s ease; }
     .os-boot[hidden] { display: none; }
     .os-boot.out { opacity: 0; }
-    .os-boot-mark { width: 84px; height: 84px; display: grid; place-items: center; font-size: 42px; font-weight: 800;
-      background: #FECB00; color: #0D0E12; border: 3px solid #FFFFFF; box-shadow: 6px 6px 0 #FFFFFF;
+    .os-boot-mark { width: 96px; height: 96px; display: block; filter: drop-shadow(6px 6px 0 #FFFFFF);
       opacity: 0; transform: translateY(6px); animation: osBootIn 0.35s ease 0.15s forwards; }
-    .os-boot-name { font-size: 22px; font-weight: 700; letter-spacing: 0.02em; opacity: 0; animation: osBootIn 0.35s ease 0.3s forwards; }
     .os-boot-bar { width: 220px; height: 14px; border: 2px solid #FFFFFF; padding: 2px; opacity: 0; animation: osBootIn 0.2s ease 0.5s forwards; }
     .os-boot-bar i { display: block; height: 100%; width: 0; background: #FFFFFF; animation: osBootFill 1s steps(12, end) 0.6s forwards; }
     .os-boot-hint { font-size: 12px; opacity: 0.55; letter-spacing: 0.06em; }
@@ -3234,8 +3232,7 @@
   </div>
 
   <div class="os-boot" id="osBoot" role="status" aria-label="정비노트를 시작하는 중" hidden>
-    <div class="os-boot-mark" aria-hidden="true">✓</div>
-    <div class="os-boot-name">정비노트</div>
+    <svg class="os-boot-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="5" y="9" width="54" height="38" rx="3" fill="#FECB00" stroke="#FFFFFF" stroke-width="3"/><rect x="12" y="16" width="40" height="24" fill="#0D0E12"/><path d="M22 56h20M32 47v9" stroke="#FFFFFF" stroke-width="3" stroke-linecap="square"/><rect x="8" y="58" width="48" height="3" fill="#FFFFFF"/></svg>
     <div class="os-boot-bar" aria-hidden="true"><i></i></div>
     <div class="os-boot-hint">아무 키나 누르거나 클릭하면 건너뜁니다</div>
   </div>
