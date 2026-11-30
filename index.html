@@ -8889,9 +8889,9 @@
           stopEdge();
           if (narrow()) layer.style.scrollSnapType = '';
           if (drag.active) {
-            if (drag.moved) drop(el, drag);
+            // 움직이지 않고 길게 누르기만 했다면 일반 클릭으로 보고 앱을 열게 둠
+            if (drag.moved) { drop(el, drag); lastDragEnd = Date.now(); }
             el.classList.remove('dragging');
-            lastDragEnd = Date.now();
           }
           drag = null;
         };
