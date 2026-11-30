@@ -488,6 +488,7 @@
     }
     #part2 .part-header h2::before { content: "PART_02 // DIAGNOSTICS"; }
     #part3 .part-header h2::before { content: "PART_03 // CONVENIENCE DEVICES"; }
+    #part4 .part-header h2::before { content: "PART_04 // ELECTRICAL BASICS"; }
     .part-header span { font-size: 12px; opacity: 0.95; display: block; max-width: 78%; }
     .part-header.part-2-theme { background: var(--grad-crimson); }
     .part-header.part-3-theme { background: var(--grad-gold); color: var(--ink-black); }
@@ -495,6 +496,9 @@
     .part-header.part-3-theme::after { color: var(--bg-pure); }
     .part-header.part-3-theme h2::before { color: var(--oxblood-state); }
     .part-header.part-3-theme span { color: var(--oxblood-state); font-weight: 700; opacity: 1; }
+    .part-header.part-4-theme { background: var(--grad-cobalt); color: #fff; }
+    .part-header.part-4-theme h2::before { color: #FECB00; }
+    .part-header.part-4-theme span { color: #fff; font-weight: 600; opacity: 1; }
 
     /* ============ 문항 카드 ============ */
     .q-card {
@@ -3184,7 +3188,7 @@
         <button class="os-mbtn" data-menu="help" onclick="osToggleMenu('help', this)">도움말</button>
       </div>
       <div class="os-menuright">
-        <span class="os-chip" id="osScoreChip">SCORE 0/48</span>
+        <span class="os-chip" id="osScoreChip">SCORE 0/89</span>
         <span class="os-chip os-date" id="osDate">--</span>
         <button class="os-mbtn os-mode" onclick="openModeSelect()" title="시작 화면으로 돌아갑니다">◈ 모드 선택</button>
       </div>
@@ -3211,6 +3215,11 @@
         <span class="os-folder crimson"><span class="os-glyph">3</span></span>
         <span class="os-icon-name">3편 편의장치</span>
         <span class="os-icon-sub">PART03</span>
+      </button>
+      <button class="os-icon" data-app="quiz" data-part="part4" title="4편 전기·전자 기초 문제">
+        <span class="os-folder crimson"><span class="os-glyph">4</span></span>
+        <span class="os-icon-name">4편 전기·전자</span>
+        <span class="os-icon-sub">PART04</span>
       </button>
       <button class="os-icon" data-app="wrong" title="틀린 문제 모아 보기">
         <span class="os-folder paper"><span class="os-glyph" style="color:#9E0B0F">✕</span></span>
@@ -3274,7 +3283,7 @@
     <div class="toolbar-controls">
       <input type="text" id="searchInput" class="search-input" placeholder="🔍 키워드·문항 검색..." oninput="filterSearch()" title="문제 제목이나 해설에 들어 있는 단어로 원하는 문항만 찾습니다." />
 
-      <span class="score-badge" id="scoreBadge" title="48문제 가운데 지금까지 맞힌 문제 수입니다.">SCORE 0/48</span>
+      <span class="score-badge" id="scoreBadge" title="89문제 가운데 지금까지 맞힌 문제 수입니다.">SCORE 0/89</span>
       <button class="btn" id="resetQuizBtn" onclick="resetQuiz()" title="점수·오답 기록을 모두 지우고 처음 상태로 되돌립니다.">↺ 초기화</button>
       <button class="btn" id="modeBtn" onclick="toggleMode()" title="문제를 직접 푸는 화면 ↔ 설명(정리노트)만 읽는 화면으로 바꿉니다.">📖 정리노트 보기</button>
       <button class="btn" id="shuffleBtn" onclick="toggleShuffle()" title="문제 순서를 무작위로 섞습니다.">🔀 셔플</button>
@@ -3284,10 +3293,11 @@
       <button class="btn" id="recallBtn" onclick="toggleRecall()" title="보기를 가리고 정답을 직접 떠올려 적는 연습을 합니다.">✍️ 주관식 모드</button>
       <button class="btn" id="focusBtn" onclick="toggleFocus()" title="한 화면에 문제 하나만 크게 보여 줍니다.">📄 한 문제씩</button>
 
-      <button class="btn btn-nav active" onclick="filterPart('all', this)" title="48문제 전체를 봅니다.">전체 보기</button>
+      <button class="btn btn-nav active" onclick="filterPart('all', this)" title="89문제 전체를 봅니다.">전체 보기</button>
       <button class="btn btn-nav" onclick="filterPart('part1', this)" title="1편 네트워크통신 기초 문제(1~25번)만 봅니다.">1편 네트워크 기초 (1~25)</button>
       <button class="btn btn-nav" onclick="filterPart('part2', this)" title="2편 네트워크 고장진단 문제(7문항)만 봅니다.">2편 네트워크 진단 (7~13)</button>
       <button class="btn btn-nav" onclick="filterPart('part3', this)" title="3편 편의장치정비 문제(1~16번)만 봅니다.">3편 편의장치정비 (1~16)</button>
+      <button class="btn btn-nav" onclick="filterPart('part4', this)" title="4편 전기·전자 기초 객관식 문제(17~57번)만 봅니다.">4편 전기·전자 기초 (17~57)</button>
       <button class="btn" id="wrongRetryBtn" onclick="enterPending('wrong')" disabled title="틀린 문제만 모아 다시 풉니다. 괄호 안 숫자는 남은 문제 수입니다.">📕 오답 재도전 (0)</button>
       <button class="btn" id="reviewBtn" onclick="enterPending('review')" disabled title="오늘 다시 봐야 할 문제만 모아 풉니다. 괄호 안 숫자는 남은 문제 수입니다.">🔁 오늘 복습 (0)</button>
       <button class="btn btn-toggle" id="blindBtn" onclick="toggleBlindMode()" title="정답과 해설을 가려서 스스로 맞혀 보는 암기 모드입니다.">🙈 정답 가리기 (암기모드)</button>
@@ -3309,6 +3319,7 @@
       <button class="tool-btn" title="1편 보기" onclick="filterPart('part1', this)">1</button>
       <button class="tool-btn" title="2편 보기" onclick="filterPart('part2', this)">2</button>
       <button class="tool-btn" title="3편 보기" onclick="filterPart('part3', this)">3</button>
+      <button class="tool-btn" title="4편 보기" onclick="filterPart('part4', this)">4</button>
       <button class="tool-btn" title="전체 보기" onclick="filterPart('all', this)">ALL</button>
       <button class="tool-btn" title="암기모드 토글" onclick="toggleBlindMode()">🙈</button>
       <button class="tool-btn" title="닌텐도 모드" onclick="dsOpen()">🎮</button>
@@ -3336,7 +3347,7 @@
     <div class="ug-group">
       <div class="ug-title">찾기 · 점수</div>
       <div class="ug-row"><span class="ug-btn">🔍 검색창</span><span>문제 제목이나 해설에 들어 있는 단어로 원하는 문항만 골라 봅니다.</span></div>
-      <div class="ug-row"><span class="ug-btn">SCORE 0/48</span><span>48문제 가운데 지금까지 <strong>몇 개를 맞혔는지</strong> 보여 주는 점수판입니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">SCORE 0/89</span><span>89문제 가운데 지금까지 <strong>몇 개를 맞혔는지</strong> 보여 주는 점수판입니다.</span></div>
       <div class="ug-row"><span class="ug-btn">↺ 초기화</span><span>점수·오답 기록을 모두 지우고 <strong>처음 상태</strong>로 되돌립니다.</span></div>
     </div>
 
@@ -3348,7 +3359,7 @@
       <div class="ug-row"><span class="ug-btn">⚡ 자동 넘김 · 켜짐/꺼짐</span><span>켜짐이면 정답을 맞힌 뒤 잠시 후 다음 문제로 저절로 넘어갑니다. 꺼짐(수동)이면 직접 <strong>[다음 문제 ▶]</strong>를 눌러야 넘어갑니다.</span></div>
       <div class="ug-row"><span class="ug-btn">🖥 데스크탑</span><span>가상 컴퓨터 바탕화면을 엽니다. 아이콘을 눌러 문제 창·오답노트·성적·설정을 열고, 창을 끌어 옮기며 실제 PC처럼 씁니다.</span></div>
       <div class="ug-row"><span class="ug-btn">◈ 모드 선택</span><span>시작할 때 나오는 <strong>모드 선택 화면</strong>을 다시 엽니다. 데스크탑 모드와 닌텐도 모드 중에서 고릅니다.</span></div>
-      <div class="ug-row"><span class="ug-btn">🎮 닌텐도 모드</span><span>실제 <strong>DS 기기</strong>처럼 부팅 로고가 나오고 <strong>홈 메뉴</strong>에서 1편·2편·3편·오답 복습·데스크탑을 고릅니다. <strong>방향키·A·START</strong> 또는 터치로 조작하고, <strong>MENU</strong> 버튼으로 언제든 홈으로 돌아옵니다. 부팅 로고는 <strong>POWER</strong>로 다시 볼 수 있고, <strong>Esc</strong>나 [✕ 일반 화면]으로 나갑니다. 해설이 길면 <strong>[해설 크게]</strong>를 누릅니다. 화면에는 유리 반사·픽셀 그리드 필터가 입혀지며, 기기 아래 <strong>LCD</strong> 버튼으로 끌 수 있습니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">🎮 닌텐도 모드</span><span>실제 <strong>DS 기기</strong>처럼 부팅 로고가 나오고 <strong>홈 메뉴</strong>에서 1편·2편·3편·4편·오답 복습·데스크탑을 고릅니다. <strong>방향키·A·START</strong> 또는 터치로 조작하고, <strong>MENU</strong> 버튼으로 언제든 홈으로 돌아옵니다. 부팅 로고는 <strong>POWER</strong>로 다시 볼 수 있고, <strong>Esc</strong>나 [✕ 일반 화면]으로 나갑니다. 해설이 길면 <strong>[해설 크게]</strong>를 누릅니다. 화면에는 유리 반사·픽셀 그리드 필터가 입혀지며, 기기 아래 <strong>LCD</strong> 버튼으로 끌 수 있습니다.</span></div>
       <div class="ug-row"><span class="ug-btn">🌙 1-BIT 인버트</span><span>화면 색을 어둡게 바꾸는 <strong>다크 모드</strong>입니다. 밤에 눈이 편합니다.</span></div>
       <div class="ug-row"><span class="ug-btn">A− / A+</span><span>글자를 작게 / 크게 합니다.</span></div>
       <div class="ug-row"><span class="ug-btn">🔀 셔플</span><span>문제 순서를 무작위로 섞습니다.</span></div>
@@ -3360,7 +3371,7 @@
       <div class="ug-row"><span class="ug-btn">🙈 정답 가리기 (암기모드)</span><span>정답·해설을 가려서 스스로 맞혀 보게 합니다. 가려진 곳을 누르면 그 문제만 정답이 보입니다.</span></div>
       <div class="ug-row"><span class="ug-btn">📕 오답 재도전</span><span>틀린 문제만 모아 다시 풉니다. 괄호 안 숫자는 <strong>남은 문제 수</strong>입니다.</span></div>
       <div class="ug-row"><span class="ug-btn">🔁 오늘 복습</span><span>오늘 다시 봐야 할 문제만 모아 풉니다. 괄호 안 숫자는 <strong>남은 문제 수</strong>입니다.</span></div>
-      <div class="ug-row"><span class="ug-btn">전체 보기 · 1편 · 2편 · 3편</span><span>파트별로 문제만 골라 봅니다. '전체 보기'는 48문제 전부입니다.</span></div>
+      <div class="ug-row"><span class="ug-btn">전체 보기 · 1편 · 2편 · 3편 · 4편</span><span>파트별로 문제만 골라 봅니다. '전체 보기'는 89문제 전부입니다.</span></div>
     </div>
 
     <div class="ug-group">
@@ -3395,7 +3406,7 @@
       <div class="hero-kicker">Sovereign Cyber-Heraldic // <span class="gothic">BLOC-94</span> Notes</div>
       <div class="doc-badge">자동차 정비 기능사 · 산업기사 객관식 풀이 + 주관식 완벽 대비</div>
       <h1>자동차 네트워크통신 &amp; 편의장치정비 완벽 정리노트</h1>
-      <p>1편 네트워크통신 기초(25문항) · 2편 네트워크 고장진단(7문항) · 3편 편의장치정비(16문항) — 전 문항 객관식 풀이(48문항, 자동 채점·오답노트) · 실제 문항 원문 · 정답 · 해설 · 작동 원리 · 암기팁 · 회로/파형 도해 전수 수록</p>
+      <p>1편 네트워크통신 기초(25문항) · 2편 네트워크 고장진단(7문항) · 3편 편의장치정비(16문항) · 4편 전기·전자 기초(41문항) — 전 문항 객관식 풀이(89문항, 자동 채점·오답노트) · 실제 문항 원문 · 정답 · 해설 · 작동 원리 · 암기팁 · 회로/파형 도해 전수 수록</p>
     </header>
 
     <!-- ===================================================================== -->
@@ -5236,6 +5247,1284 @@
         <div class="tip-box">💡 암기팁: "BCM·SMK·TPMS·이모빌라이저 4대장 합체 = IBU! 타이어 압력·온도 무선 감시 = TPMS!"</div>
       </div>
     </section>
+
+    <!-- ===================================================================== -->
+    <!-- PART 4: 전기·전자 장치 기초 객관식 (4편: 문제 17 ~ 57) -->
+    <!-- ===================================================================== -->
+    <section id="part4">
+      <div class="part-header part-4-theme">
+        <h2>4편. 전기·전자 장치 기초 객관식 문제 (문제 17 ~ 57)</h2>
+        <span>조도 계산(거리 제곱 법칙) · 이모빌라이저·IMS·초음파 센서 · 직렬/병렬/직병렬 회로 · 키르히호프 법칙 · 전력 · 반도체 소자 · 배선 약호 · 안전 기준</span>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 17</span>
+          <span class="q-tag">조도 계산</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="48">
+        <div class="q-stem">4편 문제17] 2m 거리에서 광도 20,000cd로 측정된 전조등의 조도는 몇 Lux인가?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="거리를 제곱하지 않고 나눈 오답 (20,000 ÷ 2)"><span class="opt-num">①</span><span class="opt-text">10,000 Lux</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">5,000 Lux</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="거리를 제곱이 아니라 곱한 오답 (20,000 × 2)"><span class="opt-num">③</span><span class="opt-text">40,000 Lux</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="계산 실수 (20,000 ÷ 40)"><span class="opt-num">④</span><span class="opt-text">500 Lux</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">5,000 Lux</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image1.jpeg" alt="거리 제곱 반비례 법칙 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>E = I ÷ d² = 20,000 ÷ 2² = 20,000 ÷ 4 = 5,000 Lux</li><li>거리가 2배 멀어지면 빛이 퍼지는 면적은 4배가 되어 조도는 1/4로 줄어듭니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "조도는 광도를 거리 제곱으로 나눈다 (E = I ÷ d²)"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 18</span>
+          <span class="q-tag">이모빌라이저</span>
+        </div>
+      <div class="quiz-q" data-correct="0" data-answered="0" data-qid="49">
+        <div class="q-stem">4편 문제18] 무선 통신으로 키의 암호 코드가 차량과 일치할 때만 시동이 걸리도록 한 도난방지 시스템은?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn correct-option" data-c="0" onclick="choose(this)"><span class="opt-num">①</span><span class="opt-text">이모빌라이저 시스템</span></button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="운전자 위치를 기억·재생하는 장치다"><span class="opt-num">②</span><span class="opt-text">통합 메모리 시스템(IMS)</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="장애물 거리를 재는 센서다"><span class="opt-num">③</span><span class="opt-text">초음파 센서</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="조명 자동 제어 장치로, 도난방지 시스템이 아니다"><span class="opt-num">④</span><span class="opt-text">자동 전조등 제어 장치</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">이모빌라이저 시스템</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image2.jpeg" alt="이모빌라이저 · IMS · 초음파 센서 작동 원리 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>키 속 트랜스폰더와 차량 ECU가 무선(RF)으로 암호를 대조해 일치할 때만 연료 분사와 점화를 허용합니다.</li><li>암호가 다르면 크랭킹이 되어도 연료가 차단되어 시동이 걸리지 않습니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "Immobilize(움직이지 못하게 고정하다) → 이모빌라이저"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 19</span>
+          <span class="q-tag">통합 메모리(IMS)</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="50">
+        <div class="q-stem">4편 문제19] 운전자별 시트·사이드미러·조향휠·룸미러 위치를 기억해 두었다가 버튼 한 번으로 재생하는 장치는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="도난방지 시스템이다"><span class="opt-num">①</span><span class="opt-text">이모빌라이저 시스템</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">IMS (통합 메모리 시스템)</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="장애물 감지 센서다"><span class="opt-num">③</span><span class="opt-text">초음파 센서</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="비를 감지하는 센서다"><span class="opt-num">④</span><span class="opt-text">레인 센서</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">IMS (통합 메모리 시스템)</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image2.jpeg" alt="이모빌라이저 · IMS · 초음파 센서 작동 원리 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>각 모터 내부의 홀 센서가 회전 펄스를 감지해 컨트롤 유닛에 저장합니다.</li><li>메모리 버튼(M1/M2)을 누르면 저장된 펄스 값과 일치할 때까지 모터를 정·역회전시켜 위치를 복원합니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "Integrated Memory System → 기억하고 재생 = IMS"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 20</span>
+          <span class="q-tag">초음파 센서</span>
+        </div>
+      <div class="quiz-q" data-correct="0" data-answered="0" data-qid="51">
+        <div class="q-stem">4편 문제20] 40kHz 초음파를 발산해 장애물에 반사되어 돌아오는 시간으로 거리를 재는 센서는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn correct-option" data-c="0" onclick="choose(this)"><span class="opt-num">①</span><span class="opt-text">초음파 센서</span></button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="빛을 받아 전류를 만드는 반도체다"><span class="opt-num">②</span><span class="opt-text">포토 다이오드</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="자기장을 감지하는 센서다"><span class="opt-num">③</span><span class="opt-text">홀 센서</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="온도에 따라 저항이 변하는 소자다"><span class="opt-num">④</span><span class="opt-text">서미스터</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">초음파 센서</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image2.jpeg" alt="이모빌라이저 · IMS · 초음파 센서 작동 원리 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>거리 d = (음속 340 m/s × 왕복 시간 t) ÷ 2</li><li>압전 소자로 40kHz를 송신하고 되돌아오는 시간을 측정합니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "40kHz 또는 되돌아오는 시간 계산 → 초음파 센서"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 21</span>
+          <span class="q-tag">조도 계산</span>
+        </div>
+      <div class="quiz-q" data-correct="0" data-answered="0" data-qid="52">
+        <div class="q-stem">4편 문제21] 전조등 광원의 광도가 20,000cd이고 거리가 20m일 때 조도는 몇 Lux인가?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn correct-option" data-c="0" onclick="choose(this)"><span class="opt-num">①</span><span class="opt-text">50 Lux</span></button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="계산 실수 (20,000 ÷ 40)"><span class="opt-num">②</span><span class="opt-text">500 Lux</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="거리를 제곱하지 않고 나눈 오답 (20,000 ÷ 20)"><span class="opt-num">③</span><span class="opt-text">1,000 Lux</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="거리를 10배로 잘못 제곱한 오답 (20,000 ÷ 4,000)"><span class="opt-num">④</span><span class="opt-text">5 Lux</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">50 Lux</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image1.jpeg" alt="거리 제곱 반비례 법칙 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>E = I ÷ d² = 20,000 ÷ 20² = 20,000 ÷ 400 = 50 Lux</li><li>문제 17과 광도는 같고 거리가 10배 → 조도는 10² = 100배 감소 (5,000 ÷ 100 = 50).</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "20² = 400, 200 ÷ 4 = 50으로 암산"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 22</span>
+          <span class="q-tag">직렬 회로</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="53">
+        <div class="q-stem">4편 문제22] 12V 축전지에 2Ω, 4Ω, 6Ω 저항 3개를 직렬로 접속했을 때 전류계에 흐르는 전류는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="저항을 두 배로 잘못 계산한 오답 (12 ÷ 24)"><span class="opt-num">①</span><span class="opt-text">0.5A</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">1A</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="합성저항을 평균값 4Ω으로 잘못 계산한 오답 (12 ÷ 4)"><span class="opt-num">③</span><span class="opt-text">3A</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="합성저항을 2Ω으로 잘못 계산한 오답 (12 ÷ 2)"><span class="opt-num">④</span><span class="opt-text">6A</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">1A</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image3.jpeg" alt="직렬 회로와 병렬 회로의 합성저항 및 전류 비교" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>직렬 합성저항 R = 2 + 4 + 6 = 12Ω</li><li>I = E ÷ R = 12V ÷ 12Ω = 1A</li><li>직렬 회로는 어느 지점에서 측정해도 전류가 같습니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "직렬은 저항을 다 더한다 (R = R₁ + R₂ + R₃)"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 23</span>
+          <span class="q-tag">병렬 회로</span>
+        </div>
+      <div class="quiz-q" data-correct="2" data-answered="0" data-qid="54">
+        <div class="q-stem">4편 문제23] 6V 전원에 4Ω과 12Ω 저항이 병렬로 연결되어 있을 때 전류계에 흐르는 전류는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="12Ω만 적용한 오답 (6 ÷ 12)"><span class="opt-num">①</span><span class="opt-text">0.5A</span></button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="4Ω만 적용한 오답 (6 ÷ 4)"><span class="opt-num">②</span><span class="opt-text">1.5A</span></button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">2A</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="합성저항을 1.5Ω으로 잘못 계산한 오답 (6 ÷ 1.5)"><span class="opt-num">④</span><span class="opt-text">4A</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">2A</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image3.jpeg" alt="직렬 회로와 병렬 회로의 합성저항 및 전류 비교" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>1/R = 1/4 + 1/12 = 4/12 → R = 3Ω</li><li>I = 6V ÷ 3Ω = 2A</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "2개만 병렬이면 합분의 곱: (4 × 12) ÷ (4 + 12) = 3Ω"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 24</span>
+          <span class="q-tag">직병렬 혼합회로</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="55">
+        <div class="q-stem">4편 문제24] 12V 전원에 2Ω 직렬 저항과 병렬 구간(1Ω, 1Ω, 2Ω)이 연결된 회로에서 전류계에 흐르는 전류는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="병렬 구간을 무시하고 모두 직렬로 더한 오답 (2+1+1+2 = 6Ω)"><span class="opt-num">①</span><span class="opt-text">2A</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">5A</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="병렬 구간 저항을 1Ω으로 잘못 계산한 오답 (RT = 3Ω)"><span class="opt-num">③</span><span class="opt-text">4A</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="병렬 구간을 무시하고 2Ω만 적용한 오답 (12 ÷ 2)"><span class="opt-num">④</span><span class="opt-text">6A</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">5A</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image4.jpeg" alt="직병렬 혼합회로의 3단계 등가회로 단순화 과정" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>병렬 구간: 1/Rp = 1 + 1 + 1/2 = 5/2 → Rp = 0.4Ω</li><li>RT = 2Ω + 0.4Ω = 2.4Ω</li><li>I = E ÷ RT = 12V ÷ 2.4Ω = 5A</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "병렬 먼저 뭉개고 → 직렬 더하고 → 마지막에 전압 나누기"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 25</span>
+          <span class="q-tag">키르히호프 전류 법칙</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="56">
+        <div class="q-stem">4편 문제25] I₁ = 1A, I₂ = 2A, I₃ = 3A, I₄ = 4A가 흐를 때 I₅에 흐르는 전류는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="I₂ 값을 그대로 답한 오답"><span class="opt-num">①</span><span class="opt-text">2A</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">6A</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="유입 전류의 합을 그대로 답한 오답"><span class="opt-num">③</span><span class="opt-text">8A</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="유출 전류를 잘못 더한 오답 (1+2+3+4)"><span class="opt-num">④</span><span class="opt-text">10A</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">6A</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image5.png" alt="키르히호프 전류 법칙 유입·유출 전류 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>유입: I₁ + I₃ + I₄ = 1 + 3 + 4 = 8A</li><li>유출: I₂ + I₅ → 8 = 2 + I₅ → I₅ = 6A</li><li>분기점에서 들어온 전류의 합은 나간 전류의 합과 같습니다 (키르히호프 제1법칙).</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "들어오는 놈 합 = 나가는 놈 합"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 26</span>
+          <span class="q-tag">전력 계산</span>
+        </div>
+      <div class="quiz-q" data-correct="2" data-answered="0" data-qid="57">
+        <div class="q-stem">4편 문제26] 12V용 전구에 규정 전압을 가했을 때 2.5A의 전류가 흘렀다. 이 전구의 용량은?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="전압 ÷ 전류로 계산한 오답 (12 ÷ 2.5)"><span class="opt-num">①</span><span class="opt-text">4.8W</span></button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="전압과 전류를 더한 오답 (12 + 2.5)"><span class="opt-num">②</span><span class="opt-text">14.5W</span></button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">30W</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="계산 실수 (12 × 2.5 × 2)"><span class="opt-num">④</span><span class="opt-text">60W</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">30W</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image6.png" alt="전력 삼각형 공식 및 전구 2개 병렬 회로 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>P = E × I = 12V × 2.5A = 30W</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "PIE 삼각형: P = I × E (파이 = 아이 × 이)"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 27</span>
+          <span class="q-tag">병렬 전구 전류</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="58">
+        <div class="q-stem">4편 문제27] 55W 전구 2개를 12V 전원에 병렬로 접속했을 때 메인 전류계에 흐르는 전류는 약 몇 A인가?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="전구 1개만 계산한 오답 (55 ÷ 12)"><span class="opt-num">①</span><span class="opt-text">4.6A</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">9.2A</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="전압을 6V로 잘못 대입한 오답 (110 ÷ 6)"><span class="opt-num">③</span><span class="opt-text">18.3A</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="전력값을 그대로 전류로 답한 오답"><span class="opt-num">④</span><span class="opt-text">110A</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">9.2A</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image6.png" alt="전력 삼각형 공식 및 전구 2개 병렬 회로 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>총 소비전력 P = 55W × 2 = 110W</li><li>I = P ÷ E = 110W ÷ 12V ≈ 9.2A</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "병렬 회로에서 켜진 전구의 전력(W)은 그냥 더한다"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 28</span>
+          <span class="q-tag">스위치와 전구 회로</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="59">
+        <div class="q-stem">4편 문제28] 12V 배터리에 60W(①번)·30W(②번) 전구가 병렬로 연결되어 있고 ①번 스위치만 ON일 때 전류계의 값은?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="②번 전구(30W) 전류만 계산한 오답 (30 ÷ 12)"><span class="opt-num">①</span><span class="opt-text">2.5A</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">5A</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="두 전구 전력을 모두 더한 오답 (90 ÷ 12)"><span class="opt-num">③</span><span class="opt-text">7.5A</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="전압을 5V로 잘못 대입한 오답 (60 ÷ 5)"><span class="opt-num">④</span><span class="opt-text">12A</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">5A</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image7.png" alt="스위치 1번 단독 투입과 1·2번 동시 투입 회로 비교" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>②번 스위치는 OFF라서 전류가 흐르지 않습니다.</li><li>I = P ÷ E = 60W ÷ 12V = 5A</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "꺼진 스위치의 전구는 계산에서 뺀다"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 29</span>
+          <span class="q-tag">스위치와 전구 회로</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="60">
+        <div class="q-stem">4편 문제29] 앞 문제(28번)의 회로에서 ①, ②번 스위치를 모두 연결했을 때 A에 흐르는 전류는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="①번 전구 전류만 계산한 오답"><span class="opt-num">①</span><span class="opt-text">5A</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">7.5A</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="②번 전구 전류만 계산한 오답"><span class="opt-num">③</span><span class="opt-text">2.5A</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="전력 합계(90W)를 그대로 전류로 답한 오답"><span class="opt-num">④</span><span class="opt-text">90A</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">7.5A</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image7.png" alt="스위치 1번 단독 투입과 1·2번 동시 투입 회로 비교" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>총 전력 = 60W + 30W = 90W</li><li>I = P총 ÷ E = 90W ÷ 12V = 7.5A (①번 5A + ②번 2.5A)</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "병렬 전류는 각 전구 전류를 더하면 같은 값이 나온다"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 30</span>
+          <span class="q-tag">필라멘트 저항</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="61">
+        <div class="q-stem">4편 문제30] 12V 축전지에 24W 전구를 접속했을 때 전구의 저항은?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="전류(2A)를 저항으로 착각한 오답"><span class="opt-num">①</span><span class="opt-text">2Ω</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">6Ω</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="전압(12V)을 저항으로 착각한 오답"><span class="opt-num">③</span><span class="opt-text">12Ω</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="P × E²으로 계산한 오답 (24 × 12)"><span class="opt-num">④</span><span class="opt-text">288Ω</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">6Ω</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image8.png" alt="12V 24W 전구의 필라멘트 저항 계산 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>R = E² ÷ P = 12² ÷ 24 = 144 ÷ 24 = 6Ω</li><li>또는 I = 24W ÷ 12V = 2A → R = 12V ÷ 2A = 6Ω</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "공식이 헷갈리면 전류를 먼저 구한 뒤 옴의 법칙"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 31</span>
+          <span class="q-tag">병렬 합성저항</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="62">
+        <div class="q-stem">4편 문제31] R₁ = 3Ω, R₂ = 4Ω, R₃ = 6Ω이 병렬로 연결되어 있을 때 총 합성저항은 약 몇 Ω인가?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="역수의 합(9/12)을 그대로 답한 오답"><span class="opt-num">①</span><span class="opt-text">0.75Ω</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">1.33Ω</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="가장 작은 저항 값을 답한 오답"><span class="opt-num">③</span><span class="opt-text">3Ω</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="저항을 단순히 더한 오답 (3+4+6)"><span class="opt-num">④</span><span class="opt-text">13Ω</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">1.33Ω</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image9.png" alt="병렬 합성저항 3개 계산 및 키르히호프 법칙 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>1/R = 1/3 + 1/4 + 1/6 = (4 + 3 + 2)/12 = 9/12</li><li>R = 12 ÷ 9 ≈ 1.33Ω</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "병렬 합성저항은 가장 작은 저항보다 항상 작다"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 32</span>
+          <span class="q-tag">배선 색깔 약호</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="63">
+        <div class="q-stem">4편 문제32] 자동차 배선 색깔 약호 &#x27;Br&#x27;이 뜻하는 색은?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="B(Black)의 색이다"><span class="opt-num">①</span><span class="opt-text">흑색 (Black)</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">갈색 (Brown)</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="G(Green)의 색이다"><span class="opt-num">③</span><span class="opt-text">녹색 (Green)</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="T(Tawny)의 색이다"><span class="opt-num">④</span><span class="opt-text">황갈색 (Tawny)</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">갈색 (Brown)</span></div>
+        <div class="wrong-note"></div>
+      </div>
+        <div class="explanation">
+          <ul><li>Br = Brown(갈색)</li><li>B(흑색)와 Br(갈색)은 r이 붙어 있는지로 구분합니다. G(녹색)와 Gr(회색)도 같은 방식입니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "B vs Br → r이 붙으면 브라운"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 33</span>
+          <span class="q-tag">반도체 소자</span>
+        </div>
+      <div class="quiz-q" data-correct="2" data-answered="0" data-qid="64">
+        <div class="q-stem">4편 문제33] 순방향 전류가 흐르면 스스로 빛을 내는 반도체 소자는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="빛을 받아 역방향 전류가 흐르는 소자다"><span class="opt-num">①</span><span class="opt-text">포토 다이오드</span></button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="정전압을 만드는 소자다"><span class="opt-num">②</span><span class="opt-text">제너 다이오드</span></button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">발광 다이오드(LED)</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="온도에 따라 저항이 변하는 소자다"><span class="opt-num">④</span><span class="opt-text">서미스터</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">발광 다이오드(LED)</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image10.png" alt="반도체 소자 6종 회로 기호 및 작동 원리 요약표" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>LED는 순방향 전류가 흐를 때 빛을 냅니다. 회로 기호의 화살표가 바깥으로 나갑니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "LED: 화살표가 밖으로 나간다 (빛이 나간다)"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 34</span>
+          <span class="q-tag">반도체 소자</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="65">
+        <div class="q-stem">4편 문제34] 빛을 쪼이면 역방향으로도 전류가 통하는 반도체 소자는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="전류를 넣으면 빛이 나오는 소자다"><span class="opt-num">①</span><span class="opt-text">발광 다이오드</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">포토 다이오드</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="역방향 항복 전압에서 정전압을 만든다"><span class="opt-num">③</span><span class="opt-text">제너 다이오드</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="게이트 신호로 도통을 제어한다"><span class="opt-num">④</span><span class="opt-text">사이리스터</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">포토 다이오드</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image10.png" alt="반도체 소자 6종 회로 기호 및 작동 원리 요약표" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>포토 다이오드는 빛을 받으면 역방향에서도 전류가 흐르며, 오토라이트·일사량 센서에 쓰입니다.</li><li>회로 기호의 화살표는 안쪽으로 들어옵니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "포토 = 빛이 들어온다 (화살표 안쪽)"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 35</span>
+          <span class="q-tag">달링톤 트랜지스터</span>
+        </div>
+      <div class="quiz-q" data-correct="2" data-answered="0" data-qid="66">
+        <div class="q-stem">4편 문제35] 2개의 트랜지스터를 연결해 증폭률을 극대화하여 점화장치 등 큰 전류를 제어하는 소자는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="게이트로 도통을 제어하는 단방향 소자다"><span class="opt-num">①</span><span class="opt-text">사이리스터</span></button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="빛에 의해 동작하는 소자다"><span class="opt-num">②</span><span class="opt-text">포토 트랜지스터</span></button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">달링톤 트랜지스터</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="정전압을 만드는 소자다"><span class="opt-num">④</span><span class="opt-text">제너 다이오드</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">달링톤 트랜지스터</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image11.png" alt="NPN·PNP 트랜지스터 기호 및 달링톤 트랜지스터 회로 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>달링톤 트랜지스터는 두 TR의 증폭률 곱(hFE1 × hFE2)으로 미세한 베이스 전류로 큰 전류를 제어합니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "두 TR을 이어 증폭률을 곱한다 = 달링톤"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 36</span>
+          <span class="q-tag">사이리스터</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="67">
+        <div class="q-stem">4편 문제36] 사이리스터의 3가지 단자 이름으로 옳은 것은?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="트랜지스터의 단자 이름이다"><span class="opt-num">①</span><span class="opt-text">베이스·이미터·컬렉터</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">애노드(A)·캐소드(K)·게이트(G)</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="FET의 단자 이름이다"><span class="opt-num">③</span><span class="opt-text">소스·드레인·게이트</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="단자 이름을 섞은 오답이다"><span class="opt-num">④</span><span class="opt-text">드레인·소스·베이스</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">애노드(A)·캐소드(K)·게이트(G)</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image10.png" alt="반도체 소자 6종 회로 기호 및 작동 원리 요약표" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>사이리스터는 애노드(A), 캐소드(K), 게이트(G) 3단자입니다.</li><li>게이트(G)에 트리거 신호를 주면 A → K 방향으로 도통합니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "사이리스터 = A-K-G"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 37</span>
+          <span class="q-tag">서미스터</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="68">
+        <div class="q-stem">4편 문제37] 온도가 높아질수록 저항값이 감소하는 반도체 소자는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="온도가 높아지면 저항이 증가하는 소자다"><span class="opt-num">①</span><span class="opt-text">정특성 서미스터(PTC)</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">부특성 서미스터(NTC)</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="정전압을 만드는 소자다"><span class="opt-num">③</span><span class="opt-text">제너 다이오드</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="빛을 감지하는 소자다"><span class="opt-num">④</span><span class="opt-text">포토 다이오드</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">부특성 서미스터(NTC)</span></div>
+        <div class="wrong-note"></div>
+      </div>
+        <div class="explanation">
+          <ul><li>부특성 서미스터(NTC): 온도가 오르면 저항이 내려갑니다.</li><li>냉각수온 센서(WTS), 흡기온 센서(ATS)에 사용합니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "NTC = Negative(부) = 저항 감소"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 38</span>
+          <span class="q-tag">NPN·PNP 트랜지스터</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="69">
+        <div class="q-stem">4편 문제38] 그림에서 이미터(E) 화살표가 바깥으로 나가는 트랜지스터는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="이미터 화살표가 안쪽으로 들어가는 형식이다"><span class="opt-num">①</span><span class="opt-text">PNP 트랜지스터</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">NPN 트랜지스터</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="두 TR을 결합한 소자다"><span class="opt-num">③</span><span class="opt-text">달링톤 트랜지스터</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="빛에 반응하는 소자다"><span class="opt-num">④</span><span class="opt-text">포토 트랜지스터</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">NPN 트랜지스터</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image11.png" alt="NPN·PNP 트랜지스터 기호 및 달링톤 트랜지스터 회로 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>이미터 화살표가 밖으로 나가면 NPN, 안으로 들어오면 PNP입니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "NPN: Not Pointing iN / PNP: Pointing iN Permanently"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 39</span>
+          <span class="q-tag">제너 다이오드</span>
+        </div>
+      <div class="quiz-q" data-correct="2" data-answered="0" data-qid="70">
+        <div class="q-stem">4편 문제39] 역방향 전압이 일정 크기(항복 전압)를 넘으면 전류가 흐르고, 그 전압을 일정하게 유지하는 소자는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="순방향 전류만 통과시키는 소자다"><span class="opt-num">①</span><span class="opt-text">정류 다이오드</span></button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="빛을 내는 소자다"><span class="opt-num">②</span><span class="opt-text">발광 다이오드</span></button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">제너 다이오드</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="게이트 신호로 제어하는 소자다"><span class="opt-num">④</span><span class="opt-text">사이리스터</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">제너 다이오드</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image10.png" alt="반도체 소자 6종 회로 기호 및 작동 원리 요약표" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>회로 기호의 막대 모양이 Z자 형태입니다.</li><li>정전압 유지와 과전압 보호에 사용합니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "Z(제너)로 전압을 잡는다"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 40</span>
+          <span class="q-tag">트랜지스터 작용</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="71">
+        <div class="q-stem">4편 문제40] 트랜지스터의 대표적인 작용 2가지는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="다이오드·LED의 작용이다"><span class="opt-num">①</span><span class="opt-text">정류 작용, 발광 작용</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">스위칭 작용, 증폭 작용</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="제너 다이오드·서미스터의 작용이다"><span class="opt-num">③</span><span class="opt-text">정전압 작용, 온도 보상 작용</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="다이오드의 작용이다"><span class="opt-num">④</span><span class="opt-text">정류 작용, 검출 작용</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">스위칭 작용, 증폭 작용</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image10.png" alt="반도체 소자 6종 회로 기호 및 작동 원리 요약표" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>트랜지스터는 ON/OFF를 하는 스위칭 작용과 전류를 키우는 증폭 작용을 합니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "TR = 스·증 (스위칭·증폭)"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 41</span>
+          <span class="q-tag">회로 기호 순서</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="72">
+        <div class="q-stem">4편 문제41] 반도체 회로 기호 6종을 &#x27;다이오드 → 제너 다이오드 → 사이리스터 → 발광 다이오드 → 포토 다이오드 → 서미스터&#x27; 순서로 나열할 때, 세 번째에 오는 소자는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="두 번째 소자다"><span class="opt-num">①</span><span class="opt-text">제너 다이오드</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">사이리스터</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="네 번째 소자다"><span class="opt-num">③</span><span class="opt-text">발광 다이오드</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="다섯 번째 소자다"><span class="opt-num">④</span><span class="opt-text">포토 다이오드</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">사이리스터</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image10.png" alt="반도체 소자 6종 회로 기호 및 작동 원리 요약표" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>순서: 다이오드 → 제너 → 사이리스터 → 발광 → 포토 → 서미스터</li><li>세 번째는 사이리스터입니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "다이오드-제너-사이리스터-LED-포토-서미스터 순서로 통째로 암기"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 42</span>
+          <span class="q-tag">와이퍼 모터 전류</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="73">
+        <div class="q-stem">4편 문제42] 프런트 와이퍼 모터의 정상 작동 시 소모 전류는 약 얼마인가?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="전구 수준의 소모 전류 오답"><span class="opt-num">①</span><span class="opt-text">약 0.5A</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">약 2A ~ 5A</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="모터가 구속(Lock)되었을 때의 전류다"><span class="opt-num">③</span><span class="opt-text">약 15A 이상</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="시동 모터 수준의 전류 오답"><span class="opt-num">④</span><span class="opt-text">약 50A</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">약 2A ~ 5A</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image12.png" alt="프런트 와이퍼 모터 전류 및 파워 윈도우 세이프티 불감대 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>정상 부하에서 유리를 닦을 때 약 2A~5A가 흐릅니다.</li><li>눈이나 고착으로 모터가 구속되면 15A 이상으로 치솟아 퓨즈·회로 차단기가 작동합니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "정상 2~5A, 구속 15A 이상"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 43</span>
+          <span class="q-tag">파워 윈도우 세이프티</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="74">
+        <div class="q-stem">4편 문제43] 파워 윈도우 세이프티(끼임 방지) 기능이 작동하지 않는 구간은 상단 마감선으로부터 얼마인가?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="너무 작은 값 오답"><span class="opt-num">①</span><span class="opt-text">2mm 이하</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">4mm 이하</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="너무 큰 값 오답"><span class="opt-num">③</span><span class="opt-text">10mm 이하</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="불감대가 아닌 값 오답"><span class="opt-num">④</span><span class="opt-text">20mm 이하</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">4mm 이하</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image12.png" alt="프런트 와이퍼 모터 전류 및 파워 윈도우 세이프티 불감대 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>창문 상단 고무 몰딩(웨더스트립)에 유리가 밀착될 때 생기는 저항을 끼임으로 오인해 창문이 다시 열리는 것을 막기 위해, 상단 마감선으로부터 4mm 이하 구간은 불감대입니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "4mm 이하 = 세이프티 불감대"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 44</span>
+          <span class="q-tag">키르히호프 전류 법칙</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="75">
+        <div class="q-stem">4편 문제44] I₁ = 5A, I₂ = 2A, I₃ = 3A, I₄ = 4A일 때 I₅에 흐르는 전류는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="I₂ 값을 그대로 답한 오답"><span class="opt-num">①</span><span class="opt-text">2A</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">10A</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="유입 전류의 합을 그대로 답한 오답"><span class="opt-num">③</span><span class="opt-text">12A</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="유입 합에 I₂를 더한 오답"><span class="opt-num">④</span><span class="opt-text">14A</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">10A</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image5.png" alt="키르히호프 전류 법칙 유입·유출 전류 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>유입: I₁ + I₃ + I₄ = 5 + 3 + 4 = 12A</li><li>유출: I₂ + I₅ → 12 = 2 + I₅ → I₅ = 10A</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "들어오는 놈 합 = 나가는 놈 합"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 45</span>
+          <span class="q-tag">조도 계산</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="76">
+        <div class="q-stem">4편 문제45] 광도가 36,000cd인 전조등에서 6m 떨어진 지점의 조도는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="거리를 제곱하지 않고 나눈 오답 (36,000 ÷ 6)"><span class="opt-num">①</span><span class="opt-text">6,000 Lux</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">1,000 Lux</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="거리 나눗셈을 생략한 오답"><span class="opt-num">③</span><span class="opt-text">36,000 Lux</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="거리를 10배로 잘못 계산한 오답 (36,000 ÷ 100)"><span class="opt-num">④</span><span class="opt-text">360 Lux</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">1,000 Lux</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image1.jpeg" alt="거리 제곱 반비례 법칙 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>E = I ÷ d² = 36,000 ÷ 6² = 36,000 ÷ 36 = 1,000 Lux</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "거리의 제곱(6² = 36)을 먼저 구한다"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 46</span>
+          <span class="q-tag">조도 계산</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="77">
+        <div class="q-stem">4편 문제46] 전조등에서 2m 지점의 조도가 5,000 Lux로 측정되었다. 같은 광원에서 측정 거리를 4m로 옮기면 조도는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="거리 2배를 1/2로 잘못 계산한 오답"><span class="opt-num">①</span><span class="opt-text">2,500 Lux</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">1,250 Lux</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="거리 변화를 무시한 오답"><span class="opt-num">③</span><span class="opt-text">5,000 Lux</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="거리를 곱한 오답"><span class="opt-num">④</span><span class="opt-text">20,000 Lux</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">1,250 Lux</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image1.jpeg" alt="거리 제곱 반비례 법칙 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>거리 2배 → 조도 1/4 → 5,000 ÷ 4 = 1,250 Lux</li><li>검산: 20,000 ÷ 4² = 1,250 Lux</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "거리 배수의 제곱으로 나눈다 (2배 → ÷4)"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 47</span>
+          <span class="q-tag">이모빌라이저 통신</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="78">
+        <div class="q-stem">4편 문제47] 이모빌라이저에서 키 트랜스폰더와 차량 ECU가 암호를 주고받는 대표 저주파 통신 주파수(그림 표기값)는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="초음파 센서의 주파수다"><span class="opt-num">①</span><span class="opt-text">40 kHz</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">125 kHz</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="블루투스·Wi-Fi 대역이다"><span class="opt-num">③</span><span class="opt-text">2.4 GHz</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="고주파 RFID 대역 오답"><span class="opt-num">④</span><span class="opt-text">1 MHz</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">125 kHz</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image2.jpeg" alt="이모빌라이저 · IMS · 초음파 센서 작동 원리 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>키 속 트랜스폰더는 배터리가 없고, 차량 안테나 코일이 보내는 저주파(약 125 kHz) 전파에서 에너지를 받아 암호로 응답합니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "이모빌라이저 = 125 kHz 암호 교신"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 48</span>
+          <span class="q-tag">초음파 거리 계산</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="79">
+        <div class="q-stem">4편 문제48] 초음파 센서의 왕복 시간이 5ms였다. 장애물까지의 거리는 약 몇 m인가? (음속 340 m/s)<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="ms를 잘못 변환한 오답"><span class="opt-num">①</span><span class="opt-text">0.085 m</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">0.85 m</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="왕복이므로 2로 나누는 것을 빠뜨린 오답"><span class="opt-num">③</span><span class="opt-text">1.7 m</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="5ms를 0.05초로 잘못 변환한 오답"><span class="opt-num">④</span><span class="opt-text">8.5 m</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">0.85 m</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image2.jpeg" alt="이모빌라이저 · IMS · 초음파 센서 작동 원리 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>d = (340 × 0.005) ÷ 2 = 1.7 ÷ 2 = 0.85 m</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "ms는 ÷1000 후 계산, 마지막에 ÷2 (왕복)"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 49</span>
+          <span class="q-tag">직병렬 회로</span>
+        </div>
+      <div class="quiz-q" data-correct="2" data-answered="0" data-qid="80">
+        <div class="q-stem">4편 문제49] 12V 전원에 1Ω 저항이 직렬로 연결되고, 그 뒤에 6Ω과 3Ω이 병렬로 연결된 회로의 전체 전류는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="병렬 저항까지 모두 직렬로 더한 오답 (1+6+3 = 10Ω)"><span class="opt-num">①</span><span class="opt-text">1.2A</span></button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="병렬 합성을 3Ω으로 잘못 계산한 오답 (RT = 4Ω)"><span class="opt-num">②</span><span class="opt-text">3A</span></button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">4A</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="병렬 구간을 무시하고 2Ω만 적용한 오답 (12 ÷ 2)"><span class="opt-num">④</span><span class="opt-text">6A</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">4A</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image3.jpeg" alt="직렬 회로와 병렬 회로의 합성저항 및 전류 비교" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>병렬: Rp = (6 × 3) ÷ (6 + 3) = 2Ω</li><li>RT = 1Ω + 2Ω = 3Ω → I = 12 ÷ 3 = 4A</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "병렬 먼저 → 직렬 더하기 → 전압 나누기"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 50</span>
+          <span class="q-tag">직렬 분압</span>
+        </div>
+      <div class="quiz-q" data-correct="2" data-answered="0" data-qid="81">
+        <div class="q-stem">4편 문제50] 24V 전원에 4Ω과 8Ω 저항이 직렬로 연결되어 있다. 8Ω 저항 양단에 걸리는 전압은?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="4Ω 양단 전압을 답한 오답"><span class="opt-num">①</span><span class="opt-text">8V</span></button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="전체 저항 12Ω을 전압으로 혼동한 오답"><span class="opt-num">②</span><span class="opt-text">12V</span></button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">16V</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="전원 전압을 그대로 답한 오답"><span class="opt-num">④</span><span class="opt-text">24V</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">16V</span></div>
+        <div class="wrong-note"></div>
+      </div>
+        <div class="explanation">
+          <ul><li>전체 저항 RT = 12Ω, I = 24 ÷ 12 = 2A</li><li>V₈ = 2A × 8Ω = 16V (검산: V₄ = 8V, 8 + 16 = 24V)</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "직렬에서는 저항 비율만큼 전압이 나뉜다 (분압)"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 51</span>
+          <span class="q-tag">직병렬 혼합회로</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="82">
+        <div class="q-stem">4편 문제51] 12V 전원에 4Ω 두 개가 병렬로 연결되고, 그 뒤에 2Ω이 직렬로 연결되어 있다. 전류계의 전류는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="병렬 구간을 직렬로 더한 오답 (8Ω → 12 ÷ 8)"><span class="opt-num">①</span><span class="opt-text">1.5A</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">3A</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="병렬 구간을 1Ω으로 잘못 계산한 오답 (RT = 3Ω)"><span class="opt-num">③</span><span class="opt-text">4A</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="병렬 구간을 무시하고 2Ω만 적용한 오답"><span class="opt-num">④</span><span class="opt-text">6A</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">3A</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image4.jpeg" alt="직병렬 혼합회로의 3단계 등가회로 단순화 과정" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>병렬 구간: 4 ÷ 2 = 2Ω</li><li>RT = 2 + 2 = 4Ω → I = 12 ÷ 4 = 3A</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "같은 저항 n개가 병렬이면 R ÷ n"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 52</span>
+          <span class="q-tag">키르히호프 전류 법칙</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="83">
+        <div class="q-stem">4편 문제52] 그림에서 I₁ = 7A, I₂ = 3A, I₃ = 2A, I₄ = 5A일 때 I₅에 흐르는 전류는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="I₂ 값을 그대로 답한 오답"><span class="opt-num">①</span><span class="opt-text">3A</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">11A</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="유입 전류의 합을 그대로 답한 오답"><span class="opt-num">③</span><span class="opt-text">14A</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="유입 합에 I₂를 더한 오답"><span class="opt-num">④</span><span class="opt-text">17A</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">11A</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image5.png" alt="키르히호프 전류 법칙 유입·유출 전류 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>유입: 7 + 2 + 5 = 14A</li><li>유출: 3 + I₅ = 14 → I₅ = 11A</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "들어오는 놈 합 = 나가는 놈 합"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 53</span>
+          <span class="q-tag">전력·전류 계산</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="84">
+        <div class="q-stem">4편 문제53] 24V 전원에 60W 전구를 연결했을 때 흐르는 전류는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="E ÷ P로 계산한 오답 (24 ÷ 60)"><span class="opt-num">①</span><span class="opt-text">0.4A</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">2.5A</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="전구 저항값(9.6Ω)을 답한 오답"><span class="opt-num">③</span><span class="opt-text">9.6A</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="전력값을 그대로 전류로 답한 오답"><span class="opt-num">④</span><span class="opt-text">60A</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">2.5A</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image6.png" alt="전력 삼각형 공식 및 전구 2개 병렬 회로 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>I = P ÷ E = 60W ÷ 24V = 2.5A</li><li>참고: 저항 R = E² ÷ P = 576 ÷ 60 = 9.6Ω</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "전류 = 전력 ÷ 전압 (I = P ÷ E)"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 54</span>
+          <span class="q-tag">병렬 전구 전류</span>
+        </div>
+      <div class="quiz-q" data-correct="2" data-answered="0" data-qid="85">
+        <div class="q-stem">4편 문제54] 12V 전원에 20W 전구와 40W 전구를 병렬로 연결했을 때 메인 전류계의 전류는?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="20W 전구만 계산한 오답 (20 ÷ 12)"><span class="opt-num">①</span><span class="opt-text">1.67A</span></button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="40W 전구만 계산한 오답 (40 ÷ 12)"><span class="opt-num">②</span><span class="opt-text">3.33A</span></button>
+          <button class="choice-btn correct-option" data-c="2" onclick="choose(this)"><span class="opt-num">③</span><span class="opt-text">5A</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="전력 합계를 그대로 전류로 답한 오답"><span class="opt-num">④</span><span class="opt-text">60A</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">5A</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image6.png" alt="전력 삼각형 공식 및 전구 2개 병렬 회로 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>P총 = 20 + 40 = 60W</li><li>I = P총 ÷ E = 60 ÷ 12 = 5A</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "병렬 전력은 더하고, 전류는 전체 전력 ÷ 전압"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 55</span>
+          <span class="q-tag">병렬 합성저항</span>
+        </div>
+      <div class="quiz-q" data-correct="0" data-answered="0" data-qid="86">
+        <div class="q-stem">4편 문제55] R₁ = 2Ω, R₂ = 2Ω, R₃ = 4Ω이 병렬로 연결되어 있을 때 총 합성저항은?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn correct-option" data-c="0" onclick="choose(this)"><span class="opt-num">①</span><span class="opt-text">0.8Ω</span></button>
+          <button class="choice-btn" data-c="1" onclick="choose(this)" data-wrong="2Ω 두 개의 합성값만 계산한 오답"><span class="opt-num">②</span><span class="opt-text">1.0Ω</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="가장 작은 저항 값을 답한 오답"><span class="opt-num">③</span><span class="opt-text">2.0Ω</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="저항을 단순히 더한 오답 (2+2+4)"><span class="opt-num">④</span><span class="opt-text">8.0Ω</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">0.8Ω</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image9.png" alt="병렬 합성저항 3개 계산 및 키르히호프 법칙 도식" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>1/R = 1/2 + 1/2 + 1/4 = 5/4 → R = 4/5 = 0.8Ω</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "병렬 합성저항은 가장 작은 저항보다 항상 작다"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 56</span>
+          <span class="q-tag">다이오드 정류</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="87">
+        <div class="q-stem">4편 문제56] 다이오드가 교류를 한쪽 방향으로만 흐르는 직류로 바꾸는 작용은?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="트랜지스터의 작용이다"><span class="opt-num">①</span><span class="opt-text">증폭 작용</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">정류 작용</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="트랜지스터의 작용이다"><span class="opt-num">③</span><span class="opt-text">스위칭 작용</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="통신 신호 처리 작용이다"><span class="opt-num">④</span><span class="opt-text">변조 작용</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">정류 작용</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image10.png" alt="반도체 소자 6종 회로 기호 및 작동 원리 요약표" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>다이오드는 순방향에서만 전류를 통과시켜 교류를 한 방향 전류로 만듭니다.</li><li>교류 발전기(얼터네이터)의 실리콘 다이오드가 이 역할을 합니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "정류 = 흐름을 한 방향으로 정리한다"</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">4편 문제 57</span>
+          <span class="q-tag">PTC 서미스터</span>
+        </div>
+      <div class="quiz-q" data-correct="1" data-answered="0" data-qid="88">
+        <div class="q-stem">4편 문제57] 온도가 올라가면 저항값이 증가하는 서미스터의 명칭은?<span class="lvl-chip"></span></div>
+        <div class="choices-box">
+          <button class="choice-btn" data-c="0" onclick="choose(this)" data-wrong="온도가 올라가면 저항이 감소하는 소자다"><span class="opt-num">①</span><span class="opt-text">부특성 서미스터(NTC)</span></button>
+          <button class="choice-btn correct-option" data-c="1" onclick="choose(this)"><span class="opt-num">②</span><span class="opt-text">정특성 서미스터(PTC)</span></button>
+          <button class="choice-btn" data-c="2" onclick="choose(this)" data-wrong="정전압을 만드는 소자다"><span class="opt-num">③</span><span class="opt-text">제너 다이오드</span></button>
+          <button class="choice-btn" data-c="3" onclick="choose(this)" data-wrong="빛을 감지하는 소자다"><span class="opt-num">④</span><span class="opt-text">포토 다이오드</span></button>
+        </div>
+        <div class="recall-box">
+          <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+          <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+          <div class="recall-grade">
+            <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+            <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+          </div>
+        </div>
+        <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">정특성 서미스터(PTC)</span></div>
+        <div class="wrong-note"></div>
+      </div>
+          <figure class="q-figure"><img src="images/pdf-image10.png" alt="반도체 소자 6종 회로 기호 및 작동 원리 요약표" loading="lazy"></figure>
+        <div class="explanation">
+          <ul><li>PTC는 온도가 오르면 저항이 급격히 커져 전류를 제한합니다.</li><li>열선 히터 등의 과열 방지에 사용합니다.</li></ul>
+        </div>
+        <div class="tip-box">💡 암기팁: "P = Positive(정특성) = 저항 증가"</div>
+      </div>
+    </section>
   </div>
 
   <footer class="triband-footer no-print">
@@ -5253,7 +6542,7 @@
   <div class="focus-bar no-print" id="focusBar">
     <button class="btn focus-nav" onclick="focusPrev()" title="이전 문제로 (키보드 ←)">◀ 이전 문제</button>
     <span class="focus-label" id="focusLabel"></span>
-    <span class="focus-progress" id="focusProgress">1 / 48</span>
+    <span class="focus-progress" id="focusProgress">1 / 89</span>
     <button class="btn focus-nav" onclick="focusNext()" title="다음 문제로 (키보드 →)">다음 문제 ▶</button>
     <button class="btn btn-toggle" id="autoBtn" onclick="toggleAutoAdvance()" title="자동 넘김 / 수동 넘김을 바꿉니다.">⚡ 자동 넘김 · 켜짐</button>
     <button class="btn" onclick="exitFocus()" title="전체 보기로">✕ 전체 보기</button>
@@ -5281,7 +6570,7 @@
             <div class="ds-lcd" id="dsTop">
               <div class="ds-status">
                 <span class="ds-tag" id="dsTag">1편</span>
-                <span class="ds-qcount" id="dsCount">Q 1 / 48</span>
+                <span class="ds-qcount" id="dsCount">Q 1 / 89</span>
                 <span class="ds-score" id="dsScore">0 / 0</span>
               </div>
               <div class="ds-stem" id="dsStem"></div>
@@ -5303,11 +6592,11 @@
                 <div class="ds-ht-brand">정비노트 <span>DS</span></div>
                 <div class="ds-ht-sub">AUTO NETWORK · ELECTRONICS NOTES</div>
                 <div class="ds-ht-scoreline">
-                  <span id="dsHomeScore">SCORE 0/48</span>
+                  <span id="dsHomeScore">SCORE 0/89</span>
                   <span id="dsHomeProg">진행 0%</span>
                 </div>
                 <div class="ds-ht-bar"><i id="dsHomeBar"></i></div>
-                <div class="ds-ht-sel" id="dsHomeSel">▸ 문제 풀기 — 전체 48문항</div>
+                <div class="ds-ht-sel" id="dsHomeSel">▸ 문제 풀기 — 전체 89문항</div>
                 <div class="ds-ht-hint">방향키로 고르고 <b>A</b>로 열기 · <b>START</b> 전체 시작</div>
               </div>
             </div>
@@ -5377,6 +6666,10 @@
                     <span class="ds-tile-icon t-crimson">3</span>
                     <span class="ds-tile-name">3편 편의장치</span>
                   </button>
+                  <button type="button" class="ds-tile" data-tile="part4" title="4편 전기·전자 기초">
+                    <span class="ds-tile-icon t-crimson">4</span>
+                    <span class="ds-tile-name">4편 전기·전자</span>
+                  </button>
                   <button type="button" class="ds-tile" data-tile="wrong" title="틀린 문제와 해설을 복습합니다">
                     <span class="ds-tile-icon t-crimson">✕</span>
                     <span class="ds-tile-name">오답 복습</span>
@@ -5436,7 +6729,7 @@
       document.querySelectorAll('.btn-nav').forEach(btn => btn.classList.remove('active'));
       btnElement.classList.add('active');
 
-      const sections = ['part1', 'part2', 'part3'];
+      const sections = ['part1', 'part2', 'part3', 'part4'];
       sections.forEach(secId => {
         const el = document.getElementById(secId);
         if (part === 'all' || part === secId) {
@@ -5746,7 +7039,7 @@
       document.querySelectorAll('.btn-nav').forEach(b => b.classList.remove('active'));
       const firstNav = document.querySelector('.btn-nav');
       if (firstNav) firstNav.classList.add('active');
-      ['part1', 'part2', 'part3'].forEach(id => {
+      ['part1', 'part2', 'part3', 'part4'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.remove('hidden-section');
       });
@@ -6043,7 +7336,7 @@
       if (bar) bar.style.width = pct + '%';
       const wt = document.querySelector('#dsHomeGrid .ds-tile[data-tile="wrong"] .ds-tile-name');
       if (wt) wt.textContent = wrongN ? '오답 복습 ' + wrongN : '오답 복습';
-      const selNames = { all: '문제 풀기', part1: '1편 네트워크', part2: '2편 고장진단', part3: '3편 편의장치', wrong: '오답 복습', desktop: '데스크탑' };
+      const selNames = { all: '문제 풀기', part1: '1편 네트워크', part2: '2편 고장진단', part3: '3편 편의장치', part4: '4편 전기·전자', wrong: '오답 복습', desktop: '데스크탑' };
       const selKey = Object.keys(selNames)[dsState.homeSel] || 'all';
       let selText = '';
       if (selKey === 'all') selText = '전체 ' + all.length + '문항';
@@ -6108,7 +7401,7 @@
 
     function dsPartOf(q) {
       const sec = q.closest('section');
-      if (sec && /^part[123]$/.test(sec.id)) return sec.id;
+      if (sec && /^part[1234]$/.test(sec.id)) return sec.id;
       if (typeof osState !== 'undefined' && osState.cards) {
         const card = q.closest('.q-card');
         const e = osState.cards.find(x => x.card === card);
@@ -6631,7 +7924,7 @@
         return {
           card,
           idx: i,
-          part: sec && /^part[123]$/.test(sec.id) ? sec.id : 'part1',
+          part: sec && /^part[1234]$/.test(sec.id) ? sec.id : 'part1',
           title: numEl ? numEl.textContent.trim() : ('문제 ' + (i + 1))
         };
       });
@@ -6787,8 +8080,9 @@
             '<button class="os-tab" data-p="part1" onclick="osSetPart(\'part1\')">1편</button>' +
             '<button class="os-tab" data-p="part2" onclick="osSetPart(\'part2\')">2편</button>' +
             '<button class="os-tab" data-p="part3" onclick="osSetPart(\'part3\')">3편</button>' +
+            '<button class="os-tab" data-p="part4" onclick="osSetPart(\'part4\')">4편</button>' +
           '</div>' +
-          '<span class="os-appbar-meta" id="osQuizMeta">0 / 48</span>' +
+          '<span class="os-appbar-meta" id="osQuizMeta">0 / 89</span>' +
           '<button class="os-chipbtn" onclick="osOpenApp(\'wrong\')">오답노트</button>' +
         '</div>' +
         '<div class="os-quiz-split">' +
@@ -7027,11 +8321,11 @@
       const ok = all.filter(q => q.dataset.result === 'ok').length;
       const no = all.filter(q => q.dataset.result === 'no').length;
       const pct = all.length ? Math.round(ans / all.length * 100) : 0;
-      const byPart = { part1: [], part2: [], part3: [] };
+      const byPart = { part1: [], part2: [], part3: [], part4: [] };
       osState.cards.forEach(e => {
         e.card.querySelectorAll('.quiz-q').forEach(q => { if (byPart[e.part]) byPart[e.part].push(q); });
       });
-      const parts = [['part1', '1편 네트워크 기초'], ['part2', '2편 고장진단'], ['part3', '3편 편의장치정비']].map(p => {
+      const parts = [['part1', '1편 네트워크 기초'], ['part2', '2편 고장진단'], ['part3', '3편 편의장치정비'], ['part4', '4편 전기·전자 기초']].map(p => {
         const list = byPart[p[0]];
         const a = list.filter(q => q.dataset.answered === '1').length;
         const o = list.filter(q => q.dataset.result === 'ok').length;
@@ -7147,7 +8441,7 @@
     function osRenderPrint() {
       const body = osEl('osBody-print');
       if (!body) return;
-      body.innerHTML = '<h2>인쇄 · PDF<small>48문항 전체를 A4로 저장합니다</small></h2>' +
+      body.innerHTML = '<h2>인쇄 · PDF<small>89문항 전체를 A4로 저장합니다</small></h2>' +
         '<p class="os-note">아래 버튼을 누르면 인쇄 창이 열립니다. 인쇄 대상에서 <b>PDF로 저장</b>을 고르면 문제·정답·해설·회로도가 A4로 저장됩니다.</p>' +
         '<div class="os-btn-row"><button class="os-btn gold" onclick="osPrint()">인쇄 창 열기</button>' +
         '<button class="os-btn" onclick="osOpenApp(\'about\')">사용법 보기</button></div>' +
@@ -7205,6 +8499,7 @@
         { t: '1편 네트워크 기초', a: 'part1' },
         { t: '2편 네트워크 고장진단', a: 'part2' },
         { t: '3편 편의장치정비', a: 'part3' },
+        { t: '4편 전기·전자 기초', a: 'part4' },
         { sep: true },
         { t: '오답노트', a: 'wrong' },
         { t: '학습 성적', a: 'stats' }
@@ -7256,7 +8551,7 @@
         osSyncDock();
         return;
       }
-      if (/^part[123]$/.test(a)) { osOpenApp('quiz', { part: a }); return; }
+      if (/^part[1234]$/.test(a)) { osOpenApp('quiz', { part: a }); return; }
       osOpenApp(a);
     }
 
