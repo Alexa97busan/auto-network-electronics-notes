@@ -8149,6 +8149,12 @@
       };
       bar.addEventListener('pointerup', end);
       bar.addEventListener('pointercancel', end);
+      // 실제 컴퓨터처럼: 타이틀바 더블클릭 → 전체화면 토글 (다시 더블클릭하면 원래 크기)
+      bar.addEventListener('dblclick', e => {
+        if (e.target.closest('button')) return;
+        drag = null;
+        osWinAct(win, 'max');
+      });
     }
 
     function osMakeResizable(win) {
