@@ -2467,6 +2467,8 @@
     .os-icon:active .os-folder { transform: translateY(1px); }
     .os-icon.dragging { cursor: grabbing; z-index: 4; }
     .os-icon.dragging .os-folder { transform: translateY(-3px); box-shadow: var(--os-sh-lg), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
+    .os-icon.selected { background: rgba(120, 170, 255, 0.22); border-color: rgba(170, 200, 255, 0.75); }
+    .os-marquee { position: absolute; z-index: 9; border: 1px solid rgba(170, 200, 255, 0.9); background: rgba(120, 170, 255, 0.16); pointer-events: none; }
     /* 자유 배치 레이어: 아이콘을 옮기면 바탕화면 어디든 놓을 수 있음 */
     .os-free { position: absolute; inset: 34px 0 0 0; z-index: 2; pointer-events: none; }
     .os-free .os-icon { position: absolute; left: 0; top: 0; pointer-events: auto; }
@@ -2677,6 +2679,12 @@
     .os-win.os-active { box-shadow: var(--os-sh-lg); }
     .os-win.os-win-max { left: 6px !important; top: 6px !important; width: calc(100vw - 12px) !important; height: calc(100vh - 128px) !important; max-height: none; }
     .os-win.os-win-min { display: none; }
+    /* 창 크기 조절 손잡이: 데스크톱 폭에서만, 최대화 상태에서는 숨김 */
+    .os-grip { display: none; position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; cursor: nwse-resize; touch-action: none; z-index: 3; }
+    .os-grip::after { content: ""; position: absolute; right: 3px; bottom: 3px; width: 10px; height: 10px;
+      background: linear-gradient(135deg, transparent 0 45%, var(--ink-black) 45% 55%, transparent 55% 70%, var(--ink-black) 70% 80%, transparent 80%); }
+    @media (min-width: 761px) { .os-grip { display: block; } }
+    .os-win.os-win-max .os-grip { display: none; }
 
     .os-win-bar {
       position: relative;
@@ -8016,7 +8024,12 @@
       win.querySelectorAll('[data-wact]').forEach(b => {
         b.addEventListener('click', e => { e.stopPropagation(); osWinAct(win, b.dataset.wact); });
       });
+      const grip = document.createElement('div');
+      grip.className = 'os-grip';
+      grip.setAttribute('aria-hidden', 'true');
+      win.appendChild(grip);
       osMakeDraggable(win);
+      osMakeResizable(win);
       osFocusWin(win);
       return win;
     }
@@ -8094,6 +8107,40 @@
       };
       bar.addEventListener('pointerup', end);
       bar.addEventListener('pointercancel', end);
+    }
+
+    function osMakeResizable(win) {
+      const grip = win.querySelector('.os-grip');
+      if (!grip) return;
+      let rs = null;
+      grip.addEventListener('pointerdown', e => {
+        if (e.button !== 0 || win.classList.contains('os-win-max')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        osFocusWin(win);
+        rs = { sx: e.clientX, sy: e.clientY, w: win.offsetWidth, h: win.offsetHeight };
+        try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      grip.addEventListener('pointermove', e => {
+        if (!rs) return;
+        const host = osParent();
+        const left = parseFloat(win.style.left) || 0;
+        const top = parseFloat(win.style.top) || 0;
+        const maxW = Math.max(280, host.clientWidth - left - 4);
+        const maxH = Math.max(240, host.clientHeight - top - 4);
+        const w = Math.min(maxW, Math.max(280, rs.w + e.clientX - rs.sx));
+        const h = Math.min(maxH, Math.max(240, rs.h + e.clientY - rs.sy));
+        win.style.width = Math.round(w) + 'px';
+        win.style.height = Math.round(h) + 'px';
+        win.dataset.resized = '1';
+      });
+      const end = e => {
+        if (!rs) return;
+        rs = null;
+        try { grip.releasePointerCapture(e.pointerId); } catch (err) {}
+      };
+      grip.addEventListener('pointerup', end);
+      grip.addEventListener('pointercancel', end);
     }
 
     function osSyncDock() {
@@ -8844,23 +8891,13 @@
           updatePages(g);
           persistPhone();
           layer.scrollTo({ left: spot.p * g.W, behavior: 'smooth' });
-        } else {
-          const b = bounds();
-          const c = clamp(Math.round((d.x - PAD_X) / CELL_W), 0, b.cols - 1);
-          const r = clamp(Math.round((d.y - PAD_Y) / CELL_H), 0, b.rows - 1);
-          const others = new Set(icons.filter(x => x !== el).map(x => { const p = cell.get(x); return p ? p.c + ',' + p.r : null; }));
-          const isFree = (cc, rr) => !others.has(cc + ',' + rr);
-          const spot = isFree(c, r) ? { c, r } : nearestFree(c, r, b, isFree);
-          if (spot) cell.set(el, spot);
-          const p = cell.get(el);
-          setDesk(el, p.c, p.r);
-          persistDesk();
         }
       };
 
       icons.forEach(el => {
         el.addEventListener('pointerdown', e => {
           if (e.button !== 0) return;
+          if (!narrow()) return; // 데스크톱 선택·끌기는 아래 desk 핸들러가 담당
           drag = { el, id: e.pointerId, sx: e.clientX, sy: e.clientY, active: false, moved: false };
           if (narrow()) {
             clearTimeout(pressTimer);
@@ -8898,11 +8935,105 @@
         el.addEventListener('pointerup', end);
         el.addEventListener('pointercancel', end);
       });
+      // ----- 데스크톱: 빈 곳을 끌어 범위 선택, 선택된 아이콘은 함께 옮김 -----
+      const selected = new Set();
+      let dsp = null; // 누르고 있는 대상 {kind: 'icon' | 'marquee', pid, sx, sy, moved, ...}
+      const DESK_EXCLUDE = '.os-win, .os-dock, .os-menubar, .os-menu-pop, .os-hint, button, input, select, textarea, a';
+      const modKey = e => e.shiftKey || e.metaKey || e.ctrlKey;
+      const paintSel = () => icons.forEach(el => el.classList.toggle('selected', selected.has(el)));
+      const setSel = list => { selected.clear(); list.forEach(el => selected.add(el)); paintSel(); };
+      const hitsBox = (r, box) => r.left < box.right && r.right > box.left && r.top < box.bottom && r.bottom > box.top;
+
+      // 선택된 아이콘을 손을 뗀 위치 기준으로 칸에 맞춤. 이미 있는 아이콘과 겹치면 가까운 빈 칸으로
+      const groupDrop = d => {
+        const b = bounds();
+        const moving = new Set(d.items.map(i => i.el));
+        const taken = new Set();
+        icons.forEach(x => { if (!moving.has(x)) { const p = cell.get(x); if (p) taken.add(p.c + ',' + p.r); } });
+        const isFree = (c, r) => !taken.has(c + ',' + r);
+        const pri = d.items.find(i => i.el === d.primary);
+        const pc = cell.get(d.primary);
+        const dc = Math.round((pri.ox + d.dx - PAD_X) / CELL_W) - pc.c;
+        const dr = Math.round((pri.oy + d.dy - PAD_Y) / CELL_H) - pc.r;
+        [pri, ...d.items.filter(i => i !== pri)].forEach(i => {
+          const c0 = cell.get(i.el);
+          const want = { c: clamp(c0.c + dc, 0, b.cols - 1), r: clamp(c0.r + dr, 0, b.rows - 1) };
+          const spot = isFree(want.c, want.r) ? want : (nearestFree(want.c, want.r, b, isFree) || c0);
+          taken.add(spot.c + ',' + spot.r);
+          cell.set(i.el, spot);
+          setDesk(i.el, spot.c, spot.r);
+        });
+        persistDesk();
+      };
+
+      desk.addEventListener('pointerdown', e => {
+        if (narrow() || e.button !== 0) return;
+        const ic = e.target.closest ? e.target.closest('.os-icon') : null;
+        const mod = modKey(e);
+        if (ic && icons.includes(ic)) {
+          if (mod) { if (selected.has(ic)) selected.delete(ic); else selected.add(ic); paintSel(); }
+          else if (!selected.has(ic)) setSel([ic]);
+          if (!selected.has(ic)) { dsp = null; return; }
+          const items = [...selected].map(el => ({ el, ox: el.offsetLeft, oy: el.offsetTop }));
+          dsp = { kind: 'icon', pid: e.pointerId, sx: e.clientX, sy: e.clientY, moved: false, primary: ic, items, dx: 0, dy: 0, mod };
+          return;
+        }
+        if (e.target.closest && e.target.closest(DESK_EXCLUDE)) { dsp = null; return; }
+        dsp = { kind: 'marquee', pid: e.pointerId, sx: e.clientX, sy: e.clientY, moved: false, base: mod ? [...selected] : [], mq: null };
+        if (!mod) setSel([]);
+      });
+      desk.addEventListener('pointermove', e => {
+        const d = dsp;
+        if (!d || e.pointerId !== d.pid) return;
+        if (!d.moved) {
+          if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 5) return;
+          d.moved = true;
+          try { desk.setPointerCapture(e.pointerId); } catch (err) {}
+          if (d.kind === 'icon') d.items.forEach(i => i.el.classList.add('dragging'));
+        }
+        if (d.kind === 'icon') {
+          // 묶음 전체가 바탕화면 밖으로 나가지 않도록 이동량을 제한
+          const lw = layer.clientWidth, lh = layer.clientHeight;
+          const minX = -Math.min(...d.items.map(i => i.ox));
+          const maxX = lw - Math.max(...d.items.map(i => i.ox + i.el.offsetWidth));
+          const minY = -Math.min(...d.items.map(i => i.oy));
+          const maxY = lh - Math.max(...d.items.map(i => i.oy + i.el.offsetHeight));
+          d.dx = clamp(e.clientX - d.sx, minX, Math.max(minX, maxX));
+          d.dy = clamp(e.clientY - d.sy, minY, Math.max(minY, maxY));
+          d.items.forEach(i => { i.el.style.left = (i.ox + d.dx) + 'px'; i.el.style.top = (i.oy + d.dy) + 'px'; });
+        } else {
+          const box = { left: Math.min(d.sx, e.clientX), right: Math.max(d.sx, e.clientX), top: Math.min(d.sy, e.clientY), bottom: Math.max(d.sy, e.clientY) };
+          if (!d.mq) { d.mq = document.createElement('div'); d.mq.className = 'os-marquee'; layer.appendChild(d.mq); }
+          const lr = layer.getBoundingClientRect();
+          d.mq.style.left = (box.left - lr.left) + 'px';
+          d.mq.style.top = (box.top - lr.top) + 'px';
+          d.mq.style.width = (box.right - box.left) + 'px';
+          d.mq.style.height = (box.bottom - box.top) + 'px';
+          setSel([...d.base, ...icons.filter(el => hitsBox(el.getBoundingClientRect(), box))]);
+        }
+      });
+      const deskEnd = e => {
+        const d = dsp;
+        if (!d || e.pointerId !== d.pid) return;
+        dsp = null;
+        if (d.kind === 'icon') {
+          d.items.forEach(i => i.el.classList.remove('dragging'));
+          if (d.moved) groupDrop(d);
+          else if (!d.mod && selected.size > 1) setSel([d.primary]);
+        } else if (d.mq) {
+          d.mq.remove();
+        }
+        if (d.moved) lastDragEnd = Date.now();
+      };
+      desk.addEventListener('pointerup', deskEnd);
+      desk.addEventListener('pointercancel', deskEnd);
+
       // 길게 누른 뒤 끌 때는 페이지가 같이 스크롤되지 않도록 막음
       layer.addEventListener('touchmove', e => { if (drag && drag.active) e.preventDefault(); }, { passive: false });
       // 드래그로 끝난 클릭은 앱을 열지 않음
       desk.addEventListener('click', e => {
-        if (Date.now() - lastDragEnd < 350) { e.stopPropagation(); e.preventDefault(); }
+        const onIcon = e.target.closest && e.target.closest('.os-icon');
+        if (Date.now() - lastDragEnd < 350 || (onIcon && modKey(e))) { e.stopPropagation(); e.preventDefault(); }
       }, true);
       window.addEventListener('resize', refresh);
       const mq = window.matchMedia('(max-width: 620px)');
@@ -8977,8 +9108,14 @@
         if (win.classList.contains('os-win-max')) return;
         const spec = OS_APP[app];
         if (!spec) return;
-        const w = Math.max(280, Math.min(spec.w, dw - gutter - 16));
-        const h = Math.max(240, Math.min(spec.h, dh - (mobile ? 150 : 132)));
+        let w, h;
+        if (win.dataset.resized) {
+          w = Math.min(win.offsetWidth, Math.max(280, dw - 8));
+          h = Math.min(win.offsetHeight, Math.max(240, dh - 8));
+        } else {
+          w = Math.max(280, Math.min(spec.w, dw - gutter - 16));
+          h = Math.max(240, Math.min(spec.h, dh - (mobile ? 150 : 132)));
+        }
         win.style.width = w + 'px';
         win.style.height = h + 'px';
         let left = parseFloat(win.style.left) || 4;
