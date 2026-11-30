@@ -3108,8 +3108,9 @@
       .os-strip { position: absolute; top: 0; left: 0; height: 1px; width: 0; pointer-events: none; }
       .os-pagemark { position: absolute; top: 0; width: 1px; height: 1px; scroll-snap-align: start; }
       .os-dock {
-        left: 8px; right: 8px; transform: none;
+        left: 8px; right: 8px; transform: translateY(0);
         bottom: calc(10px + env(safe-area-inset-bottom));
+        transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1), opacity 0.4s ease;
         justify-content: space-around;
         padding: 5px 8px;
         background: var(--bg-pure);
@@ -3118,6 +3119,12 @@
       }
       .os-dockbtn { width: 46px; height: 46px; font-size: 16px; }
       .os-hint { display: none; }
+      /* 창을 전체화면(최대화)하면 독이 아래로 스르륵 내려가 사라짐 */
+      .desk-os:has(.os-win.os-win-max) .os-dock {
+        transform: translateY(calc(100% + 28px));
+        opacity: 0;
+        pointer-events: none;
+      }
       .os-hint { display: none; }
       .os-win { max-height: calc(100vh - 140px); }
       .os-quiz-split { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
@@ -8751,6 +8758,15 @@
         layer.scrollLeft = 0;
       };
 
+      // 끌면서 오른쪽 끝에 닿으면 빈 페이지를 하나 더 만듦
+      const extendPage = g => {
+        const n = strip.querySelectorAll('.os-pagemark').length;
+        const m = document.createElement('span');
+        m.className = 'os-pagemark';
+        m.style.left = (n * g.W) + 'px';
+        strip.appendChild(m);
+        strip.style.width = ((n + 1) * g.W) + 'px';
+      };
       const refresh = () => {
         if (narrow()) placePhone();
         else { clearPhone(); placeDesk(); }
@@ -8762,34 +8778,47 @@
       const beginDrag = (el, pid) => {
         const d = drag;
         const r = el.getBoundingClientRect(), lr = layer.getBoundingClientRect();
-        d.ox = r.left - lr.left + layer.scrollLeft;
-        d.oy = r.top - lr.top;
-        d.x = d.ox; d.y = d.oy;
+        d.gx = d.sx - r.left;   // 손가락이 아이콘 안에서 잡은 위치
+        d.gy = d.sy - r.top;
+        d.x = r.left - lr.left + layer.scrollLeft;
+        d.y = r.top - lr.top;
         d.active = true;
-        try { el.setPointerCapture(pid); } catch (e) { /* 캡처 불가 시 무시 */ }
+        if (narrow()) layer.style.scrollSnapType = 'none'; // 끌면서 넘길 때 스냅이 되돌리지 않게
+        try { el.setPointerCapture(pid); } catch (err) { /* 캡처 불가 시 무시 */ }
         el.classList.add('dragging');
+      };
+      // 가장자리에 머무는 동안 화면을 계속 넘기고, 아이콘도 손가락 아래에서 같이 움직임
+      const startEdge = (el, dir) => {
+        edgeDir = dir;
+        edgeTimer = setInterval(() => {
+          const d = drag;
+          if (!d || !d.active) { stopEdge(); return; }
+          if (dir > 0 && layer.scrollLeft + layer.clientWidth >= parseFloat(strip.style.width || '0') - 2) extendPage(phoneGeom());
+          const before = layer.scrollLeft;
+          layer.scrollLeft = before + dir * 12;
+          const delta = layer.scrollLeft - before;
+          if (delta !== 0) {
+            d.x = clamp(d.x + delta, 0, Math.max(0, layer.scrollWidth - el.offsetWidth));
+            el.style.left = d.x + 'px';
+          }
+        }, 30);
       };
       const moveDrag = (el, e) => {
         const d = drag;
-        const dx = e.clientX - d.sx, dy = e.clientY - d.sy;
+        const lr = layer.getBoundingClientRect();
         const W = narrow() ? Math.max(layer.scrollWidth, layer.clientWidth) : layer.clientWidth;
-        d.x = clamp(d.ox + dx, 0, Math.max(0, W - el.offsetWidth));
-        d.y = clamp(d.oy + dy, 0, Math.max(0, layer.clientHeight - el.offsetHeight));
+        d.x = clamp(e.clientX - lr.left + layer.scrollLeft - d.gx, 0, Math.max(0, W - el.offsetWidth));
+        d.y = clamp(e.clientY - lr.top - d.gy, 0, Math.max(0, layer.clientHeight - el.offsetHeight));
         el.style.left = d.x + 'px';
         el.style.top = d.y + 'px';
         d.moved = true;
         if (narrow()) {
           // 가장자리에 끌면 페이지가 넘어감
-          const rx = e.clientX - layer.getBoundingClientRect().left;
+          const rx = e.clientX - lr.left;
           const dir = rx < 36 ? -1 : (rx > layer.clientWidth - 36 ? 1 : 0);
           if (dir !== edgeDir) {
             stopEdge();
-            edgeDir = dir;
-            if (dir) edgeTimer = setInterval(() => {
-              layer.scrollLeft += dir * 10;
-              d.x = clamp(d.x + dir * 10, 0, Math.max(0, layer.scrollWidth - el.offsetWidth));
-              el.style.left = d.x + 'px';
-            }, 30);
+            if (dir) startEdge(el, dir);
           }
         }
       };
@@ -8814,6 +8843,7 @@
           placePhoneEl(el, spot, g);
           updatePages(g);
           persistPhone();
+          layer.scrollTo({ left: spot.p * g.W, behavior: 'smooth' });
         } else {
           const b = bounds();
           const c = clamp(Math.round((d.x - PAD_X) / CELL_W), 0, b.cols - 1);
@@ -8857,6 +8887,7 @@
           clearTimeout(pressTimer);
           if (!drag || drag.el !== el) return;
           stopEdge();
+          if (narrow()) layer.style.scrollSnapType = '';
           if (drag.active) {
             if (drag.moved) drop(el, drag);
             el.classList.remove('dragging');
