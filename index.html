@@ -3091,34 +3091,32 @@
       .os-dock { bottom: 8px; gap: 4px; padding: 5px 6px; }
       .os-dockbtn { width: 34px; height: 34px; font-size: 13px; }
       .os-dockbtn.os-desk-hide { display: none; }
-      /* 아이폰 홈 화면처럼: 4열 앱 아이콘, 흰 라벨, 하단 유리 독 */
-      .os-icons {
-        top: 52px; left: 0; right: 0;
-        bottom: calc(96px + env(safe-area-inset-bottom));
-        max-height: none;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 20px 4px;
-        padding: 14px 12px 8px;
-        align-content: start;
+      /* 모바일: 데스크톱과 같은 각진 아이콘·독, 좌우로 넘기는 바탕화면 페이지 */
+      .os-icons { display: none; }
+      .os-free {
+        inset: 34px 0 96px 0;
+        overflow-x: auto; overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        pointer-events: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
       }
-      .os-icon { width: 100%; gap: 6px; padding: 0; background: transparent; border: 0; }
-      .os-folder { width: 60px; height: 60px; border-radius: 15px; overflow: hidden; }
-      .os-folder::before { display: none; }
-      .os-glyph { font-size: 22px; }
-      .os-icon-sub { display: none; }
-      .os-icon-name {
-        background: transparent; border: 0; padding: 0; color: #FFFFFF;
-        font-size: 11px; font-weight: 600; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
-      }
+      .os-free::-webkit-scrollbar { display: none; }
+      .os-free .os-icon { touch-action: pan-x pan-y; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+      .os-free .os-icon.dragging { z-index: 6; }
+      .os-strip { position: absolute; top: 0; left: 0; height: 1px; width: 0; pointer-events: none; }
+      .os-pagemark { position: absolute; top: 0; width: 1px; height: 1px; scroll-snap-align: start; }
       .os-dock {
-        left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
-        transform: none; justify-content: space-around;
-        padding: 8px 12px; border-radius: 26px;
-        background: rgba(255, 255, 255, 0.28);
-        -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.35);
+        left: 8px; right: 8px; transform: none;
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        justify-content: space-around;
+        padding: 5px 8px;
+        background: var(--bg-pure);
+        border: 1.5px solid var(--ink-black);
+        box-shadow: var(--os-sh-md);
       }
-      .os-dockbtn { width: 54px; height: 54px; border-radius: 14px; font-size: 20px; }
+      .os-dockbtn { width: 46px; height: 46px; font-size: 16px; }
       .os-hint { display: none; }
       .os-hint { display: none; }
       .os-win { max-height: calc(100vh - 140px); }
@@ -8584,7 +8582,9 @@
       osOpenApp(a);
     }
 
-    /* ---------- 데스크톱 아이콘 배치: 칸 단위로 맞추어 겹치지 않게 하고, 위치를 저장 ---------- */
+    /* ---------- 바탕화면 아이콘 배치 ----------
+       데스크톱: 칸(104×112) 단위로 겹치지 않게 배치, 칸 번호를 저장
+       모바일: 가로로 넘기는 페이지(4열), 길게 누르면 옮김, 페이지·위치를 저장 ---------- */
     (function osIconDrag() {
       const box = document.getElementById('osIcons');
       const desk = document.getElementById('deskOS');
@@ -8595,27 +8595,28 @@
         layer.className = 'os-free';
         desk.appendChild(layer);
       }
-      const KEY = 'os-icon-cells-v3';   // {아이콘 이름: {c, r}} 칸 번호로 저장 (창 크기가 바뀌어도 겹치지 않음)
-      const PAD_X = 16, PAD_Y = 16;     // 바탕화면 왼쪽·위 여백
-      const CELL_W = 104, CELL_H = 112; // 칸 크기
-      const DEFAULT_ROWS = 5;           // 기본 배치: 세로 5칸씩 왼쪽부터 채움
+      let strip = layer.querySelector('.os-strip');
+      if (!strip) {
+        strip = document.createElement('div');
+        strip.className = 'os-strip';
+        layer.appendChild(strip);
+      }
+      const KEY_DESK = 'os-icon-cells-v3';  // 데스크톱: {이름: {c, r}}
+      const KEY_PHONE = 'os-icon-phone-v1'; // 모바일: {이름: {p, c, r}}  (p = 페이지 번호)
+      const PAD_X = 16, PAD_Y = 16, CELL_W = 104, CELL_H = 112, DEFAULT_ROWS = 5;
+      const PH_COLS = 4, PH_CELL_H = 98, PH_PAD = 12;
       const narrow = () => window.matchMedia('(max-width: 620px)').matches;
-      let saved = {};
-      try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+      const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+      const load = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } };
+      const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장 불가 환경은 무시 */ } };
+      let saved = load(KEY_DESK);
+      let phone = load(KEY_PHONE);
       const keyOf = el => (el.querySelector('.os-icon-name')?.textContent || el.dataset.app || '').trim();
       const icons = [...box.querySelectorAll('.os-icon')];
-      const cell = new Map(); // 아이콘 -> {c, r}
+      const cell = new Map();  // 데스크톱 칸 {c, r}
+      const pcell = new Map(); // 모바일 위치 {p, c, r}
 
-      // 바탕화면 안에 들어가는 칸 수 (화면이 숨겨져 있으면 제한하지 않음)
-      const bounds = () => {
-        const W = layer.clientWidth, H = layer.clientHeight;
-        if (!W || !H) return { cols: 99, rows: 99 };
-        return {
-          cols: Math.max(1, Math.floor((W - PAD_X - 92) / CELL_W) + 1),
-          rows: Math.max(1, Math.floor((H - PAD_Y - 100) / CELL_H) + 1)
-        };
-      };
-      // 아이콘을 자유 배치 레이어로 옮기고, 격자에는 같은 크기의 빈 칸을 남김 (모바일 격자 복귀용)
+      // 아이콘을 자유 배치 레이어로 옮기고, 원래 격자에는 빈 칸을 남김
       const detach = el => {
         if (el.parentElement === layer) return;
         const slot = document.createElement('span');
@@ -8626,12 +8627,14 @@
         el._slot = slot;
         layer.appendChild(el);
       };
-      const placeEl = (el, c, r) => {
-        detach(el);
-        el.style.left = (PAD_X + c * CELL_W) + 'px';
-        el.style.top = (PAD_Y + r * CELL_H) + 'px';
+      const bounds = () => {
+        const W = layer.clientWidth, H = layer.clientHeight;
+        if (!W || !H) return { cols: 99, rows: 99 };
+        return {
+          cols: Math.max(1, Math.floor((W - PAD_X - 92) / CELL_W) + 1),
+          rows: Math.max(1, Math.floor((H - PAD_Y - 100) / CELL_H) + 1)
+        };
       };
-      // 가장 가까운 빈 칸 찾기
       const nearestFree = (c, r, b, isFree) => {
         for (let d = 0; d <= b.cols + b.rows; d++) {
           for (let dc = -d; dc <= d; dc++) {
@@ -8644,9 +8647,15 @@
         }
         return null;
       };
-      // 저장된 칸은 그대로, 없는 아이콘은 기본 배치(세로 5칸씩 왼쪽부터)로 채움
-      const placeAll = () => {
-        if (narrow()) return;
+
+      // ----- 데스크톱 -----
+      const setDesk = (el, c, r) => {
+        detach(el);
+        el.style.width = '';
+        el.style.left = (PAD_X + c * CELL_W) + 'px';
+        el.style.top = (PAD_Y + r * CELL_H) + 'px';
+      };
+      const placeDesk = () => {
         const b = bounds();
         const taken = new Map();
         const isFree = (c, r) => !taken.has(c + ',' + r);
@@ -8655,77 +8664,202 @@
         icons.forEach(el => {
           const s = saved[keyOf(el)];
           if (!s || !Number.isInteger(s.c) || !Number.isInteger(s.r)) { pending.push(el); return; }
-          const c = Math.min(b.cols - 1, Math.max(0, s.c));
-          const r = Math.min(b.rows - 1, Math.max(0, s.r));
+          const c = clamp(s.c, 0, b.cols - 1), r = clamp(s.r, 0, b.rows - 1);
           const spot = isFree(c, r) ? { c, r } : nearestFree(c, r, b, isFree);
           if (spot) put(el, spot.c, spot.r); else pending.push(el);
         });
         const rowsDefault = Math.min(DEFAULT_ROWS, b.rows);
         pending.forEach(el => {
           let spot = null;
-          for (let c = 0; !spot; c++)
-            for (let r = 0; r < rowsDefault && !spot; r++)
-              if (isFree(c, r)) spot = { c, r };
+          for (let c = 0; !spot; c++) for (let r = 0; r < rowsDefault && !spot; r++) if (isFree(c, r)) spot = { c, r };
           put(el, spot.c, spot.r);
         });
-        icons.forEach(el => { const p = cell.get(el); placeEl(el, p.c, p.r); });
+        icons.forEach(el => { const p = cell.get(el); setDesk(el, p.c, p.r); });
       };
-      const persist = () => {
+      const persistDesk = () => {
         const out = {};
         icons.forEach(el => { const p = cell.get(el); if (p) out[keyOf(el)] = { c: p.c, r: p.r }; });
         saved = out;
-        try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (err) { /* 저장 불가 환경은 무시 */ }
+        save(KEY_DESK, out);
       };
-      // 좁은 화면: 격자 배치로 되돌림
-      const toGrid = () => {
-        icons.forEach(el => {
-          if (el._slot && el._slot.parentNode) el._slot.replaceWith(el);
-          el.style.left = '';
-          el.style.top = '';
-        });
-      };
-      const refresh = () => { if (narrow()) toGrid(); else placeAll(); };
 
-      let drag = null, lastDragEnd = 0;
+      // ----- 모바일: 페이지(가로 스크롤), 페이지당 4열 -----
+      const phoneGeom = () => {
+        const W = layer.clientWidth || window.innerWidth;
+        const H = layer.clientHeight || (window.innerHeight - 130);
+        return { W, cellW: Math.floor(W / PH_COLS), rows: Math.max(1, Math.floor((H - PH_PAD) / PH_CELL_H)) };
+      };
+      const phoneIdx = (q, g) => q.p * PH_COLS * g.rows + q.r * PH_COLS + q.c;
+      const phoneFromIdx = (i, g) => {
+        const per = PH_COLS * g.rows;
+        const rem = i % per;
+        return { p: Math.floor(i / per), r: Math.floor(rem / PH_COLS), c: rem % PH_COLS };
+      };
+      const placePhoneEl = (el, q, g) => {
+        detach(el);
+        el.style.width = g.cellW + 'px';
+        el.style.left = (q.p * g.W + q.c * g.cellW) + 'px';
+        el.style.top = (PH_PAD + q.r * PH_CELL_H) + 'px';
+      };
+      // 페이지 수: 아이콘이 있는 마지막 페이지 + 빈 페이지 1개
+      const updatePages = g => {
+        let maxP = 0;
+        pcell.forEach(q => { if (q.p > maxP) maxP = q.p; });
+        const pages = maxP + 2;
+        const marks = [];
+        for (let p = 0; p < pages; p++) {
+          const m = document.createElement('span');
+          m.className = 'os-pagemark';
+          m.style.left = (p * g.W) + 'px';
+          marks.push(m);
+        }
+        strip.replaceChildren(...marks);
+        strip.style.width = (pages * g.W) + 'px';
+      };
+      const placePhone = () => {
+        const g = phoneGeom();
+        const key = q => q.p + ',' + q.c + ',' + q.r;
+        const taken = new Set();
+        const pending = [];
+        pcell.clear();
+        icons.forEach(el => {
+          const s = phone[keyOf(el)];
+          const ok = s && Number.isInteger(s.p) && Number.isInteger(s.c) && Number.isInteger(s.r)
+            && s.p >= 0 && s.c >= 0 && s.c < PH_COLS && s.r >= 0 && s.r < g.rows && !taken.has(key(s));
+          if (ok) { taken.add(key(s)); pcell.set(el, { p: s.p, c: s.c, r: s.r }); }
+          else pending.push(el);
+        });
+        let i = 0;
+        pending.forEach(el => {
+          let q;
+          do { q = phoneFromIdx(i++, g); } while (taken.has(key(q)));
+          taken.add(key(q));
+          pcell.set(el, q);
+        });
+        icons.forEach(el => placePhoneEl(el, pcell.get(el), g));
+        updatePages(g);
+      };
+      const persistPhone = () => {
+        const out = {};
+        icons.forEach(el => { const q = pcell.get(el); if (q) out[keyOf(el)] = { p: q.p, c: q.c, r: q.r }; });
+        phone = out;
+        save(KEY_PHONE, out);
+      };
+      const clearPhone = () => {
+        strip.replaceChildren();
+        strip.style.width = '0px';
+        layer.scrollLeft = 0;
+      };
+
+      const refresh = () => {
+        if (narrow()) placePhone();
+        else { clearPhone(); placeDesk(); }
+      };
+
+      // ----- 드래그 (데스크톱: 바로 끌기 / 모바일: 길게 누른 뒤 끌기) -----
+      let drag = null, lastDragEnd = 0, pressTimer = null, edgeTimer = null, edgeDir = 0;
+      const stopEdge = () => { clearInterval(edgeTimer); edgeTimer = null; edgeDir = 0; };
+      const beginDrag = (el, pid) => {
+        const d = drag;
+        const r = el.getBoundingClientRect(), lr = layer.getBoundingClientRect();
+        d.ox = r.left - lr.left + layer.scrollLeft;
+        d.oy = r.top - lr.top;
+        d.x = d.ox; d.y = d.oy;
+        d.active = true;
+        try { el.setPointerCapture(pid); } catch (e) { /* 캡처 불가 시 무시 */ }
+        el.classList.add('dragging');
+      };
+      const moveDrag = (el, e) => {
+        const d = drag;
+        const dx = e.clientX - d.sx, dy = e.clientY - d.sy;
+        const W = narrow() ? Math.max(layer.scrollWidth, layer.clientWidth) : layer.clientWidth;
+        d.x = clamp(d.ox + dx, 0, Math.max(0, W - el.offsetWidth));
+        d.y = clamp(d.oy + dy, 0, Math.max(0, layer.clientHeight - el.offsetHeight));
+        el.style.left = d.x + 'px';
+        el.style.top = d.y + 'px';
+        d.moved = true;
+        if (narrow()) {
+          // 가장자리에 끌면 페이지가 넘어감
+          const rx = e.clientX - layer.getBoundingClientRect().left;
+          const dir = rx < 36 ? -1 : (rx > layer.clientWidth - 36 ? 1 : 0);
+          if (dir !== edgeDir) {
+            stopEdge();
+            edgeDir = dir;
+            if (dir) edgeTimer = setInterval(() => {
+              layer.scrollLeft += dir * 10;
+              d.x = clamp(d.x + dir * 10, 0, Math.max(0, layer.scrollWidth - el.offsetWidth));
+              el.style.left = d.x + 'px';
+            }, 30);
+          }
+        }
+      };
+      const drop = (el, d) => {
+        if (narrow()) {
+          const g = phoneGeom();
+          const cx = d.x + el.offsetWidth / 2;
+          const p = Math.max(0, Math.floor(cx / g.W));
+          const c = clamp(Math.floor((cx - p * g.W) / g.cellW), 0, PH_COLS - 1);
+          const r = clamp(Math.round((d.y - PH_PAD) / PH_CELL_H), 0, g.rows - 1);
+          const others = new Set(icons.filter(x => x !== el).map(x => { const q = pcell.get(x); return q ? q.p + ',' + q.c + ',' + q.r : null; }));
+          const base = phoneIdx({ p, c, r }, g);
+          let spot = null;
+          for (let k = 0; !spot; k++) {
+            for (const i of (k === 0 ? [base] : [base + k, base - k])) {
+              if (spot || i < 0) continue;
+              const q = phoneFromIdx(i, g);
+              if (!others.has(q.p + ',' + q.c + ',' + q.r)) spot = q;
+            }
+          }
+          pcell.set(el, spot);
+          placePhoneEl(el, spot, g);
+          updatePages(g);
+          persistPhone();
+        } else {
+          const b = bounds();
+          const c = clamp(Math.round((d.x - PAD_X) / CELL_W), 0, b.cols - 1);
+          const r = clamp(Math.round((d.y - PAD_Y) / CELL_H), 0, b.rows - 1);
+          const others = new Set(icons.filter(x => x !== el).map(x => { const p = cell.get(x); return p ? p.c + ',' + p.r : null; }));
+          const isFree = (cc, rr) => !others.has(cc + ',' + rr);
+          const spot = isFree(c, r) ? { c, r } : nearestFree(c, r, b, isFree);
+          if (spot) cell.set(el, spot);
+          const p = cell.get(el);
+          setDesk(el, p.c, p.r);
+          persistDesk();
+        }
+      };
+
       icons.forEach(el => {
         el.addEventListener('pointerdown', e => {
-          if (e.button !== 0 || narrow()) return;
-          drag = { el, id: e.pointerId, sx: e.clientX, sy: e.clientY, moved: false };
+          if (e.button !== 0) return;
+          drag = { el, id: e.pointerId, sx: e.clientX, sy: e.clientY, active: false, moved: false };
+          if (narrow()) {
+            clearTimeout(pressTimer);
+            pressTimer = setTimeout(() => {
+              if (drag && drag.el === el && !drag.active) beginDrag(el, e.pointerId);
+            }, 260);
+          }
         });
         el.addEventListener('pointermove', e => {
           if (!drag || drag.el !== el || drag.id !== e.pointerId) return;
-          const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
-          if (!drag.moved) {
-            if (Math.hypot(dx, dy) < 5) return;
-            drag.moved = true;
-            drag.ox = parseFloat(el.style.left) || 0;
-            drag.oy = parseFloat(el.style.top) || 0;
-            el.setPointerCapture(e.pointerId);
-            el.classList.add('dragging');
+          if (!drag.active) {
+            const dist = Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy);
+            if (narrow()) {
+              // 길게 누르기 전에 움직이면 일반 스크롤(페이지 넘기기)
+              if (dist > 8) { clearTimeout(pressTimer); drag = null; }
+              return;
+            }
+            if (dist < 5) return;
+            beginDrag(el, e.pointerId);
           }
-          const maxX = Math.max(0, layer.clientWidth - el.offsetWidth);
-          const maxY = Math.max(0, layer.clientHeight - el.offsetHeight);
-          drag.x = Math.min(maxX, Math.max(0, drag.ox + dx));
-          drag.y = Math.min(maxY, Math.max(0, drag.oy + dy));
-          el.style.left = drag.x + 'px';
-          el.style.top = drag.y + 'px';
+          moveDrag(el, e);
         });
         const end = () => {
+          clearTimeout(pressTimer);
           if (!drag || drag.el !== el) return;
-          if (drag.moved) {
-            // 놓은 위치를 가장 가까운 칸으로 맞추고, 다른 아이콘이 있으면 빈 칸으로 옮김
-            const b = bounds();
-            let c = Math.round((drag.x - PAD_X) / CELL_W), r = Math.round((drag.y - PAD_Y) / CELL_H);
-            c = Math.min(b.cols - 1, Math.max(0, c));
-            r = Math.min(b.rows - 1, Math.max(0, r));
-            const others = new Set(icons.filter(x => x !== el).map(x => { const p = cell.get(x); return p ? p.c + ',' + p.r : null; }));
-            const isFree = (cc, rr) => !others.has(cc + ',' + rr);
-            const spot = isFree(c, r) ? { c, r } : nearestFree(c, r, b, isFree);
-            if (spot) cell.set(el, spot);
-            const p = cell.get(el);
-            placeEl(el, p.c, p.r);
+          stopEdge();
+          if (drag.active) {
+            if (drag.moved) drop(el, drag);
             el.classList.remove('dragging');
-            persist();
             lastDragEnd = Date.now();
           }
           drag = null;
@@ -8733,6 +8867,8 @@
         el.addEventListener('pointerup', end);
         el.addEventListener('pointercancel', end);
       });
+      // 길게 누른 뒤 끌 때는 페이지가 같이 스크롤되지 않도록 막음
+      layer.addEventListener('touchmove', e => { if (drag && drag.active) e.preventDefault(); }, { passive: false });
       // 드래그로 끝난 클릭은 앱을 열지 않음
       desk.addEventListener('click', e => {
         if (Date.now() - lastDragEnd < 350) { e.stopPropagation(); e.preventDefault(); }
