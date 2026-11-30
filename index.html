@@ -3091,6 +3091,35 @@
       .os-dock { bottom: 8px; gap: 4px; padding: 5px 6px; }
       .os-dockbtn { width: 34px; height: 34px; font-size: 13px; }
       .os-dockbtn.os-desk-hide { display: none; }
+      /* 아이폰 홈 화면처럼: 4열 앱 아이콘, 흰 라벨, 하단 유리 독 */
+      .os-icons {
+        top: 52px; left: 0; right: 0;
+        bottom: calc(96px + env(safe-area-inset-bottom));
+        max-height: none;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px 4px;
+        padding: 14px 12px 8px;
+        align-content: start;
+      }
+      .os-icon { width: 100%; gap: 6px; padding: 0; background: transparent; border: 0; }
+      .os-folder { width: 60px; height: 60px; border-radius: 15px; overflow: hidden; }
+      .os-folder::before { display: none; }
+      .os-glyph { font-size: 22px; }
+      .os-icon-sub { display: none; }
+      .os-icon-name {
+        background: transparent; border: 0; padding: 0; color: #FFFFFF;
+        font-size: 11px; font-weight: 600; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+      }
+      .os-dock {
+        left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
+        transform: none; justify-content: space-around;
+        padding: 8px 12px; border-radius: 26px;
+        background: rgba(255, 255, 255, 0.28);
+        -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+      }
+      .os-dockbtn { width: 54px; height: 54px; border-radius: 14px; font-size: 20px; }
+      .os-hint { display: none; }
       .os-hint { display: none; }
       .os-win { max-height: calc(100vh - 140px); }
       .os-quiz-split { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
@@ -8555,7 +8584,7 @@
       osOpenApp(a);
     }
 
-    /* ---------- 데스크톱 아이콘 드래그 (바탕화면 어디든, 위치 저장) ---------- */
+    /* ---------- 데스크톱 아이콘 배치: 칸 단위로 맞추어 겹치지 않게 하고, 위치를 저장 ---------- */
     (function osIconDrag() {
       const box = document.getElementById('osIcons');
       const desk = document.getElementById('deskOS');
@@ -8566,12 +8595,28 @@
         layer.className = 'os-free';
         desk.appendChild(layer);
       }
-      const KEY = 'os-icon-pos-v2';
+      const KEY = 'os-icon-cells-v3';   // {아이콘 이름: {c, r}} 칸 번호로 저장 (창 크기가 바뀌어도 겹치지 않음)
+      const PAD_X = 16, PAD_Y = 16;     // 바탕화면 왼쪽·위 여백
+      const CELL_W = 104, CELL_H = 112; // 칸 크기
+      const DEFAULT_ROWS = 5;           // 기본 배치: 세로 5칸씩 왼쪽부터 채움
+      const narrow = () => window.matchMedia('(max-width: 620px)').matches;
       let saved = {};
       try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
       const keyOf = el => (el.querySelector('.os-icon-name')?.textContent || el.dataset.app || '').trim();
-      // 아이콘을 자유 배치 레이어로 옮기고, 격자에는 같은 크기의 빈 칸을 남겨 다른 아이콘이 밀리지 않게 함
-      const detach = (el, left, top) => {
+      const icons = [...box.querySelectorAll('.os-icon')];
+      const cell = new Map(); // 아이콘 -> {c, r}
+
+      // 바탕화면 안에 들어가는 칸 수 (화면이 숨겨져 있으면 제한하지 않음)
+      const bounds = () => {
+        const W = layer.clientWidth, H = layer.clientHeight;
+        if (!W || !H) return { cols: 99, rows: 99 };
+        return {
+          cols: Math.max(1, Math.floor((W - PAD_X - 92) / CELL_W) + 1),
+          rows: Math.max(1, Math.floor((H - PAD_Y - 100) / CELL_H) + 1)
+        };
+      };
+      // 아이콘을 자유 배치 레이어로 옮기고, 격자에는 같은 크기의 빈 칸을 남김 (모바일 격자 복귀용)
+      const detach = el => {
         if (el.parentElement === layer) return;
         const slot = document.createElement('span');
         slot.className = 'os-slot';
@@ -8580,29 +8625,67 @@
         el.parentNode.insertBefore(slot, el);
         el._slot = slot;
         layer.appendChild(el);
-        el.style.left = left + 'px';
-        el.style.top = top + 'px';
       };
-      const icons = [...box.querySelectorAll('.os-icon')];
-      // 좁은 화면(모바일)은 격자 배치를 그대로 쓰고, 데스크톱에서 저장한 좌표는 적용하지 않음
-      const narrow = () => window.matchMedia('(max-width: 620px)').matches;
-      const applySaved = () => {
+      const placeEl = (el, c, r) => {
+        detach(el);
+        el.style.left = (PAD_X + c * CELL_W) + 'px';
+        el.style.top = (PAD_Y + r * CELL_H) + 'px';
+      };
+      // 가장 가까운 빈 칸 찾기
+      const nearestFree = (c, r, b, isFree) => {
+        for (let d = 0; d <= b.cols + b.rows; d++) {
+          for (let dc = -d; dc <= d; dc++) {
+            for (let dr = -d; dr <= d; dr++) {
+              if (Math.max(Math.abs(dc), Math.abs(dr)) !== d) continue;
+              const cc = c + dc, rr = r + dr;
+              if (cc >= 0 && rr >= 0 && cc < b.cols && rr < b.rows && isFree(cc, rr)) return { c: cc, r: rr };
+            }
+          }
+        }
+        return null;
+      };
+      // 저장된 칸은 그대로, 없는 아이콘은 기본 배치(세로 5칸씩 왼쪽부터)로 채움
+      const placeAll = () => {
+        if (narrow()) return;
+        const b = bounds();
+        const taken = new Map();
+        const isFree = (c, r) => !taken.has(c + ',' + r);
+        const put = (el, c, r) => { taken.set(c + ',' + r, el); cell.set(el, { c, r }); };
+        const pending = [];
         icons.forEach(el => {
-          const p = saved[keyOf(el)];
-          if (!p || narrow()) return;
-          const maxX = Math.max(0, layer.clientWidth - el.offsetWidth);
-          const maxY = Math.max(0, layer.clientHeight - el.offsetHeight);
-          detach(el, Math.min(maxX, Math.max(0, p.x)), Math.min(maxY, Math.max(0, p.y)));
+          const s = saved[keyOf(el)];
+          if (!s || !Number.isInteger(s.c) || !Number.isInteger(s.r)) { pending.push(el); return; }
+          const c = Math.min(b.cols - 1, Math.max(0, s.c));
+          const r = Math.min(b.rows - 1, Math.max(0, s.r));
+          const spot = isFree(c, r) ? { c, r } : nearestFree(c, r, b, isFree);
+          if (spot) put(el, spot.c, spot.r); else pending.push(el);
         });
+        const rowsDefault = Math.min(DEFAULT_ROWS, b.rows);
+        pending.forEach(el => {
+          let spot = null;
+          for (let c = 0; !spot; c++)
+            for (let r = 0; r < rowsDefault && !spot; r++)
+              if (isFree(c, r)) spot = { c, r };
+          put(el, spot.c, spot.r);
+        });
+        icons.forEach(el => { const p = cell.get(el); placeEl(el, p.c, p.r); });
       };
+      const persist = () => {
+        const out = {};
+        icons.forEach(el => { const p = cell.get(el); if (p) out[keyOf(el)] = { c: p.c, r: p.r }; });
+        saved = out;
+        try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (err) { /* 저장 불가 환경은 무시 */ }
+      };
+      // 좁은 화면: 격자 배치로 되돌림
       const toGrid = () => {
-        layer.querySelectorAll('.os-icon').forEach(el => {
+        icons.forEach(el => {
           if (el._slot && el._slot.parentNode) el._slot.replaceWith(el);
           el.style.left = '';
           el.style.top = '';
         });
       };
-      applySaved();
+      const refresh = () => { if (narrow()) toGrid(); else placeAll(); };
+
       let drag = null, lastDragEnd = 0;
       icons.forEach(el => {
         el.addEventListener('pointerdown', e => {
@@ -8615,14 +8698,13 @@
           if (!drag.moved) {
             if (Math.hypot(dx, dy) < 5) return;
             drag.moved = true;
-            const r = el.getBoundingClientRect(), lr = layer.getBoundingClientRect();
-            drag.ox = r.left - lr.left;
-            drag.oy = r.top - lr.top;
-            detach(el, drag.ox, drag.oy);
+            drag.ox = parseFloat(el.style.left) || 0;
+            drag.oy = parseFloat(el.style.top) || 0;
             el.setPointerCapture(e.pointerId);
             el.classList.add('dragging');
           }
-          const maxX = layer.clientWidth - el.offsetWidth, maxY = layer.clientHeight - el.offsetHeight;
+          const maxX = Math.max(0, layer.clientWidth - el.offsetWidth);
+          const maxY = Math.max(0, layer.clientHeight - el.offsetHeight);
           drag.x = Math.min(maxX, Math.max(0, drag.ox + dx));
           drag.y = Math.min(maxY, Math.max(0, drag.oy + dy));
           el.style.left = drag.x + 'px';
@@ -8631,9 +8713,19 @@
         const end = () => {
           if (!drag || drag.el !== el) return;
           if (drag.moved) {
-            saved[keyOf(el)] = { x: drag.x, y: drag.y };
-            try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (err) { /* 저장 불가 환경은 무시 */ }
+            // 놓은 위치를 가장 가까운 칸으로 맞추고, 다른 아이콘이 있으면 빈 칸으로 옮김
+            const b = bounds();
+            let c = Math.round((drag.x - PAD_X) / CELL_W), r = Math.round((drag.y - PAD_Y) / CELL_H);
+            c = Math.min(b.cols - 1, Math.max(0, c));
+            r = Math.min(b.rows - 1, Math.max(0, r));
+            const others = new Set(icons.filter(x => x !== el).map(x => { const p = cell.get(x); return p ? p.c + ',' + p.r : null; }));
+            const isFree = (cc, rr) => !others.has(cc + ',' + rr);
+            const spot = isFree(c, r) ? { c, r } : nearestFree(c, r, b, isFree);
+            if (spot) cell.set(el, spot);
+            const p = cell.get(el);
+            placeEl(el, p.c, p.r);
             el.classList.remove('dragging');
+            persist();
             lastDragEnd = Date.now();
           }
           drag = null;
@@ -8641,14 +8733,17 @@
         el.addEventListener('pointerup', end);
         el.addEventListener('pointercancel', end);
       });
-      // 드래그로 끝난 클릭은 앱을 열지 않음 (아이콘이 레이어로 옮겨져도 동작하도록 데스크 전체에서 확인)
+      // 드래그로 끝난 클릭은 앱을 열지 않음
       desk.addEventListener('click', e => {
         if (Date.now() - lastDragEnd < 350) { e.stopPropagation(); e.preventDefault(); }
       }, true);
+      window.addEventListener('resize', refresh);
       const mq = window.matchMedia('(max-width: 620px)');
-      const onBreakpoint = () => { if (mq.matches) toGrid(); else applySaved(); };
-      if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
-      else mq.addListener(onBreakpoint);
+      if (mq.addEventListener) mq.addEventListener('change', refresh);
+      else mq.addListener(refresh);
+      // 바탕화면이 나타날 때 다시 배치 (숨겨진 상태에서는 크기를 잴 수 없음)
+      new MutationObserver(refresh).observe(desk, { attributes: true, attributeFilter: ['hidden', 'class'] });
+      refresh();
     })();
 
     /* ---------- 아이콘 · 독 · 동기화 ---------- */
