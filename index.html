@@ -8578,19 +8578,35 @@
         slot.style.width = (el.offsetWidth || 92) + 'px';
         slot.style.height = (el.offsetHeight || 104) + 'px';
         el.parentNode.insertBefore(slot, el);
+        el._slot = slot;
         layer.appendChild(el);
         el.style.left = left + 'px';
         el.style.top = top + 'px';
       };
       const icons = [...box.querySelectorAll('.os-icon')];
-      icons.forEach(el => {
-        const p = saved[keyOf(el)];
-        if (p) detach(el, p.x, p.y);
-      });
+      // 좁은 화면(모바일)은 격자 배치를 그대로 쓰고, 데스크톱에서 저장한 좌표는 적용하지 않음
+      const narrow = () => window.matchMedia('(max-width: 620px)').matches;
+      const applySaved = () => {
+        icons.forEach(el => {
+          const p = saved[keyOf(el)];
+          if (!p || narrow()) return;
+          const maxX = Math.max(0, layer.clientWidth - el.offsetWidth);
+          const maxY = Math.max(0, layer.clientHeight - el.offsetHeight);
+          detach(el, Math.min(maxX, Math.max(0, p.x)), Math.min(maxY, Math.max(0, p.y)));
+        });
+      };
+      const toGrid = () => {
+        layer.querySelectorAll('.os-icon').forEach(el => {
+          if (el._slot && el._slot.parentNode) el._slot.replaceWith(el);
+          el.style.left = '';
+          el.style.top = '';
+        });
+      };
+      applySaved();
       let drag = null, lastDragEnd = 0;
       icons.forEach(el => {
         el.addEventListener('pointerdown', e => {
-          if (e.button !== 0) return;
+          if (e.button !== 0 || narrow()) return;
           drag = { el, id: e.pointerId, sx: e.clientX, sy: e.clientY, moved: false };
         });
         el.addEventListener('pointermove', e => {
@@ -8629,6 +8645,10 @@
       desk.addEventListener('click', e => {
         if (Date.now() - lastDragEnd < 350) { e.stopPropagation(); e.preventDefault(); }
       }, true);
+      const mq = window.matchMedia('(max-width: 620px)');
+      const onBreakpoint = () => { if (mq.matches) toGrid(); else applySaved(); };
+      if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+      else mq.addListener(onBreakpoint);
     })();
 
     /* ---------- 아이콘 · 독 · 동기화 ---------- */
