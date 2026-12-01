@@ -2697,8 +2697,15 @@
     @keyframes osBootIn { to { opacity: 1; transform: none; } }
     @keyframes osBootFill { to { width: 100%; } }
     /* 창 크기 조절 손잡이: 데스크톱 폭에서만, 최대화 상태에서는 숨김 */
-    .os-grip { display: none; position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; cursor: nwse-resize; touch-action: none; z-index: 3; }
-    .os-grip::after { content: ""; position: absolute; right: 3px; bottom: 3px; width: 10px; height: 10px;
+    .os-grip { display: none; position: absolute; touch-action: none; z-index: 3; }
+    .os-grip-n, .os-grip-s { left: 12px; right: 12px; height: 6px; cursor: ns-resize; }
+    .os-grip-n { top: 0; } .os-grip-s { bottom: 0; }
+    .os-grip-e, .os-grip-w { top: 12px; bottom: 12px; width: 6px; cursor: ew-resize; }
+    .os-grip-e { right: 0; } .os-grip-w { left: 0; }
+    .os-grip-ne, .os-grip-nw, .os-grip-se, .os-grip-sw { width: 14px; height: 14px; }
+    .os-grip-ne { top: 0; right: 0; cursor: nesw-resize; } .os-grip-sw { bottom: 0; left: 0; cursor: nesw-resize; }
+    .os-grip-nw { top: 0; left: 0; cursor: nwse-resize; } .os-grip-se { bottom: 0; right: 0; cursor: nwse-resize; }
+    .os-grip-se::after { content: ""; position: absolute; right: 3px; bottom: 3px; width: 10px; height: 10px;
       background: linear-gradient(135deg, transparent 0 45%, var(--ink-black) 45% 55%, transparent 55% 70%, var(--ink-black) 70% 80%, transparent 80%); }
     @media (min-width: 761px) { .os-grip { display: block; } }
     .os-win.os-win-max .os-grip { display: none; }
@@ -9308,10 +9315,13 @@
       win.querySelectorAll('[data-wact]').forEach(b => {
         b.addEventListener('click', e => { e.stopPropagation(); osWinAct(win, b.dataset.wact); });
       });
-      const grip = document.createElement('div');
-      grip.className = 'os-grip';
-      grip.setAttribute('aria-hidden', 'true');
-      win.appendChild(grip);
+      ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'].forEach(dir => {
+        const grip = document.createElement('div');
+        grip.className = 'os-grip os-grip-' + dir;
+        grip.dataset.dir = dir;
+        grip.setAttribute('aria-hidden', 'true');
+        win.appendChild(grip);
+      });
       osMakeDraggable(win);
       osMakeResizable(win);
       osFocusWin(win);
@@ -9400,37 +9410,42 @@
     }
 
     function osMakeResizable(win) {
-      const grip = win.querySelector('.os-grip');
-      if (!grip) return;
-      let rs = null;
-      grip.addEventListener('pointerdown', e => {
-        if (e.button !== 0 || win.classList.contains('os-win-max')) return;
-        e.preventDefault();
-        e.stopPropagation();
-        osFocusWin(win);
-        rs = { sx: e.clientX, sy: e.clientY, w: win.offsetWidth, h: win.offsetHeight };
-        try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+      const MIN_W = 280, MIN_H = 240;
+      win.querySelectorAll('.os-grip').forEach(grip => {
+        const dir = grip.dataset.dir || 'se';
+        let rs = null;
+        grip.addEventListener('pointerdown', e => {
+          if (e.button !== 0 || win.classList.contains('os-win-max')) return;
+          e.preventDefault();
+          e.stopPropagation();
+          osFocusWin(win);
+          rs = { sx: e.clientX, sy: e.clientY, l: parseFloat(win.style.left) || 0, t: parseFloat(win.style.top) || 0, w: win.offsetWidth, h: win.offsetHeight };
+          try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        grip.addEventListener('pointermove', e => {
+          if (!rs) return;
+          const host = osParent();
+          const dx = e.clientX - rs.sx, dy = e.clientY - rs.sy;
+          const maxR = host.clientWidth - 4, maxB = host.clientHeight - 4;
+          let L = rs.l, R = rs.l + rs.w, T = rs.t, B = rs.t + rs.h;
+          if (dir.includes('w')) L = Math.min(Math.max(rs.l + dx, 0), R - MIN_W);
+          if (dir.includes('e')) R = Math.min(Math.max(R + dx, L + MIN_W), Math.max(maxR, L + MIN_W));
+          if (dir.includes('n')) T = Math.min(Math.max(rs.t + dy, 0), B - MIN_H);
+          if (dir.includes('s')) B = Math.min(Math.max(B + dy, T + MIN_H), Math.max(maxB, T + MIN_H));
+          if (dir.includes('w')) win.style.left = Math.round(L) + 'px';
+          if (dir.includes('n')) win.style.top = Math.round(T) + 'px';
+          win.style.width = Math.round(R - L) + 'px';
+          win.style.height = Math.round(B - T) + 'px';
+          win.dataset.resized = '1';
+        });
+        const end = e => {
+          if (!rs) return;
+          rs = null;
+          try { grip.releasePointerCapture(e.pointerId); } catch (err) {}
+        };
+        grip.addEventListener('pointerup', end);
+        grip.addEventListener('pointercancel', end);
       });
-      grip.addEventListener('pointermove', e => {
-        if (!rs) return;
-        const host = osParent();
-        const left = parseFloat(win.style.left) || 0;
-        const top = parseFloat(win.style.top) || 0;
-        const maxW = Math.max(280, host.clientWidth - left - 4);
-        const maxH = Math.max(240, host.clientHeight - top - 4);
-        const w = Math.min(maxW, Math.max(280, rs.w + e.clientX - rs.sx));
-        const h = Math.min(maxH, Math.max(240, rs.h + e.clientY - rs.sy));
-        win.style.width = Math.round(w) + 'px';
-        win.style.height = Math.round(h) + 'px';
-        win.dataset.resized = '1';
-      });
-      const end = e => {
-        if (!rs) return;
-        rs = null;
-        try { grip.releasePointerCapture(e.pointerId); } catch (err) {}
-      };
-      grip.addEventListener('pointerup', end);
-      grip.addEventListener('pointercancel', end);
     }
 
     function osSyncDock() {
