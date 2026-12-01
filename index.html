@@ -8314,9 +8314,13 @@
       const b = document.getElementById('wrongRetryBtn');
       if (!b) return;
       let n;
-      if (quizState.pendingMode === 'wrong') n = quizState.pending.length;
-      else n = document.querySelectorAll('.quiz-q[data-result="no"]').length;
-      b.textContent = '📕 오답 재도전 (' + n + ')';
+      if (quizState.pendingMode === 'wrong') {
+        n = quizState.pending.length;
+        b.textContent = '📕 오답 재도전 · 남은 ' + n;
+      } else {
+        n = document.querySelectorAll('.quiz-q[data-result="no"]').length;
+        b.textContent = '📕 오답 재도전 (' + n + ')';
+      }
       b.disabled = (n === 0 && quizState.pendingMode !== 'wrong');
     }
 
@@ -8361,10 +8365,9 @@
       qids.forEach(qid => {
         const q = document.querySelector('.quiz-q[data-qid="' + qid + '"]');
         if (!q) return;
+        // 결과(틀림/맞음)는 지우지 않는다: 다시 풀기 전에 나가도 오답 기록이 남도록
         q.dataset.answered = '0';
-        q.dataset.result = '';
         q.classList.remove('has-note', 'recall-revealed');
-        delete quizState.results[qid];
         q.querySelectorAll('.choice-btn').forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); });
         const note = q.querySelector('.wrong-note');
         if (note) note.innerHTML = '';
@@ -9258,7 +9261,7 @@
           card,
           idx: i,
           part: sec && /^part[1-5]$/.test(sec.id) ? sec.id : 'part1',
-          title: numEl ? numEl.textContent.trim() : ('문제 ' + (i + 1))
+          title: numEl ? ((sec && sec.id === 'part5' ? '5편 ' : '') + numEl.textContent.trim()) : ('문제 ' + (i + 1))
         };
       });
     }
@@ -9683,7 +9686,7 @@
         return;
       }
       const wrongTotal = rows.reduce((s, r) => s + r.n, 0);
-      body.innerHTML = '<h2>오답노트<small>틀린 문제 ' + rows.length + '개 — 눌러서 다시 풀기</small></h2>' +
+      body.innerHTML = '<h2>오답노트<small>틀린 문제 ' + wrongTotal + '개 — 눌러서 다시 풀기</small></h2>' +
         '<div class="os-btn-row"><button class="os-btn gold" onclick="osStartWrongOnly()">오답 ' + wrongTotal + '개만 풀기</button></div>' +
         '<div class="os-list">' + rows.map(r =>
           '<button class="os-row" onclick="osJumpToCard(' + r.e.idx + ')">' +
@@ -9703,7 +9706,8 @@
     function osJumpToCard(idx) {
       const e = osState.cards.find(x => x.idx === idx);
       if (!e) return;
-      osOpenApp('quiz', { part: e.part, qid: e.card.querySelector('.quiz-q').dataset.qid });
+      const wq = e.card.querySelector('.quiz-q[data-result="no"]') || e.card.querySelector('.quiz-q');
+      osOpenApp('quiz', { part: e.part, qid: wq.dataset.qid });
     }
 
     /* ---------- 학습 성적 ---------- */
