@@ -2724,6 +2724,7 @@
     body.theme-matrix {
       --bg-canvas: #000000; --bg-pure: #000000; --ink-black: #2EFF6E; --ink-muted: #7CFFA8;
       --grad-cobalt: #2EFF6E; --grad-gold: #000000; --grad-crimson: #2EFF6E; --grad-ink: #2EFF6E;
+      --crimson-sobr: #FF6B6B;   /* 어두운 자주빨강(#9E0B0F)은 검은 바탕에서 안 보여서 밝은 빨강으로 */
       --shadow-layer-1: 0 0 10px rgba(46,255,110,.3); --shadow-layer-2: 0 0 14px rgba(46,255,110,.35); --shadow-layer-3: 0 0 18px rgba(46,255,110,.4);
       color: #2EFF6E;
     }
@@ -2759,6 +2760,14 @@
     body.theme-matrix .os-search-stem { color: #B8FFD0; }
     body.theme-matrix .os-search-input, body.theme-matrix .search-input { background: #000000 !important; color: #2EFF6E !important; border-color: #2EFF6E !important; }
     body.theme-matrix .os-rain { pointer-events: none; }
+    /* 가독성: 측정에서 대비가 낮게 나온 글자(문항 번호, 선지 번호, 통계 표시, 보조 숫자)를 밝게 */
+    body.theme-matrix .q-num { background: #000000 !important; color: #2EFF6E !important; border-color: #2EFF6E !important; }
+    body.theme-matrix .opt-num { color: #2EFF6E !important; font-weight: 800; }
+    body.theme-matrix .choice-btn.correct .opt-num { color: #000000 !important; }
+    body.theme-matrix .choice-btn.wrong .opt-num { color: #FF6B6B !important; }
+    body.theme-matrix .st { background: #000000 !important; color: #2EFF6E !important; border-color: #2EFF6E !important; }
+    body.theme-matrix .nn { color: #B8FFD0 !important; background: #000000 !important; opacity: 1 !important; }
+    body.theme-matrix .os-icon-sub, body.theme-matrix .os-hint { color: #B8FFD0 !important; opacity: 1 !important; }
     body.theme-matrix .os-icon[data-part="all"] .os-folder { background-image: url(images/classic-icons/matrix-01.png) !important; }
     body.theme-matrix .os-icon[data-part="part1"] .os-folder { background-image: url(images/classic-icons/matrix-02.png) !important; }
     body.theme-matrix .os-icon[data-part="part2"] .os-folder { background-image: url(images/classic-icons/matrix-03.png) !important; }
