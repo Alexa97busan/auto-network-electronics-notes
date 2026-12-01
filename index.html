@@ -9517,7 +9517,7 @@
     }
 
     function osNavItems() {
-      return osState.cards.filter(x => osState.part === 'all' || x.part === osState.part);
+      return osState.cards.filter(x => (osState.part === 'all' || x.part === osState.part) && !x.card.classList.contains('hidden-card'));
     }
 
     function osSetPart(part) {
@@ -9682,7 +9682,9 @@
           '<div class="os-btn-row"><button class="os-btn gold" onclick="osOpenApp(\'quiz\')">문제 풀기</button></div>';
         return;
       }
+      const wrongTotal = rows.reduce((s, r) => s + r.n, 0);
       body.innerHTML = '<h2>오답노트<small>틀린 문제 ' + rows.length + '개 — 눌러서 다시 풀기</small></h2>' +
+        '<div class="os-btn-row"><button class="os-btn gold" onclick="osStartWrongOnly()">오답 ' + wrongTotal + '개만 풀기</button></div>' +
         '<div class="os-list">' + rows.map(r =>
           '<button class="os-row" onclick="osJumpToCard(' + r.e.idx + ')">' +
             '<span class="badge">✕ ' + r.n + '</span>' +
@@ -9691,6 +9693,11 @@
           '</button>'
         ).join('') + '</div>' +
         '<div class="os-btn-row"><button class="os-btn" onclick="osOpenApp(\'stats\')">성적 보기</button></div>';
+    }
+
+    function osStartWrongOnly() {
+      enterPending('wrong');
+      osOpenApp('quiz', { part: 'all' });
     }
 
     function osJumpToCard(idx) {
