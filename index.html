@@ -3290,6 +3290,11 @@
         <span class="os-icon-name">4편 전기·전자</span>
         <span class="os-icon-sub">PART04</span>
       </button>
+      <button class="os-icon" data-app="quiz" data-part="part5" title="5편 배출가스장치정비 주관식 문제">
+        <span class="os-folder crimson"><span class="os-glyph">5</span></span>
+        <span class="os-icon-name">5편 배출가스</span>
+        <span class="os-icon-sub">PART05</span>
+      </button>
       <button class="os-icon" data-app="wrong" title="틀린 문제 모아 보기">
         <span class="os-folder paper"><span class="os-glyph" style="color:#9E0B0F">✕</span></span>
         <span class="os-icon-name">오답노트</span>
@@ -8083,6 +8088,10 @@
                     <span class="ds-tile-icon t-crimson">4</span>
                     <span class="ds-tile-name">4편 전기·전자</span>
                   </button>
+                  <button type="button" class="ds-tile" data-tile="part5" title="5편 배출가스장치정비">
+                    <span class="ds-tile-icon t-crimson">5</span>
+                    <span class="ds-tile-name">5편 배출가스</span>
+                  </button>
                   <button type="button" class="ds-tile" data-tile="wrong" title="틀린 문제와 해설을 복습합니다">
                     <span class="ds-tile-icon t-crimson">✕</span>
                     <span class="ds-tile-name">오답 복습</span>
@@ -8452,7 +8461,7 @@
       document.querySelectorAll('.btn-nav').forEach(b => b.classList.remove('active'));
       const firstNav = document.querySelector('.btn-nav');
       if (firstNav) firstNav.classList.add('active');
-      ['part1', 'part2', 'part3', 'part4'].forEach(id => {
+      ['part1', 'part2', 'part3', 'part4', 'part5'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.remove('hidden-section');
       });
@@ -8749,7 +8758,7 @@
       if (bar) bar.style.width = pct + '%';
       const wt = document.querySelector('#dsHomeGrid .ds-tile[data-tile="wrong"] .ds-tile-name');
       if (wt) wt.textContent = wrongN ? '오답 복습 ' + wrongN : '오답 복습';
-      const selNames = { all: '문제 풀기', part1: '1편 네트워크', part2: '2편 고장진단', part3: '3편 편의장치', part4: '4편 전기·전자', wrong: '오답 복습', desktop: '데스크탑' };
+      const selNames = { all: '문제 풀기', part1: '1편 네트워크', part2: '2편 고장진단', part3: '3편 편의장치', part4: '4편 전기·전자', part5: '5편 배출가스', wrong: '오답 복습', desktop: '데스크탑' };
       const selKey = Object.keys(selNames)[dsState.homeSel] || 'all';
       let selText = '';
       if (selKey === 'all') selText = '전체 ' + all.length + '문항';
@@ -8774,7 +8783,7 @@
     }
 
     function dsHomeMove(delta) {
-      dsState.homeSel = (dsState.homeSel + delta + 6) % 6;
+      { const n = document.querySelectorAll('#dsHomeGrid .ds-tile').length; dsState.homeSel = (dsState.homeSel + delta + n) % n; }
       dsSfx.move();
       dsRenderHome();
     }
@@ -8814,7 +8823,7 @@
 
     function dsPartOf(q) {
       const sec = q.closest('section');
-      if (sec && /^part[1234]$/.test(sec.id)) return sec.id;
+      if (sec && /^part[1-5]$/.test(sec.id)) return sec.id;
       if (typeof osState !== 'undefined' && osState.cards) {
         const card = q.closest('.q-card');
         const e = osState.cards.find(x => x.card === card);
@@ -9357,7 +9366,7 @@
         return {
           card,
           idx: i,
-          part: sec && /^part[1234]$/.test(sec.id) ? sec.id : 'part1',
+          part: sec && /^part[1-5]$/.test(sec.id) ? sec.id : 'part1',
           title: numEl ? numEl.textContent.trim() : ('문제 ' + (i + 1))
         };
       });
@@ -9559,6 +9568,7 @@
             '<button class="os-tab" data-p="part2" onclick="osSetPart(\'part2\')">2편</button>' +
             '<button class="os-tab" data-p="part3" onclick="osSetPart(\'part3\')">3편</button>' +
             '<button class="os-tab" data-p="part4" onclick="osSetPart(\'part4\')">4편</button>' +
+            '<button class="os-tab" data-p="part5" onclick="osSetPart(\'part5\')">5편</button>' +
           '</div>' +
           '<span class="os-appbar-meta" id="osQuizMeta">0 / 89</span>' +
           '<button class="os-chipbtn" onclick="osOpenApp(\'wrong\')">오답노트</button>' +
@@ -9799,11 +9809,11 @@
       const ok = all.filter(q => q.dataset.result === 'ok').length;
       const no = all.filter(q => q.dataset.result === 'no').length;
       const pct = all.length ? Math.round(ans / all.length * 100) : 0;
-      const byPart = { part1: [], part2: [], part3: [], part4: [] };
+      const byPart = { part1: [], part2: [], part3: [], part4: [], part5: [] };
       osState.cards.forEach(e => {
         e.card.querySelectorAll('.quiz-q').forEach(q => { if (byPart[e.part]) byPart[e.part].push(q); });
       });
-      const parts = [['part1', '1편 네트워크 기초'], ['part2', '2편 고장진단'], ['part3', '3편 편의장치정비'], ['part4', '4편 전기·전자 기초']].map(p => {
+      const parts = [['part1', '1편 네트워크 기초'], ['part2', '2편 고장진단'], ['part3', '3편 편의장치정비'], ['part4', '4편 전기·전자 기초'], ['part5', '5편 배출가스']].map(p => {
         const list = byPart[p[0]];
         const a = list.filter(q => q.dataset.answered === '1').length;
         const o = list.filter(q => q.dataset.result === 'ok').length;
@@ -9978,6 +9988,7 @@
         { t: '2편 네트워크 고장진단', a: 'part2' },
         { t: '3편 편의장치정비', a: 'part3' },
         { t: '4편 전기·전자 기초', a: 'part4' },
+        { t: '5편 배출가스장치정비', a: 'part5' },
         { sep: true },
         { t: '오답노트', a: 'wrong' },
         { t: '학습 성적', a: 'stats' }
@@ -10029,7 +10040,7 @@
         osSyncDock();
         return;
       }
-      if (/^part[1234]$/.test(a)) { osOpenApp('quiz', { part: a }); return; }
+      if (/^part[1-5]$/.test(a)) { osOpenApp('quiz', { part: a }); return; }
       osOpenApp(a);
     }
 
