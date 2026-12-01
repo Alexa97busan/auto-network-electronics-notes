@@ -489,6 +489,11 @@
     #part2 .part-header h2::before { content: "PART_02 // DIAGNOSTICS"; }
     #part3 .part-header h2::before { content: "PART_03 // CONVENIENCE DEVICES"; }
     #part4 .part-header h2::before { content: "PART_04 // ELECTRICAL BASICS"; }
+    #part5 .part-header h2::before { content: "PART_05 // EMISSIONS"; }
+    #part5 .recall-box { display: block; }
+    #part5 .part5-fig { margin: 8px 0 14px; }
+    #part5 .part5-fig svg { display: block; width: 100%; height: auto; }
+    #part5 .part5-note { font-size: 13px; color: var(--ink-black); margin: 6px 0 10px; }
     .part-header span { font-size: 12px; opacity: 0.95; display: block; max-width: 78%; }
     .part-header.part-2-theme { background: var(--grad-crimson); }
     .part-header.part-3-theme { background: var(--grad-gold); color: var(--ink-black); }
@@ -3362,6 +3367,7 @@
       <button class="btn btn-nav" onclick="filterPart('part2', this)" title="2편 네트워크 고장진단 문제(7문항)만 봅니다.">2편 네트워크 진단 (7~13)</button>
       <button class="btn btn-nav" onclick="filterPart('part3', this)" title="3편 편의장치정비 문제(1~16번)만 봅니다.">3편 편의장치정비 (1~16)</button>
       <button class="btn btn-nav" onclick="filterPart('part4', this)" title="4편 전기·전자 기초 객관식 문제(17~57번)만 봅니다.">4편 전기·전자 기초 (17~57)</button>
+      <button class="btn btn-nav" onclick="filterPart('part5', this)" title="5편 배출가스장치정비 주관식 문제만 봅니다.">5편 배출가스 (1~58)</button>
       <button class="btn" id="wrongRetryBtn" onclick="enterPending('wrong')" disabled title="틀린 문제만 모아 다시 풉니다. 괄호 안 숫자는 남은 문제 수입니다.">📕 오답 재도전 (0)</button>
       <button class="btn" id="reviewBtn" onclick="enterPending('review')" disabled title="오늘 다시 봐야 할 문제만 모아 풉니다. 괄호 안 숫자는 남은 문제 수입니다.">🔁 오늘 복습 (0)</button>
       <button class="btn btn-toggle" id="blindBtn" onclick="toggleBlindMode()" title="정답과 해설을 가려서 스스로 맞혀 보는 암기 모드입니다.">🙈 정답 가리기 (암기모드)</button>
@@ -6589,6 +6595,1349 @@
         <div class="tip-box">🧭 이해 팁: PTC는 온도가 높을수록 저항이 커지는 자기 조절 소자<br>🧠 암기팁: P = Positive = 저항 증가</div>
       </div>
     </section>
+
+    <section id="part5">
+      <div class="part-header">
+        <h2>5편. 배출가스장치정비 주관식 예상문제 1·2 (예상문제 1: 1~25번 · 예상문제 2: 1~33번)</h2>
+        <span>블로바이가스 · 연료증발가스 · 삼원촉매·산소센서 · EGR·VVT · 디젤 후처리(DPF·SCR) · 배출가스 검사·공기과잉률</span>
+      </div>
+      <p class="part5-note">주관식입니다. 정답을 먼저 써 보고 "정답 확인"을 누른 뒤 맞았는지 표시하세요. 그림은 학습 보충용으로 다시 그린 것입니다.</p>
+<div class="diagram-box part5-fig"><svg viewBox="0 0 640 350" role="img" aria-label="블로바이가스는 크랭크케이스에 모였다가 저부하면 PCV, 고부하면 브리더 호스로 흡기에 환원된다" style="width:100%;height:auto;color:#1a1a1a"><defs><marker id="p5ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect x="30" y="40" width="180" height="56" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="120.0" y="64.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">실린더·연소실</text><text x="120.0" y="81.0" text-anchor="middle" font-size="11.5" fill="currentColor">피스톤 링 갭으로 누출</text><path d="M210,68 L300,68" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#p5ar1)"/><text x="255" y="60" text-anchor="middle" font-size="11.5" fill="currentColor">블로바이</text><rect x="300" y="40" width="180" height="56" rx="7" fill="#fff" stroke="#2b5d8a" stroke-width="2.6"/><text x="390.0" y="64.0" text-anchor="middle" font-size="14" font-weight="700" fill="#2b5d8a">크랭크케이스</text><text x="390.0" y="81.0" text-anchor="middle" font-size="11.5" fill="currentColor">HC가 모이는 곳</text><path d="M330,96 L330,120 L140,120 L140,180" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#p5ar1)"/><text x="235" y="114" text-anchor="middle" font-size="11.5" fill="currentColor">저부하 · 부압 큼</text><rect x="40" y="180" width="200" height="56" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="140.0" y="204.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">PCV 밸브</text><text x="140.0" y="221.0" text-anchor="middle" font-size="11.5" fill="currentColor">저부하·공회전·감속 → 통로 좁힘</text><path d="M140,236 L140,268" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#p5ar1)"/><text x="215" y="256" text-anchor="middle" font-size="11.5" fill="currentColor">스로틀 후단</text><rect x="40" y="268" width="200" height="44" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="140.0" y="286.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">흡기다기관</text><text x="140.0" y="303.0" text-anchor="middle" font-size="11.5" fill="currentColor">스로틀밸브 후단</text><path d="M330,96 L330,120 L500,120 L500,180" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#p5ar1)"/><text x="430" y="114" text-anchor="middle" font-size="11.5" fill="currentColor">고부하 · 부압 약함</text><rect x="400" y="180" width="200" height="56" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="500.0" y="204.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">브리더 호스</text><text x="500.0" y="221.0" text-anchor="middle" font-size="11.5" fill="currentColor">가속·고부하 → 대량 배출</text><path d="M500,236 L500,268" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#p5ar1)"/><text x="575" y="256" text-anchor="middle" font-size="11.5" fill="currentColor">에어클리너 후단</text><rect x="400" y="268" width="200" height="44" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="500.0" y="286.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">에어클리너 후단 덕트</text><text x="500.0" y="303.0" text-anchor="middle" font-size="11.5" fill="currentColor">스로틀 전단으로 유입</text><text x="320" y="340" text-anchor="middle" font-size="11.5" fill="currentColor">디젤: 크랭크케이스 가스가 오일 분리기를 거쳐 흡기로 보내짐 (오일 역류 방지)</text></svg><p class="diagram-caption">그림 정리 1: 블로바이가스는 크랭크케이스에 모였다가, 저부하에서는 PCV로, 고부하에서는 브리더 호스로 흡기에 환원된다.</p></div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 1번</span>
+          <span class="q-tag">블로바이가스 제어장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-01">
+          <div class="q-stem">피스톤 압축 및 폭발행정 시 실린더 벽이나 밸브 가이드를 타고 누출되는 가스를 무엇이라고 하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">블로바이가스</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 압축·폭발 행정의 높은 연소 압력 때문에 피스톤 링과 실린더 벽 사이의 미세한 틈(링 갭)을 뚫고 크랭크케이스로 새어 내려가는 미연소 가스입니다. 그대로 두면 엔진오일을 산화·희석시키고 대기를 오염시킵니다.</p>
+          <p><strong>• 암기 팁:</strong> 피스톤 틈으로 바람처럼 불어(Blow) 지나가는(by) 가스 = 블로바이가스.</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 2번</span>
+          <span class="q-tag">블로바이가스 제어장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-02">
+          <div class="q-stem">블로바이가스의 성분은 무엇인가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">탄화수소 또는 HC</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 연소가 완료되기 전 압축·폭발 초기 단계에서 새어 나오므로, 주성분은 연료(가솔린·경유) 성분이 그대로 남은 미연소 탄화수소(HC)(약 70~80% 이상)입니다.</p>
+          <p><strong>• 암기 팁:</strong> 생연료가 샜으니 성분도 연료 성분 그대로 HC(탄화수소)!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 3번</span>
+          <span class="q-tag">블로바이가스 제어장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-03">
+          <div class="q-stem">블로바이가스를 제어하기 위한 장치 2가지를 쓰시오.<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">PCV밸브, 브리더 호스</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 크랭크케이스에 모인 블로바이가스를 대기 중으로 버리지 않고 흡기 계통으로 되돌려(환원) 재연소시키는 핵심 통로 2가지입니다.</p>
+          <p><strong>• 암기 팁:</strong> 저부하 담당 PCV, 고부하 숨구멍 브리더(Breather) 세트!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 4번</span>
+          <span class="q-tag">블로바이가스 제어장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-04">
+          <div class="q-stem">블로바이가스를 제어하기 위한 장치 중 공회전 및 감속 시와 같은 저부하 운전 영역에서 작동하는 장치는 무엇인가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">PCV밸브</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 공회전·감속 시에는 스로틀밸브가 닫혀 흡기 다기관 진공(부압)이 매우 큽니다. 이때 가스가 한꺼번에 빨려 들어가면 혼합비가 흐트러져 시동이 꺼질 수 있으므로, PCV 밸브가 부압에 의해 당겨져 통로를 좁혀 적정량만 흡기 다기관으로 보냅니다.</p>
+          <p><strong>• 암기 팁:</strong> 공회전엔 진공이 세니까 밸브로 쪼여서(PCV) 조금만 통과!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 5번</span>
+          <span class="q-tag">블로바이가스 제어장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-05">
+          <div class="q-stem">블로바이가스를 제어하기 위한 장치 중 가속 및 고부하 운전 영역에서 작동하는 장치는 무엇인가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">브리더 호스</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 급가속·고부하 시에는 스로틀밸브가 활짝 열려 흡기 다기관 부압이 약해지는 반면, 블로바이가스 발생량은 폭증합니다. PCV 밸브만으로 다 처리하지 못한 가스가 브리더 호스를 통해 에어클리너 후단(스로틀밸브 앞)으로 역류해 들어가 연소됩니다.</p>
+          <p><strong>• 암기 팁:</strong> 고부하땐 엔진이 숨이 차니까 숨구멍(Breather) 호스로 대량 배출!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 6번</span>
+          <span class="q-tag">블로바이가스 제어장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-06">
+          <div class="q-stem">디젤 블로우바이 가스는 생성되는 양도 많고 압력도 높기 때문에 블로우바이 가스가 유입될 때 엔진 오일이 빨려 나갈 수 있으므로 오일을 걸러 주는 장치를 무엇이라고 하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">오일 분리기</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 디젤 엔진은 압축비가 높아 블로바이가스 압력과 유량이 크고 오일 미스트(안개)가 많이 섞여 있습니다. 오일이 그대로 흡기로 들어가면 연소실에 카본이 쌓이고 오일이 소모되므로, 원심력이나 배플판(격벽)으로 오일 방울만 걸러 오일팬으로 떨어뜨립니다.</p>
+          <p><strong>• 암기 팁:</strong> 오일을 분리하니까 이름 그대로 오일 분리기!</p>
+        </div>
+      </div><div class="diagram-box part5-fig"><svg viewBox="0 0 660 330" role="img" aria-label="연료 탱크 증기는 캐니스터에 흡착되고 ECU가 PCSV를 열어 흡기로 퍼지한다" style="width:100%;height:auto;color:#1a1a1a"><defs><marker id="p5ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect x="20" y="60" width="150" height="84" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="95.0" y="98.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">연료 탱크</text><text x="95.0" y="115.0" text-anchor="middle" font-size="11.5" fill="currentColor">탱크캡: 진공·압력 밸브</text><text x="95" y="170" text-anchor="middle" font-size="11.5" fill="#2b5d8a">FTPS: 탱크 압력 감지</text><path d="M170,102 L215,102" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#p5ar2)"/><rect x="215" y="66" width="120" height="72" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="275.0" y="98.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">롤오버 밸브</text><text x="275.0" y="115.0" text-anchor="middle" font-size="11.5" fill="currentColor">90° 전복 시 차단</text><path d="M335,102 L380,102" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#p5ar2)"/><text x="357" y="94" text-anchor="middle" font-size="11.5" fill="currentColor">증기</text><rect x="380" y="60" width="150" height="84" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="455.0" y="98.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">캐니스터</text><text x="455.0" y="115.0" text-anchor="middle" font-size="11.5" fill="currentColor">활성탄: HC 흡착·저장</text><path d="M455,144 L455,200" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#p5ar2)"/><rect x="380" y="200" width="150" height="56" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="455.0" y="224.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">PCSV</text><text x="455.0" y="241.0" text-anchor="middle" font-size="11.5" fill="currentColor">ECU 듀티 개방 · 퍼지</text><path d="M380,228 L230,228" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#p5ar2)"/><text x="305" y="220" text-anchor="middle" font-size="11.5" fill="currentColor">흡기 부압으로 흡입</text><rect x="40" y="200" width="190" height="56" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="135.0" y="224.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">흡기다기관</text><text x="135.0" y="241.0" text-anchor="middle" font-size="11.5" fill="currentColor">HC를 연소실로 보내 연소</text><path d="M530,102 L580,102" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#p5ar2)"/><text x="555" y="94" text-anchor="middle" font-size="11.5" fill="currentColor">대기 포트</text><rect x="580" y="60" width="70" height="84" rx="7" fill="#fff" stroke="#2b5d8a" stroke-width="2.6"/><text x="615.0" y="98.0" text-anchor="middle" font-size="14" font-weight="700" fill="#2b5d8a">CCV</text><text x="615.0" y="115.0" text-anchor="middle" font-size="11.5" fill="currentColor">NO</text><text x="615" y="170" text-anchor="middle" font-size="11.5" fill="#2b5d8a">진단 시 닫힘</text><text x="330" y="300" text-anchor="middle" font-size="12" fill="currentColor">OBD-I 기본: 캐니스터 · PCSV · 탱크캡 · 롤오버 밸브</text><text x="330" y="320" text-anchor="middle" font-size="12" fill="#2b5d8a">OBD-II 추가 (강조): CCV · FTPS → 계통을 밀폐하고 압력을 재서 누설 판정</text></svg><p class="diagram-caption">그림 정리 2: 탱크 증기는 캐니스터에 흡착되었다가 ECU가 PCSV를 열면 흡기 부압으로 연소실에 퍼지된다. OBD-II는 CCV와 FTPS를 더해 누설을 진단한다.</p></div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 7번</span>
+          <span class="q-tag">연료증발가스 제어장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-07">
+          <div class="q-stem">연료 증발 가스는 연료의 휘발성으로 인하여 증발되는 가스로 성분은 무엇인가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">탄화수소 또는 HC</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 연료 탱크 내부에서 휘발유가 기화하여 생기는 증기이므로 성분은 탄화수소(HC)입니다.</p>
+          <p><strong>• 암기 팁:</strong> 기름 냄새의 정체 = HC!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 8번</span>
+          <span class="q-tag">연료증발가스 제어장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-08">
+          <div class="q-stem">다음 중 아래 내용을 읽고 O, X를 표기하시오. '연료증발가스장치는 가솔린자동차, 디젤자동차, LPI자동차에 적용되어 있다'<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">X</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 가솔린 자동차에만 적용됩니다. 디젤(경유)은 휘발성이 낮아 증발가스 장치가 없고, LPI(LPG)는 고압 밀폐 봄베(탱크)를 사용하므로 대기로 증발하는 구조 자체가 없습니다.</p>
+          <p><strong>• 암기 팁:</strong> 증발가스(캐니스터)는 오직 휘발유(가솔린) 전용!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 9번</span>
+          <span class="q-tag">연료증발가스 제어장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-09">
+          <div class="q-stem">다음 연료증발가스 장치 중 OBDI 시스템에서 OBDII 시스템이 적용되면서 추가된 부품을 모두 고르시오. (CCV, 캐니스터, PCSV, FTPS)<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">CCV, FTPS</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 기존 OBD-I에는 포집(캐니스터)과 퍼지(PCSV)만 있었지만, OBD-II에서는 '증발가스가 새는지 자가진단(누설 감시)'을 하기 위해 대기 통로를 막아주는 CCV와 탱크 내부 압력 변화를 읽는 FTPS가 추가되었습니다.</p>
+          <p><strong>• 암기 팁:</strong> OBD-II 누설 검사는 '문 닫고(CCV) 압력 재기(FTPS)'!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 10번</span>
+          <span class="q-tag">연료증발가스 제어장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-10">
+          <div class="q-stem">탱크 내 연료가 소모되거나 기온 강하 시 탱크가 찌그러질 수 있기 때문에 탱크 내 압력이 낮아지면 연료 탱크 캡의 진공 밸브가 열려 신선한 공기를 유입시키고 탱크 내의 증기 압력이 높아지면 압력 밸브가 닫힘으로써 증발 가스가 외부로 유출되는 것을 방지하는 부품은 무엇인가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">연료 탱크 캡</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 연료 탱크 캡 내부에는 진공 밸브와 압력 밸브 두 가지 체크밸브가 들어 있습니다. 연료를 써서 탱크가 진공이 되면 진공 밸브가 열려 탱크 찌그러짐을 막고, 평소 증기압이 찰 때는 압력 밸브가 닫혀 증발가스가 밖으로 새지 않게 막아 캐니스터로 유도합니다.</p>
+          <p><strong>• 암기 팁:</strong> 두 가지 밸브를 품은 뚜껑 = 연료 탱크 캡.</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 11번</span>
+          <span class="q-tag">연료증발가스 제어장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-11">
+          <div class="q-stem">연료 탱크에 가솔린이 주유되면 탱크 내부의 체적은 작아지고 증기 압력은 높아진다. 이 압력을 빼주지 않으면 연료가 원활히 주유될 수 없기 때문에 필요한 장치는 무엇인가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">필러 넥 호스</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 기름이 들어가는 만큼 탱크 안의 증기(공기)가 빠져나와야 주유건이 튕기지 않고 매끄럽게 들어갑니다. 주유 파이프(필러 넥) 옆에 연결된 작은 호스가 탱크 상단 압력을 빼줍니다.</p>
+          <p><strong>• 암기 팁:</strong> 주유구 목(Filler Neck) 옆의 숨통 = 필러 넥 호스.</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 12번</span>
+          <span class="q-tag">연료증발가스 제어장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-12">
+          <div class="q-stem">차량 전복 시 연료가 외부로 유출되는 것을 막아주는 장치로, 차량이 90도만 기울어도 연료가 차단되어 화재 및 2차 사고를 방지하는 부품의 명칭은 무엇인가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">롤 오버 밸브</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 밸브 내부에 쇠구슬(볼)이나 플로트가 들어 있어 정상 주행 시엔 증발가스만 통과시키다가, 차가 90° 이상 뒤집히면(Roll-over) 중력에 의해 볼이 구멍을 막아 액체 연료가 캐니스터나 외부로 쏟아지는 것을 차단합니다.</p>
+          <p><strong>• 암기 팁:</strong> 차가 데굴데굴 구른다(Roll-over) → 롤 오버 밸브!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 13번</span>
+          <span class="q-tag">연료증발가스 제어장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-13">
+          <div class="q-stem">탱크 내의 연료 증기 압력을 감지하여 ECU에 신호를 보내 퍼지 제어의 기준이 되며, 누설 판정 시 출력 전압의 변화량으로 연료 증발 가스의 누설을 감지하는 센서를 무엇이라고 하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">연료 탱크 압력 센서 또는 FTPS</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> CCV와 PCSV를 닫아 계통을 밀폐시킨 뒤, FTPS 출력 전압(압력)이 유지되는지 떨어지는지를 감시하여 미세한 증발가스 누설(예: 주유 캡 덜 잠김)을 판정합니다.</p>
+          <p><strong>• 암기 팁:</strong> Fuel Tank Pressure Sensor = FTPS.</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 14번</span>
+          <span class="q-tag">연료증발가스 제어장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-14">
+          <div class="q-stem">플라스틱 커버 내부에 활성탄이 내장되어 탱크의 연료 증발 가스(HC)를 흡착하여 저장하는 장치를 무엇이라고 하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">캐니스터</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 표면적이 극도로 넓은 숯(활성탄) 알갱이가 들어 있어, 엔진 정지 중 연료 탱크에서 넘어온 탄화수소(HC) 분자를 스펀지처럼 흡착해 저장했다가 주행 중 신기와 함께 탈착시켜 엔진으로 보냅니다.</p>
+          <p><strong>• 암기 팁:</strong> 활성탄(숯) 통 = 캐니스터!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 15번</span>
+          <span class="q-tag">연료증발가스 제어장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-15">
+          <div class="q-stem">캐니스터에 포집된 연료 증발 가스를 조절하여 흡기다기관으로 보내주는 역할을 하는 장치를 무엇이라고 하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">퍼지 컨트롤 솔레노이드 밸브 또는 PCSV</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> ECU가 엔진 수온·부하·산소센서 조건이 맞을 때 PCSV를 듀티 제어로 열어, 흡기 다기관의 부압을 이용해 캐니스터의 HC 가스를 빨아들여 연소시킵니다(퍼지 제어).</p>
+          <p><strong>• 암기 팁:</strong> 캐니스터를 비워내는(Purge) 밸브 = PCSV.</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 16번</span>
+          <span class="q-tag">연료증발가스 제어장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-16">
+          <div class="q-stem">OBDII에서는 증발 가스 누출 감시를 위해 캐니스터 대기압 포트에 에어필터와 장착이 되며 평상시에는 NO(normal open) 형식으로 열려 있다가 증발 가스 누출 감시를 위해 컴퓨터에 의해 배터리 전원 인가 시 닫히는 ON/OFF 밸브는 무엇인가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">CCV (Canister Close Valve)</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 평소 캐니스터가 호흡(흡착·퍼지)을 하려면 외기가 드나들어야 하므로 평상시 열림(NO) 상태입니다. OBD-II가 누설 진단을 시작할 때만 ECU가 전원을 인가해 닫아서(Close) 계통을 밀폐시킵니다.</p>
+          <p><strong>• 암기 팁:</strong> 캐니스터를 닫는(Close) 밸브 = CCV (평소엔 열려 있어야 숨을 쉼!).</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 17번</span>
+          <span class="q-tag">삼원촉매 및 산소센서</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-17">
+          <div class="q-stem">자신은 변하지 않으면서 다른 물질의 화학반응을 촉진시키는 물질로 가솔린 엔진의 유해 배기가스인 일산화탄소(CO), 탄화수소(HC), 질소산화물(NOx)을 정화시키는 장치를 무엇이라고 하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">삼원촉매 또는 TWC</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 자신은 소모되지 않으면서 배기가스 중 유해가스 3종(CO, HC, NOx)을 산화·환원 반응시켜 무해한 가스로 바꾸는 정화 장치입니다.</p>
+          <p><strong>• 암기 팁:</strong> 유해가스 3가지(CO, HC, NOx)를 한 번에 잡는다 = 삼원촉매(TWC).</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 18번</span>
+          <span class="q-tag">삼원촉매 및 산소센서</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-18">
+          <div class="q-stem">다음 아래 들어갈 내용을 쓰시오. CO, HC, NOx → CO₂, H₂O, (   )<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">N₂ (질소)</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 삼원촉매 내부에서 산화 반응(CO → CO₂, HC → H₂O + CO₂)과 환원 반응(NOx → N₂ + O₂)이 동시에 일어나 무해한 질소(N₂)가 생성됩니다.</p>
+          <p><strong>• 암기 팁:</strong> C는 CO₂로, H는 H₂O로, N은 N₂로!</p>
+        </div>
+      </div><div class="diagram-box part5-fig"><svg viewBox="0 0 640 330" role="img" aria-label="촉매는 배기 온도가 활성개시온도(LOT, 약 250~350℃)에 도달해야 정화가 시작되며, 엔진에 가까울수록 빨리 데워진다" style="width:100%;height:auto;color:#1a1a1a"><defs><marker id="p5ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect x="210.0" y="40" width="60.0" height="230" fill="#2b5d8a" opacity="0.12"/><line x1="60" y1="270" x2="300" y2="270" stroke="currentColor"/><line x1="60" y1="270" x2="60" y2="40" stroke="currentColor"/><path d="M60.0,270.0 L62.4,270.0 L64.8,270.0 L67.2,270.0 L69.6,270.0 L72.0,270.0 L74.4,270.0 L76.8,270.0 L79.2,270.0 L81.6,270.0 L84.0,270.0 L86.4,270.0 L88.8,270.0 L91.2,270.0 L93.6,270.0 L96.0,270.0 L98.4,270.0 L100.8,270.0 L103.2,270.0 L105.6,270.0 L108.0,270.0 L110.4,270.0 L112.8,270.0 L115.2,270.0 L117.6,270.0 L120.0,270.0 L122.4,270.0 L124.8,270.0 L127.2,270.0 L129.6,269.9 L132.0,269.9 L134.4,269.9 L136.8,269.9 L139.2,269.9 L141.6,269.9 L144.0,269.8 L146.4,269.8 L148.8,269.8 L151.2,269.7 L153.6,269.7 L156.0,269.6 L158.4,269.5 L160.8,269.4 L163.2,269.3 L165.6,269.2 L168.0,269.0 L170.4,268.8 L172.8,268.6 L175.2,268.3 L177.6,268.0 L180.0,267.6 L182.4,267.1 L184.8,266.5 L187.2,265.9 L189.6,265.1 L192.0,264.1 L194.4,263.0 L196.8,261.6 L199.2,260.0 L201.6,258.1 L204.0,255.9 L206.4,253.3 L208.8,250.2 L211.2,246.7 L213.6,242.6 L216.0,237.9 L218.4,232.5 L220.8,226.5 L223.2,219.7 L225.6,212.2 L228.0,203.9 L230.4,195.1 L232.8,185.6 L235.2,175.7 L237.6,165.4 L240.0,155.0 L242.4,144.6 L244.8,134.3 L247.2,124.4 L249.6,114.9 L252.0,106.1 L254.4,97.8 L256.8,90.3 L259.2,83.5 L261.6,77.5 L264.0,72.1 L266.4,67.4 L268.8,63.3 L271.2,59.8 L273.6,56.7 L276.0,54.1 L278.4,51.9 L280.8,50.0 L283.2,48.4 L285.6,47.0 L288.0,45.9 L290.4,44.9 L292.8,44.1 L295.2,43.5 L297.6,42.9 L300.0,42.4" fill="none" stroke="#2b5d8a" stroke-width="2"/><text x="54" y="159.0" text-anchor="end" font-size="11" fill="currentColor">50%</text><text x="54" y="44.0" text-anchor="end" font-size="11" fill="currentColor">100%</text><text x="240.0" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2b5d8a">LOT: 정화율 50% 도달</text><text x="240.0" y="288" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">배기가스 온도 (℃)</text><text x="240.0" y="32" text-anchor="middle" font-size="11.5" fill="currentColor">약 250~350℃</text><text x="296.0" y="256" text-anchor="start" font-size="11" fill="currentColor">승온 시간 →</text><rect x="370" y="30" width="240" height="40" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="490.0" y="55.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">엔진 배기 출구</text><path d="M490.0,70 L490.0,96" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#p5ar4)"/><rect x="370" y="96" width="240" height="46" rx="7" fill="#fff" stroke="#2b5d8a" stroke-width="2.6"/><text x="490.0" y="115.0" text-anchor="middle" font-size="14" font-weight="700" fill="#2b5d8a">MCC · 매니폴드 일체</text><text x="490.0" y="132.0" text-anchor="middle" font-size="11.5" fill="currentColor">엔진에 가장 가까움 → 가장 빨리 데워짐</text><path d="M490.0,142 L490.0,168" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#p5ar4)"/><text x="530.0" y="160" text-anchor="middle" font-size="11.5" fill="currentColor">배기 흐름</text><rect x="370" y="168" width="240" height="46" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="490.0" y="187.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">WCC · 웜업 촉매</text><text x="490.0" y="204.0" text-anchor="middle" font-size="11.5" fill="currentColor">시동 직후 빨리 활성화</text><path d="M490.0,214 L490.0,240" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#p5ar4)"/><rect x="370" y="240" width="240" height="46" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="490.0" y="259.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">UCC · 언더플로어</text><text x="490.0" y="276.0" text-anchor="middle" font-size="11.5" fill="currentColor">차량 하부, 가장 늦게 데워짐</text><text x="320" y="312" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">활성 성분: 백금(Pt)·팔라듐(Pd) = 산화 / 로듐(Rh) = 환원</text></svg><p class="diagram-caption">그림 정리 4: 촉매는 배기 온도가 약 250~350℃(LOT)에 이르러야 정화율 50%에 도달하며, 엔진에 가까운 MCC가 가장 빨리 데워진다.</p></div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 19번</span>
+          <span class="q-tag">삼원촉매 및 산소센서</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-19">
+          <div class="q-stem">촉매는 일정 온도에 도달되어야 기능을 발휘할 수 있는데 촉매의 정화 효율이 50%가 되는 시점의 온도를 무엇이라고 하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">활성개시온도 또는 LOT</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 촉매는 차가울 때 반응하지 않으며, 배기가스 열을 받아 약 250~350℃에 도달해 정화율이 50%를 넘어서는 순간부터 급격히 정화가 시작됩니다. 이 기준 온도를 LOT라고 합니다.</p>
+          <p><strong>• 암기 팁:</strong> 촉매에 불이 켜지는(Light-Off) 50% 기준 온도 = 활성개시온도(LOT).</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 20번</span>
+          <span class="q-tag">삼원촉매 및 산소센서</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-20">
+          <div class="q-stem">촉매 물질이 활성 성분으로 무엇을 사용하는지 쓰시오.<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">로듐(Rh), 백금(Pt), 팔라듐(Pd)</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 로듐(Rh)은 NOx를 N₂로 바꾸는 환원 촉매이며, 백금(Pt)과 팔라듐(Pd)은 CO와 HC를 CO₂와 H₂O로 바꾸는 산화 촉매 역할을 합니다.</p>
+          <p><strong>• 암기 팁:</strong> '백·팔·로' (백금, 팔라듐은 산화 / 로듐은 환원!).</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 21번</span>
+          <span class="q-tag">삼원촉매 및 산소센서</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-21">
+          <div class="q-stem">산소 센서를 이용한 연료 분사량 피드백 제어 시 NOx, CO, HC의 정화율이 가장 높은 영역은 어디인가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">λ = 1 (이론공연비 영역)</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 공연비가 희박하면 NOx 정화율이 급감하고, 농후하면 CO·HC 정화율이 급감합니다. 세 가지 모두 90% 이상 동시에 정화되는 좁은 창(Window)이 바로 λ = 1(14.7:1)입니다.</p>
+          <p><strong>• 암기 팁:</strong> 삼원촉매의 절대 공식 = λ = 1!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 22번</span>
+          <span class="q-tag">삼원촉매 및 산소센서</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-22">
+          <div class="q-stem">배기 라인의 촉매 설치 위치에 따라 3가지를 쓰시오.<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">MCC, WCC, UCC</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 냉시동 시 LOT에 빨리 도달하기 위해 촉매를 엔진에 가깝게 배치합니다. MCC(배기 매니폴드 일체형), WCC(매니폴드 직후방 웜업용 촉매), UCC(차체 바닥 언더플로어 메인 촉매)로 구분됩니다.</p>
+          <p><strong>• 암기 팁:</strong> 위에서 아래로 '매-웜-언' → MCC(매니폴드) → WCC(웜업) → UCC(언더플로어).</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 23번</span>
+          <span class="q-tag">삼원촉매 및 산소센서</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-23">
+          <div class="q-stem">삼원 촉매의 정화율을 최대로 높이기 위한 센서는 무엇인가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">산소센서</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 촉매가 λ = 1 영역에서 작동하도록 배기가스 중 잔류 산소 농도를 검출해 ECU에 피드백 신호를 보내 연료 분사량을 보정하게 합니다.</p>
+          <p><strong>• 암기 팁:</strong> λ = 1 파수꾼 = 산소센서.</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 24번</span>
+          <span class="q-tag">삼원촉매 및 산소센서</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-24">
+          <div class="q-stem">이론 공연비 부근에서 출력 전압이 급격하게 변화하며, 대기의 산소 농도와 배기가스 중의 산소 농도를 비교하여 출력 전압을 발생시키는 일종의 발전기를 무엇이라고 하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">지르코니아 형식</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 고체 전해질인 산화지르코니아(ZrO₂) 내·외부의 산소 농도 차이에 의해 산소 이온이 이동하면서 스스로 기전력(약 0.1V ~ 0.9V)을 발생시키는 발전기식 센서입니다.</p>
+          <p><strong>• 암기 팁:</strong> 스스로 전압을 만드는 발전기 = 지르코니아!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 1 · 25번</span>
+          <span class="q-tag">삼원촉매 및 산소센서</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P1-25">
+          <div class="q-stem">이론 공연비 부근에서 저항값이 급격하게 변화하는 일종의 가변 저항기를 무엇이라고 하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">티타니아 형식</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 산화티타늄(TiO₂) 소자가 배기가스의 산소 농도에 따라 내부 저항값이 변하는 성질을 이용합니다. 스스로 전압을 만들지 못하므로 ECU에서 기준 전압(1V 또는 5V)을 인가해 전압 강하를 읽습니다.</p>
+          <p><strong>• 암기 팁:</strong> 저항이 변하는 가변저항 = 티타니아!</p>
+        </div>
+      </div><div class="diagram-box part5-fig"><svg viewBox="0 0 640 340" role="img" aria-label="삼원촉매는 λ=1 근처에서 CO·HC·NOx를 동시에 많이 줄이고, 지르코니아 센서 전압은 λ=1에서 0.45V로 꺾인다" style="width:100%;height:auto;color:#1a1a1a"><defs><marker id="p5ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><line x1="60" y1="280" x2="300" y2="280" stroke="currentColor"/><line x1="60" y1="280" x2="60" y2="50" stroke="currentColor"/><text x="52" y="169.0" text-anchor="end" font-size="11" fill="currentColor">50%</text><text x="52" y="54.0" text-anchor="end" font-size="11" fill="currentColor">100%</text><line x1="60" y1="165.0" x2="300" y2="165.0" stroke="currentColor" stroke-dasharray="3 4" opacity="0.5"/><path d="M60.0,280.0 L62.0,280.0 L64.0,280.0 L66.0,280.0 L68.0,280.0 L70.0,280.0 L72.0,280.0 L74.0,280.0 L76.0,280.0 L78.0,280.0 L80.0,280.0 L82.0,280.0 L84.0,280.0 L86.0,280.0 L88.0,280.0 L90.0,280.0 L92.0,280.0 L94.0,280.0 L96.0,280.0 L98.0,280.0 L100.0,280.0 L102.0,280.0 L104.0,280.0 L106.0,280.0 L108.0,280.0 L110.0,280.0 L112.0,279.9 L114.0,279.9 L116.0,279.9 L118.0,279.9 L120.0,279.8 L122.0,279.8 L124.0,279.7 L126.0,279.6 L128.0,279.4 L130.0,279.2 L132.0,279.0 L134.0,278.6 L136.0,278.1 L138.0,277.5 L140.0,276.6 L142.0,275.4 L144.0,273.9 L146.0,271.8 L148.0,269.1 L150.0,265.5 L152.0,260.9 L154.0,254.9 L156.0,247.4 L158.0,238.0 L160.0,226.8 L162.0,213.5 L164.0,198.5 L166.0,182.1 L168.0,165.0 L170.0,147.9 L172.0,131.5 L174.0,116.5 L176.0,103.2 L178.0,92.0 L180.0,82.6 L182.0,75.1 L184.0,69.1 L186.0,64.5 L188.0,60.9 L190.0,58.2 L192.0,56.1 L194.0,54.6 L196.0,53.4 L198.0,52.5 L200.0,51.9 L202.0,51.4 L204.0,51.0 L206.0,50.8 L208.0,50.6 L210.0,50.4 L212.0,50.3 L214.0,50.2 L216.0,50.2 L218.0,50.1 L220.0,50.1 L222.0,50.1 L224.0,50.1 L226.0,50.0 L228.0,50.0 L230.0,50.0 L232.0,50.0 L234.0,50.0 L236.0,50.0 L238.0,50.0 L240.0,50.0 L242.0,50.0 L244.0,50.0 L246.0,50.0 L248.0,50.0 L250.0,50.0 L252.0,50.0 L254.0,50.0 L256.0,50.0 L258.0,50.0 L260.0,50.0 L262.0,50.0 L264.0,50.0 L266.0,50.0 L268.0,50.0 L270.0,50.0 L272.0,50.0 L274.0,50.0 L276.0,50.0 L278.0,50.0 L280.0,50.0 L282.0,50.0 L284.0,50.0 L286.0,50.0 L288.0,50.0 L290.0,50.0 L292.0,50.0 L294.0,50.0 L296.0,50.0 L298.0,50.0 L300.0,50.0" fill="none" stroke="currentColor" stroke-width="2"/><path d="M60.0,50.0 L62.0,50.0 L64.0,50.0 L66.0,50.0 L68.0,50.0 L70.0,50.0 L72.0,50.0 L74.0,50.0 L76.0,50.0 L78.0,50.0 L80.0,50.0 L82.0,50.0 L84.0,50.0 L86.0,50.0 L88.0,50.0 L90.0,50.0 L92.0,50.0 L94.0,50.0 L96.0,50.0 L98.0,50.0 L100.0,50.0 L102.0,50.0 L104.0,50.0 L106.0,50.0 L108.0,50.0 L110.0,50.0 L112.0,50.0 L114.0,50.0 L116.0,50.0 L118.0,50.0 L120.0,50.0 L122.0,50.0 L124.0,50.0 L126.0,50.0 L128.0,50.0 L130.0,50.0 L132.0,50.0 L134.0,50.0 L136.0,50.1 L138.0,50.1 L140.0,50.1 L142.0,50.1 L144.0,50.2 L146.0,50.2 L148.0,50.3 L150.0,50.4 L152.0,50.6 L154.0,50.8 L156.0,51.0 L158.0,51.4 L160.0,51.9 L162.0,52.5 L164.0,53.4 L166.0,54.6 L168.0,56.1 L170.0,58.2 L172.0,60.9 L174.0,64.5 L176.0,69.1 L178.0,75.1 L180.0,82.6 L182.0,92.0 L184.0,103.2 L186.0,116.5 L188.0,131.5 L190.0,147.9 L192.0,165.0 L194.0,182.1 L196.0,198.5 L198.0,213.5 L200.0,226.8 L202.0,238.0 L204.0,247.4 L206.0,254.9 L208.0,260.9 L210.0,265.5 L212.0,269.1 L214.0,271.8 L216.0,273.9 L218.0,275.4 L220.0,276.6 L222.0,277.5 L224.0,278.1 L226.0,278.6 L228.0,279.0 L230.0,279.2 L232.0,279.4 L234.0,279.6 L236.0,279.7 L238.0,279.8 L240.0,279.8 L242.0,279.9 L244.0,279.9 L246.0,279.9 L248.0,279.9 L250.0,280.0 L252.0,280.0 L254.0,280.0 L256.0,280.0 L258.0,280.0 L260.0,280.0 L262.0,280.0 L264.0,280.0 L266.0,280.0 L268.0,280.0 L270.0,280.0 L272.0,280.0 L274.0,280.0 L276.0,280.0 L278.0,280.0 L280.0,280.0 L282.0,280.0 L284.0,280.0 L286.0,280.0 L288.0,280.0 L290.0,280.0 L292.0,280.0 L294.0,280.0 L296.0,280.0 L298.0,280.0 L300.0,280.0" fill="none" stroke="#2b5d8a" stroke-width="2"/><text x="76.00000000000001" y="238.6" text-anchor="middle" font-size="11.5" fill="currentColor">CO·HC</text><text x="283.99999999999994" y="73.0" text-anchor="middle" font-size="11.5" fill="#2b5d8a">NOx</text><line x1="180.00000000000003" y1="40" x2="180.00000000000003" y2="280" stroke="currentColor" stroke-dasharray="4 4"/><text x="180.00000000000003" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">λ=1 최대 정화창</text><text x="60" y="298" text-anchor="start" font-size="11.5" fill="currentColor">농후</text><text x="300" y="298" text-anchor="end" font-size="11.5" fill="currentColor">희박</text><text x="180.0" y="314" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">촉매 정화율 (λ)</text><line x1="380" y1="280" x2="600" y2="280" stroke="currentColor"/><line x1="380" y1="280" x2="380" y2="50" stroke="currentColor"/><text x="372" y="77.0" text-anchor="end" font-size="11" fill="currentColor">0.9V</text><text x="372" y="180.5" text-anchor="end" font-size="11" fill="currentColor">0.45V</text><text x="372" y="261.0" text-anchor="end" font-size="11" fill="currentColor">0.1V</text><path d="M380.0,73.0 L381.8,73.0 L383.7,73.0 L385.5,73.0 L387.3,73.0 L389.2,73.0 L391.0,73.0 L392.8,73.0 L394.7,73.0 L396.5,73.0 L398.3,73.0 L400.2,73.0 L402.0,73.0 L403.8,73.0 L405.7,73.0 L407.5,73.0 L409.3,73.0 L411.2,73.0 L413.0,73.0 L414.8,73.0 L416.7,73.0 L418.5,73.0 L420.3,73.0 L422.2,73.0 L424.0,73.0 L425.8,73.0 L427.7,73.0 L429.5,73.0 L431.3,73.0 L433.2,73.0 L435.0,73.0 L436.8,73.0 L438.7,73.0 L440.5,73.0 L442.3,73.0 L444.2,73.0 L446.0,73.0 L447.8,73.0 L449.7,73.0 L451.5,73.1 L453.3,73.1 L455.2,73.1 L457.0,73.2 L458.8,73.3 L460.7,73.5 L462.5,73.7 L464.3,74.0 L466.2,74.4 L468.0,75.0 L469.8,75.9 L471.7,77.2 L473.5,79.1 L475.3,81.7 L477.2,85.4 L479.0,90.5 L480.8,97.5 L482.7,106.6 L484.5,118.1 L486.3,132.0 L488.2,147.9 L490.0,165.0 L491.8,182.1 L493.7,198.0 L495.5,211.9 L497.3,223.4 L499.2,232.5 L501.0,239.5 L502.8,244.6 L504.7,248.3 L506.5,250.9 L508.3,252.8 L510.2,254.1 L512.0,255.0 L513.8,255.6 L515.7,256.0 L517.5,256.3 L519.3,256.5 L521.2,256.7 L523.0,256.8 L524.8,256.9 L526.7,256.9 L528.5,256.9 L530.3,257.0 L532.2,257.0 L534.0,257.0 L535.8,257.0 L537.7,257.0 L539.5,257.0 L541.3,257.0 L543.2,257.0 L545.0,257.0 L546.8,257.0 L548.7,257.0 L550.5,257.0 L552.3,257.0 L554.2,257.0 L556.0,257.0 L557.8,257.0 L559.7,257.0 L561.5,257.0 L563.3,257.0 L565.2,257.0 L567.0,257.0 L568.8,257.0 L570.7,257.0 L572.5,257.0 L574.3,257.0 L576.2,257.0 L578.0,257.0 L579.8,257.0 L581.7,257.0 L583.5,257.0 L585.3,257.0 L587.2,257.0 L589.0,257.0 L590.8,257.0 L592.7,257.0 L594.5,257.0 L596.3,257.0 L598.2,257.0 L600.0,257.0" fill="none" stroke="#2b5d8a" stroke-width="2"/><text x="416.6666666666667" y="63.0" text-anchor="middle" font-size="11.5" fill="currentColor">농후 (산소 적음)</text><text x="563.3333333333335" y="247.0" text-anchor="middle" font-size="11.5" fill="currentColor">희박 (산소 많음)</text><line x1="490.0" y1="40" x2="490.0" y2="280" stroke="currentColor" stroke-dasharray="4 4"/><text x="490.0" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2b5d8a">λ=1 → 0.45V</text><text x="490.0" y="314" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">지르코니아 산소센서 출력 (λ)</text></svg><p class="diagram-caption">그림 정리 3: 삼원촉매는 λ=1 부근에서 CO·HC·NOx를 함께 잘 줄이고, 지르코니아 센서는 λ=1에서 0.45V로 꺾여 농후와 희박을 구분한다.</p></div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 1번</span>
+          <span class="q-tag">산소센서 및 EGR·VVT</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-01">
+          <div class="q-stem">산소 센서의 활성화 온도 도달 시간을 줄이기 위해 히터 전원이 어떤 제어를 통하여 작동하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">PWM</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 냉시동 시 히터에 100% 전원을 계속 주면 열충격으로 지르코니아 소자가 깨질 수 있으므로, ECU가 듀티비(전원 인가 시간 폭)를 조절하는 PWM 제어로 안전하고 빠르게 승온시킵니다.</p>
+          <p><strong>• 암기 팁:</strong> 히터 온도 조절은 듀티 제어 = PWM.</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 2번</span>
+          <span class="q-tag">산소센서 및 EGR·VVT</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-02">
+          <div class="q-stem">산소 센서는 산화지르코니아의 내·외부 벽에 어떤 물질을 코팅하여 제작하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">백금</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 산소 이온의 이동을 돕는 전극 역할과 동시에 배기가스 중 미연소 성분을 산화시켜 센서 반응 속도를 높이는 촉매 역할을 위해 다공성 백금을 코팅합니다.</p>
+          <p><strong>• 암기 팁:</strong> 센서 전극도 귀금속 백금!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 3번</span>
+          <span class="q-tag">산소센서 및 EGR·VVT</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-03">
+          <div class="q-stem">지르코니아 산소센서는 내부저항이 작기 때문에 무엇을 측정해서는 안 되는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">내부저항</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 지르코니아 소자는 온도가 올라가면 내부저항이 수십 Ω 수준으로 매우 작아집니다. 여기에 멀티미터(저항 레인지)를 대면 테스터 내부 배터리의 전류가 소자로 흘러 소자가 파손되므로 반드시 전압만 측정해야 합니다.</p>
+          <p><strong>• 암기 팁:</strong> 지르코니아는 발전기이므로 전압만 재고 내부저항은 절대 금지!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 4번</span>
+          <span class="q-tag">산소센서 및 EGR·VVT</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-04">
+          <div class="q-stem">배기가스를 재순환시켜 질소산화물을 줄여주는 밸브는 무엇인가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">EGR밸브</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 불활성 배기가스(CO₂, H₂O) 일부를 흡기로 되돌려 연소실의 최고 연소 온도를 낮춤으로써 고온에서 생성되는 NOx를 억제합니다.</p>
+          <p><strong>• 암기 팁:</strong> 배기가스 재순환 = EGR 밸브.</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 5번</span>
+          <span class="q-tag">산소센서 및 EGR·VVT</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-05">
+          <div class="q-stem">높은 온도 및 산소량이 많은 희박한 혼합비의 연소 상태에서 다량으로 생성되는 물질은 무엇인가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">NOx 또는 질소산화물</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 공기 중의 질소(N₂)와 산소(O₂)는 평소엔 반응하지 않지만, 연소실 온도가 약 1,800~2,000℃ 이상 올라가고 산소가 남으면 결합하여 NOx가 급증합니다.</p>
+          <p><strong>• 암기 팁:</strong> 고온 + 산소 과잉 = NOx!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 6번</span>
+          <span class="q-tag">산소센서 및 EGR·VVT</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-06">
+          <div class="q-stem">배기가스 재순환장치가 작동되는 조건 2가지를 쓰시오.<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">① 냉각수 온도 65℃ 이상 ② 중속 이상</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 냉간 시동(65℃ 미만)이나 공회전·급가속 시에 EGR이 열리면 연소가 불안정해져 시동이 꺼지거나 출력이 떨어지므로, 엔진이 충분히 워밍업된 후 정속·중부하 영역에서만 작동합니다.</p>
+          <p><strong>• 암기 팁:</strong> '65도 이상, 중속 이상'!</p>
+        </div>
+      </div><div class="diagram-box part5-fig"><svg viewBox="0 0 640 330" role="img" aria-label="밸브 오버랩이 커지면 배기가 실린더 안에 남아 내부 EGR이 되고, 광역 센서는 λ에 비례하는 직선 출력을 낸다" style="width:100%;height:auto;color:#1a1a1a"><defs><marker id="p5ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><text x="160" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">밸브 오버랩 (크랭크 각도)</text><rect x="50" y="90" width="200" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="150" y="106" text-anchor="middle" font-size="11" fill="currentColor"></text><rect x="60" y="90" width="130" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="60" y="84" text-anchor="start" font-size="11.5" fill="currentColor">배기 밸브 열림</text><rect x="135" y="150" width="150" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="285" y="146" text-anchor="end" font-size="11.5" fill="currentColor">흡기 밸브 열림</text><rect x="135" y="90" width="55" height="82" fill="#2b5d8a" opacity="0.18"/><text x="162" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#2b5d8a">오버랩</text><line x1="162" y1="70" x2="162" y2="200" stroke="currentColor" stroke-dasharray="4 4"/><text x="162" y="62" text-anchor="middle" font-size="11.5" fill="currentColor">상사점 TDC</text><text x="150" y="236" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">VVT로 오버랩 확대 → 내부 EGR 증가 (9번)</text><text x="150" y="256" text-anchor="middle" font-size="11.5" fill="currentColor">저속: 오버랩 최소 (안정 연소) / 고속: 오버랩 확대 (8번)</text><text x="485" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">광역 산소센서 리니어 출력</text><line x1="370" y1="230" x2="600" y2="230" stroke="currentColor"/><line x1="370" y1="230" x2="370" y2="60" stroke="currentColor"/><line x1="370" y1="145.0" x2="600" y2="145.0" stroke="currentColor" stroke-dasharray="3 4" opacity="0.5"/><path d="M370.0,215.0 L600.0,75.0" fill="none" stroke="#2b5d8a" stroke-width="2"/><text x="378.0" y="207.0" text-anchor="start" font-size="11.5" fill="currentColor">λ=0.7 농후</text><text x="485.0" y="248" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">λ=1.0 (Ip=0mA)</text><text x="596.0" y="67.0" text-anchor="end" font-size="11.5" fill="currentColor">λ&gt;1 희박</text><text x="485.0" y="266" text-anchor="middle" font-size="12" fill="currentColor">λ (공기과잉률)</text><text x="360" y="54" text-anchor="start" font-size="11.5" fill="currentColor">Ip (mA)</text><text x="485" y="292" text-anchor="middle" font-size="11.5" fill="currentColor">직선이라 λ 전 구간을 연속으로 읽음 (10·11번)</text></svg><p class="diagram-caption">그림 정리 5: 밸브 오버랩을 크게 하면 배기가 실린더에 남아 내부 EGR이 된다. 광역 센서는 λ에 비례하는 직선 출력을 낸다.</p></div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 7번</span>
+          <span class="q-tag">산소센서 및 EGR·VVT</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-07">
+          <div class="q-stem">흡기와 배기밸브가 상사점 부근에서 동시에 열려 있는 동안 크랭크축의 이동 각을 무엇이라고 하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">밸브 오버랩</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 배기 행정 말(상사점 전)에 흡기밸브가 미리 열리고, 흡기 행정 초(상사점 후)까지 배기밸브가 늦게 닫히면서 두 밸브가 동시에 열리는 구간입니다.</p>
+          <p><strong>• 암기 팁:</strong> 두 밸브가 겹친다(Overlap) = 밸브 오버랩.</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 8번</span>
+          <span class="q-tag">산소센서 및 EGR·VVT</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-08">
+          <div class="q-stem">저속 구간에서는 밸브 오버랩을 최소화하여 안정된 연소를 유도하여 공회전 속도를 낮춤으로써 연비를 향상시킬 수 있다. 반면 고속 구간으로 갈수록 밸브 개폐 속도가 빠르기 때문에 연소실에 충분한 혼합비가 유입될 수 있는 시간적인 여유가 없으므로 밸브 오버랩을 크게 제어하는 시스템을 무엇이라고 하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">VVT 시스템</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 엔진 회전수(RPM)와 부하에 따라 캠축의 위상(개폐 시기)을 유압 또는 모터로 변경해 저속 안정성과 고속 체적효율을 모두 잡는 장치입니다.</p>
+          <p><strong>• 암기 팁:</strong> 밸브 타이밍을 가변 제어 = VVT.</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 9번</span>
+          <span class="q-tag">산소센서 및 EGR·VVT</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-09">
+          <div class="q-stem">배기밸브가 열린 상태에서 피스톤이 상사점에 도달하기 전에 흡기밸브가 열리게 진각하였으므로 배기가스의 일부가 흡기 쪽으로 빠져나갔다가 흡기 밸브가 열렸을 때 신기(새로운 공기)와 함께 연소실로 유입되어 펌핑 로스 저감 효과 및 EGR 효과가 발생함으로써 NOx를 저감시키는 것을 무엇이라고 하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">내부 EGR</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 별도의 외부 EGR 파이프나 밸브 없이, VVT 제어로 밸브 오버랩을 크게 만들어 연소실 내부에서 잔류 배기가스를 신기와 섞어 연소 온도를 낮추고 펌핑 로스를 줄이는 방식입니다.</p>
+          <p><strong>• 암기 팁:</strong> 엔진 내부 밸브 조절로 EGR 효과 내기 = 내부 EGR.</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 10번</span>
+          <span class="q-tag">산소센서 및 EGR·VVT</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-10">
+          <div class="q-stem">가솔린 엔진에서 사용하는 바이너리(Binary) 산소 센서는 이론 공연비(λ = 1) 전후를 제외한 나머지 공연비 영역에서 출력되는 전압 폭이 아주 작기 때문에, 희박 영역별 혼합비를 검출할 수 없다. 따라서 넓은 범위의 희박 구간을 감지할 수 있는 센서를 무엇이라고 하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">광역산소센서 또는 람다센서</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 네른스트 셀(기준 셀)과 펌핑 셀 두 개를 결합하여, 배기가스 중 산소를 퍼내거나 넣어주면서 그에 필요한 펌핑 전류(Ip)를 측정해 농후(λ &lt; 1)부터 초희박(λ &gt; 1)까지 전 영역의 정확한 공연비를 검출합니다.</p>
+          <p><strong>• 암기 팁:</strong> 넓은(광역) 공연비 영역을 읽는 광역산소센서(람다센서).</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 11번</span>
+          <span class="q-tag">산소센서 및 EGR·VVT</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-11">
+          <div class="q-stem">광역산소센서의 방식은 무엇인가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">리니어 형식</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 계단처럼 뚝뚝 끊기는 스위칭(Binary) 방식과 달리, 공기과잉률(λ) 변화에 비례해 전류/전압 신호가 직선(Linear)으로 매끄럽게 변합니다.</p>
+          <p><strong>• 암기 팁:</strong> 그래프가 직선으로 쭉 뻗는다 = 리니어 형식!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 12번</span>
+          <span class="q-tag">산소센서 및 EGR·VVT</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-12">
+          <div class="q-stem">람다 센서는 배기 중의 산소 농도를 측정하여 어떤 센서와 함께 EGR을 정밀하게 제어하고 분사량을 정밀 제어하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">공기유량센서(MAFS)</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 흡입되는 실제 공기 질량(MAFS)을 먼저 계측해 기본 분사량과 EGR량을 정하고, 배기 쪽 람다센서로 실제 연소 후 산소 농도를 피드백 받아 오차를 정밀 보정합니다.</p>
+          <p><strong>• 암기 팁:</strong> 들어오는 공기(MAFS) + 나가는 산소(람다센서) 환상의 콤비!</p>
+        </div>
+      </div><div class="diagram-box part5-fig"><svg viewBox="0 0 680 320" role="img" aria-label="디젤 배기는 DOC에서 산화되고 DPF에서 매연이 포집되며, 요소수 SCR에서 NOx가 N2와 H2O로 환원된다" style="width:100%;height:auto;color:#1a1a1a"><defs><marker id="p5ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect x="10" y="110" width="90" height="60" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="55.0" y="145.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">엔진</text><path d="M100,140 L125,140" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#p5ar6)"/><rect x="125" y="110" width="105" height="60" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="177.5" y="136.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">DOC</text><text x="177.5" y="153.0" text-anchor="middle" font-size="11.5" fill="currentColor">디젤산화촉매</text><path d="M230,140 L255,140" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#p5ar6)"/><rect x="255" y="110" width="130" height="60" rx="7" fill="#fff" stroke="#2b5d8a" stroke-width="2.6"/><text x="320.0" y="136.0" text-anchor="middle" font-size="14" font-weight="700" fill="#2b5d8a">DPF</text><text x="320.0" y="153.0" text-anchor="middle" font-size="11.5" fill="currentColor">16g·500km·15h 재생</text><path d="M385,140 L410,140" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#p5ar6)"/><rect x="410" y="110" width="125" height="60" rx="7" fill="#fff" stroke="#2b5d8a" stroke-width="2.6"/><text x="472.5" y="136.0" text-anchor="middle" font-size="14" font-weight="700" fill="#2b5d8a">UREA-SCR</text><text x="472.5" y="153.0" text-anchor="middle" font-size="11.5" fill="currentColor">NOx → N2 + H2O</text><path d="M535,140 L560,140" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#p5ar6)"/><rect x="560" y="110" width="110" height="60" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="615.0" y="136.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">배기 출구</text><text x="615.0" y="153.0" text-anchor="middle" font-size="11.5" fill="currentColor">무해 가스</text><rect x="410" y="30" width="125" height="44" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="472.5" y="57.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">요소수 분사</text><path d="M472,74 L472,110" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#p5ar6)"/><text x="492" y="96" text-anchor="middle" font-size="11.5" fill="currentColor">NH3</text><path d="M290,110 L290,82 L350,82 L350,110" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"/><text x="320" y="74" text-anchor="middle" font-size="11.5" fill="currentColor">차압센서 ΔP (DPF 전·후)</text><rect x="335" y="200" width="120" height="36" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="395.0" y="223.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">전방 NOx 센서</text><path d="M395,200 L395,170" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"/><rect x="555" y="200" width="120" height="36" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="615.0" y="223.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">후방 NOx 센서</text><path d="M615,200 L615,170" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"/><path d="M300,170 L300,262 L212,262" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#p5ar6)"/><text x="255" y="252" text-anchor="middle" font-size="11.5" fill="currentColor">저압 EGR</text><rect x="10" y="240" width="200" height="44" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="110.0" y="267.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">과급기 컴프레서 전단</text><text x="340" y="300" text-anchor="middle" font-size="11.5" fill="currentColor">전방 → 후방 NOx 비교로 정화율 감시, 이상 시 DTC (21번)</text></svg><p class="diagram-caption">그림 정리 6: 디젤 배기는 DOC에서 산화되고 DPF에서 매연이 포집되며, 요소수를 분사한 SCR에서 NOx가 N2와 H2O로 환원된다.</p></div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 13번</span>
+          <span class="q-tag">디젤 후처리장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-13">
+          <div class="q-stem">DPF 시작과 끝 부분의 압력 차이를 감지하는 센서는 무엇인가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">차압센서</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> DPF에 매연(PM)이 많이 쌓이면 필터가 막혀 전단 압력이 높아지고 후단 압력이 낮아집니다. 이 압력 차이(ΔP)를 계산해 PM 포집량(g)을 추정하고 재생 시점을 결정합니다.</p>
+          <p><strong>• 암기 팁:</strong> 압력 차이를 재는 센서 = 차압센서.</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 14번</span>
+          <span class="q-tag">디젤 후처리장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-14">
+          <div class="q-stem">다음 DPF 재생을 위한 기준을 쓰시오. (① 차압에 의한 기준, ② 주행거리에 의한 기준, ③ 주행시간에 의한 기준)<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">① 차압에 의한 기준: 16g ② 주행거리에 의한 기준: 500km ③ 주행시간에 의한 기준: 15시간</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 차압센서로 계산된 PM 퇴적량이 16g에 도달하거나, 단거리 시내 주행 등으로 재생이 안 된 채 500km 또는 15시간이 경과하면 ECU가 사후분사를 실시해 배기 온도를 600℃ 이상 높여 매연을 태워버립니다.</p>
+          <p><strong>• 암기 팁:</strong> 숫자 암기 '16g / 500km / 15시간' (16 - 500 - 15!).</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 15번</span>
+          <span class="q-tag">디젤 후처리장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-15">
+          <div class="q-stem">DPF가 장착된 경우 DPF 후단에 설치되어 깨끗한 배기가스를 추출하여 과급기의 펌프 전단에 공급하는 방식을 무엇이라고 하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">저압 EGR</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> DPF를 거쳐 PM이 제거된 깨끗하고 온도가 낮은 배기가스를 터보 앞단(저압부)으로 보냅니다. 터보의 압력 에너지를 빼앗지 않아 출력·연비가 좋고, EGR 쿨러가 매연으로 막힐 염려가 적습니다.</p>
+          <p><strong>• 암기 팁:</strong> DPF 뒤쪽(압력이 낮은 곳)에서 뽑아 쓰니까 저압 EGR!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 16번</span>
+          <span class="q-tag">디젤 후처리장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-16">
+          <div class="q-stem">선택적 환원 촉매에서 요소수를 분사하여 배기가스 중 NOx를 환원시키는 시스템을 무엇이라고 하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">UREA-SCR</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 배기관에 요소수(우레아 수용액)를 분사하면 배기열에 의해 암모니아(NH₃)로 분해되고, 이 암모니아가 SCR 촉매에서 NOx와 반응해 무해한 질소(N₂)와 물(H₂O)로 환원됩니다.</p>
+          <p><strong>• 암기 팁:</strong> 요소수(Urea)를 쓰는 SCR = UREA-SCR.</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 17번</span>
+          <span class="q-tag">디젤 후처리장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-17">
+          <div class="q-stem">선택적 환원 촉매에서 환원제로 경유(HC, hydro carbon)를 사용하는 시스템을 무엇이라고 하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">HC-SCR</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 별도의 요소수 탱크 없이 연료인 경유(HC)를 배기관에 후분사하여 환원제로 쓰는 방식(LNT/HC-SCR 계열)입니다.</p>
+          <p><strong>• 암기 팁:</strong> 경유(HC)를 쓰니까 HC-SCR.</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 18번</span>
+          <span class="q-tag">디젤 후처리장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-18">
+          <div class="q-stem">NOx를 저감하기 위해 EGR의 역할은 줄게 되고 고온·고압 연소가 가능하게 되어 출력과 연비를 향상시킬 수 있는 방식을 무엇이라고 하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">선택적 환원 촉매</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 후단에서 SCR이 NOx를 확실히 잡아주므로, 엔진 내부에서는 EGR 과다 사용 없이 최적의 고온·고압 연소(고출력·고연비·저PM)를 할 수 있게 됩니다.</p>
+          <p><strong>• 암기 팁:</strong> 엔진 맘껏 터뜨리고 뒤에서 NOx를 싹 잡아주는 구세주 = 선택적 환원 촉매(SCR).</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 19번</span>
+          <span class="q-tag">디젤 후처리장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-19">
+          <div class="q-stem">UREA-SCR에서 환원제로 사용하는 물질은 무엇인가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">요소수</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 독성이 강한 암모니아(NH₃)를 차량에 직접 싣기 위험하므로, 안전하고 취급이 쉬운 32.5% 농도의 요소수 형태로 저장했다가 분사합니다.</p>
+          <p><strong>• 암기 팁:</strong> 디젤차 주유구 옆 파란 뚜껑에 넣는 것 = 요소수.</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 20번</span>
+          <span class="q-tag">디젤 후처리장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-20">
+          <div class="q-stem">다음 (   ) 안에 들어갈 내용을 쓰시오. NO + NH₃ + O₂ → (   ) + H₂O<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">N₂ (질소)</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 일산화질소(NO)와 암모니아(NH₃)가 산소와 반응해 공기 중 78%를 차지하는 무해한 질소(N₂)와 물(H₂O)로 바뀝니다.</p>
+          <p><strong>• 암기 팁:</strong> 질소산화물 + 암모니아 = 질소(N₂) + 물!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 21번</span>
+          <span class="q-tag">디젤 후처리장치</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-21">
+          <div class="q-stem">SCR 촉매 전방과 후방에 각각 센서를 장착하여 SCR 정화율을 모니터링하여 불량 시 DTC 경고등을 점등시키는 센서는 무엇인가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">NOx센서</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> SCR 전방 NOx 농도와 후방 NOx 농도를 비교해 정화 효율이 기준치 이하로 떨어지면 요소수 부족·품질 불량 또는 촉매 열화로 판정해 경고등(DTC)을 띄웁니다.</p>
+          <p><strong>• 암기 팁:</strong> NOx 정화를 감시하니까 NOx 센서!</p>
+        </div>
+      </div><div class="diagram-box part5-fig"><svg viewBox="0 0 640 300" role="img" aria-label="가솔린은 배기구 깊이 30cm 이상, 디젤은 벽면 5mm 띄우고 5cm 삽입하며, λ가 1보다 작으면 농후, 크면 희박이다" style="width:100%;height:auto;color:#1a1a1a"><defs><marker id="p5ar7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><text x="150" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">가솔린: 배기구 깊이 30cm 이상 삽입</text><rect x="40" y="80" width="220" height="40" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="150.0" y="105.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">배기관</text><path d="M150,30 L150,80" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="160" y="60" text-anchor="start" font-size="11.5" fill="currentColor">30cm 이상</text><text x="150" y="140" text-anchor="middle" font-size="11.5" fill="currentColor">외기 희석 방지</text><text x="470" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2b5d8a">디젤: 벽면 5mm 띄움 · 5cm 삽입</text><rect x="360" y="80" width="220" height="40" rx="7" fill="#fff" stroke="#2b5d8a" stroke-width="2.6"/><text x="470.0" y="105.0" text-anchor="middle" font-size="14" font-weight="700" fill="#2b5d8a">배기관</text><path d="M470,30 L470,80" fill="none" stroke="#2b5d8a" stroke-width="1.6"/><text x="480" y="60" text-anchor="start" font-size="11.5" fill="#2b5d8a">5cm</text><text x="455" y="60" text-anchor="end" font-size="11.5" fill="currentColor">벽 5mm</text><text x="470" y="140" text-anchor="middle" font-size="11.5" fill="currentColor">벽면 그을음 흡입 방지</text><text x="320" y="180" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">공기과잉률 λ 스펙트럼</text><rect x="40" y="195" width="230" height="40" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="155.0" y="211.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">λ &lt; 1  농후</text><text x="155.0" y="228.0" text-anchor="middle" font-size="11.5" fill="currentColor">CO·HC 증가</text><rect x="270" y="195" width="110" height="40" rx="7" fill="#fff" stroke="#2b5d8a" stroke-width="2.6"/><text x="325.0" y="211.0" text-anchor="middle" font-size="14" font-weight="700" fill="#2b5d8a">정상</text><text x="325.0" y="228.0" text-anchor="middle" font-size="11.5" fill="currentColor">0.99~1.01</text><rect x="380" y="195" width="220" height="40" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.6"/><text x="490.0" y="211.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">λ &gt; 1  희박</text><text x="490.0" y="228.0" text-anchor="middle" font-size="11.5" fill="currentColor">NOx 증가</text><text x="320" y="262" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">λ = 실제 공기량 ÷ 이론 공기량</text></svg><p class="diagram-caption">그림 정리 7: 채취관은 가솔린은 깊이 30cm 이상, 디젤은 벽에서 5mm 띄우고 5cm 삽입한다. λ가 1보다 작으면 농후, 1보다 크면 희박이다.</p></div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 22번</span>
+          <span class="q-tag">배기가스 검사 기준 및 공기과잉률</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-22">
+          <div class="q-stem">가솔린 배기가스 측정 시 채취관을 배기구에 얼마 이상 삽입해야 하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">30cm 이상</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 배기구 끝부분에서는 외부 공기가 역류해 섞이면서 측정값이 희석되므로, 정확한 측정을 위해 프로브를 30cm 이상 깊숙이 넣어야 합니다.</p>
+          <p><strong>• 암기 팁:</strong> 가솔린 프로브는 30cm 이상 푹!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 23번</span>
+          <span class="q-tag">배기가스 검사 기준 및 공기과잉률</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-23">
+          <div class="q-stem">승용자동차(가솔린) 배출가스 허용기준 빈칸을 채우시오. (1988~2000 / 2001~2005 / 2006.1.1 이후의 CO 및 HC 기준)<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">1988.1.1~2000.12.31: CO 1.2% 이하, HC 220ppm 이하 / 2001.1.1~2005.12.31: CO 1.2% 이하, HC 220ppm 이하 / 2006.1.1 이후: CO 1.0% 이하, HC 120ppm 이하</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 배출가스 규제가 강화되면서 2006년 1월 1일 이후 제작차부터 CO는 1.0% 이하, HC는 120ppm 이하로 더 엄격해졌습니다.</p>
+          <p><strong>• 암기 팁:</strong> 2005년까지 1.2 / 220, 2006년부터 1.0 / 120!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 24번</span>
+          <span class="q-tag">배기가스 검사 기준 및 공기과잉률</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-24">
+          <div class="q-stem">공기과잉률의 정상적인 범위를 쓰시오.<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">λ = 0.99 ~ 1.01</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 삼원촉매의 최적 정화 창을 유지하기 위해 허용되는 정상 공기과잉률 범위는 0.99 ~ 1.01(오차 ±1%)입니다.</p>
+          <p><strong>• 암기 팁:</strong> 1을 기준으로 앞뒤 0.01씩 = 0.99 ~ 1.01.</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 25번</span>
+          <span class="q-tag">배기가스 검사 기준 및 공기과잉률</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-25">
+          <div class="q-stem">다음 중 내용을 읽고 O 또는 X를 선택하시오. '공기과잉률이 λ &gt; 1이면 희박이고 λ &lt; 1이면 농후이다'<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">O</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 공기과잉률(λ)은 '이론적으로 필요한 공기량 대비 실제 들어간 공기량의 비율'입니다. 따라서 1보다 크면 공기가 남는 희박, 1보다 작으면 공기가 모자란(연료가 많은) 농후입니다.</p>
+          <p><strong>• 암기 팁:</strong> 공기과잉률이 1보다 크다 = 공기가 과잉이다 = 희박!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 26번</span>
+          <span class="q-tag">배기가스 검사 기준 및 공기과잉률</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-26">
+          <div class="q-stem">매연에서 입자성 물질을 무엇이라고 하는가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">PM</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 디젤 엔진의 불완전 연소로 생성되는 미세한 탄소 알갱이(검댕)와 미연소 탄화수소가 뭉친 입자상 물질을 PM이라고 합니다.</p>
+          <p><strong>• 암기 팁:</strong> Particulate Matter = PM.</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 27번</span>
+          <span class="q-tag">배기가스 검사 기준 및 공기과잉률</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-27">
+          <div class="q-stem">다음 공기과잉률 공식을 쓰시오.<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">공기과잉률(λ) = 실제 유입 공기량 / 이론 필요 공기량</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 이론상 완전연소에 꼭 필요한 공기량(분모)에 비해 실제로 실린더에 들어간 공기량(분자)이 몇 배인지를 나타내는 무차원 수입니다.</p>
+          <p><strong>• 암기 팁:</strong> '실제 / 이론' (실제가 위, 이론이 아래!).</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 28번</span>
+          <span class="q-tag">배기가스 검사 기준 및 공기과잉률</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-28">
+          <div class="q-stem">다음 디젤 EGR율 계산 공식을 쓰시오.<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">디젤 EGR율(%) = {EGR 가스량 / (EGR 가스량 + 흡입 공기량)} × 100</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 실린더로 들어가는 전체 흡입 기체량(EGR 가스 + 신기 흡입 공기) 중에서 재순환된 EGR 가스가 차지하는 백분율입니다.</p>
+          <p><strong>• 암기 팁:</strong> 전체 들어간 양(EGR + 신기) 분의 EGR × 100!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 29번</span>
+          <span class="q-tag">배기가스 검사 기준 및 공기과잉률</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-29">
+          <div class="q-stem">다음 (   ) 안에 들어갈 내용을 쓰시오. 채취관(프로브)를 배기구에 배기관 벽면으로부터 (   ) 이상 떨어뜨려 설치하고 (   ) 정도의 깊이로 삽입한다.<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">5mm, 5cm</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 매연 채취관이 배기관 벽면에 닿으면 벽에 묻어 있던 그을음(카본)이 빨려 들어가 수치가 비정상적으로 높게 나오므로 벽면에서 5mm 이상 띄우고 5cm 깊이로 고정합니다.</p>
+          <p><strong>• 암기 팁:</strong> 디젤 매연 프로브는 '5mm 띄우고 5cm 삽입' (쌍둥이 숫자 5-5!).</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 30번</span>
+          <span class="q-tag">배기가스 검사 기준 및 공기과잉률</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-30">
+          <div class="q-stem">유해 배출가스 5종(CO, HC, NOx, PM, SOx) 설명 표의 빈칸을 채우시오.<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">CO / HC(농후) / NOx / PM(디젤 엔진에서 배출) / SOx</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> CO는 불완전 연소 시 발생하며 헤모글로빈과 결합, HC는 농후하거나 실화 시 발생, NOx는 고온·고산소 시 발생, PM은 디젤 매연, SOx는 경유 내 황(S) 성분 산화물입니다.</p>
+          <p><strong>• 암기 팁:</strong> CO(헤모글로빈), HC(농후·생연료), NOx(고온·고산소), PM(디젤 매연), SOx(경유 황).</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 31번</span>
+          <span class="q-tag">배기가스 검사 기준 및 공기과잉률</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-31">
+          <div class="q-stem">다음 주어진 숫자를 활용하여 매연 값을 구하시오. (1회: 25%, 2회: 38%, 3회: 33%, 4회: 18%, 5회: 45%, 단 최종 측정값은 소수점을 버리고 기록)<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">32%</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 디젤 무부하 급가속 매연 검사에서는 3회 측정한 값의 산술평균을 취하며 소수점 이하는 버립니다. (25 + 33 + 38) / 3 = 32.0 → 32%.</p>
+          <p><strong>• 암기 팁:</strong> 1~3회 값 더해서 3으로 나누고 소수점 버림!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 32번</span>
+          <span class="q-tag">배기가스 검사 기준 및 공기과잉률</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-32">
+          <div class="q-stem">2016년 4월 08일 디젤 매연 규정값을 쓰시오. (광투과식)<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">20% 이하</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 2016년 이후(유로 6 기준 적용 시기) 출고된 경유 자동차의 정밀검사/종합검사 광투과식 매연 허용기준은 20% 이하입니다.</p>
+          <p><strong>• 암기 팁:</strong> 2016년식 디젤 매연 커트라인 = 20% 이하!</p>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-header-row">
+          <span class="q-num">예상문제 2 · 33번</span>
+          <span class="q-tag">배기가스 검사 기준 및 공기과잉률</span>
+        </div>
+        <div class="quiz-q" data-answered="0" data-qid="P2-33">
+          <div class="q-stem">디젤 무부하 급가속 매연 검사 방식에는 여지반사식과 나머지 하나는 무엇인가?<span class="lvl-chip"></span></div>
+          <div class="recall-box">
+            <textarea class="recall-input" rows="2" placeholder="💭 정답을 떠올려 여기에 써 보세요 (주관식 연습)..."></textarea>
+            <button class="btn recall-reveal-btn" onclick="revealRecall(this)">👀 정답 확인</button>
+            <div class="recall-grade">
+              <button class="btn" onclick="gradeRecall(this, true)">😀 맞았어요</button>
+              <button class="btn" onclick="gradeRecall(this, false)">😅 틀렸어요</button>
+            </div>
+          </div>
+          <div class="quiz-answer">정답: <span class="answer-text" onclick="revealOne(this)">광투과식</span></div>
+          <div class="wrong-note"></div>
+        </div>
+        <div class="explanation">
+          <p><strong>• 해설 및 원리:</strong> 여지반사식은 흰 종이(여과지)에 배기가스를 통과시켜 검댕 반사율로 측정하는 구형 방식이고, 광투과식은 배기가스에 빛을 쏘아 빛이 차단되는 정도로 실시간 측정하는 현행 표준 방식입니다.</p>
+          <p><strong>• 암기 팁:</strong> 종이에 찍는 여지반사식 vs 빛을 쏘는 광투과식!</p>
+        </div>
+      </div>
+    </section>
   </div>
 
   <footer class="triband-footer no-print">
@@ -6793,7 +8142,7 @@
       document.querySelectorAll('.btn-nav').forEach(btn => btn.classList.remove('active'));
       btnElement.classList.add('active');
 
-      const sections = ['part1', 'part2', 'part3', 'part4'];
+      const sections = ['part1', 'part2', 'part3', 'part4', 'part5'];
       sections.forEach(secId => {
         const el = document.getElementById(secId);
         if (part === 'all' || part === secId) {
