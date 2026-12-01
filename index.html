@@ -2667,6 +2667,114 @@
     .os-search-head { font-size: 12px; font-weight: 700; color: var(--ink-black); }
     .os-search-stem { font-size: 13px; margin-top: 3px; color: var(--ink-black); }
     .os-search-more { font-size: 12px; color: #5A6070; padding: 4px; list-style: none; }
+
+    /* ---------- 올드 맥북 테마 (body.theme-classic) ----------
+       흑백 1-bit 화면, 사각 테두리, 그림자 없음, 픽셀 아이콘 (images/classic-icons/) */
+    body.theme-classic {
+      --bg-canvas: #FFFFFF; --bg-pure: #FFFFFF; --ink-black: #000000; --ink-muted: #3A3A3A;
+      --grad-cobalt: #000000; --grad-gold: #FFFFFF; --grad-crimson: #000000; --grad-ink: #000000;
+      --shadow-layer-1: none; --shadow-layer-2: none; --shadow-layer-3: none;
+    }
+    body.theme-classic .os-bg {
+      background-color: #FFFFFF !important;
+      background-image: repeating-conic-gradient(#8E8E8E 0% 25%, #FFFFFF 0% 50%) !important;
+      background-size: 4px 4px !important;
+      filter: none !important;
+    }
+    body.theme-classic .os-bg::after { display: none; }
+    body.theme-classic .os-menubar { background: #FFFFFF; border-bottom: 2px solid #000; box-shadow: none; }
+    body.theme-classic .os-win { background: #FFFFFF; border: 2px solid #000; border-radius: 0; box-shadow: 3px 3px 0 #000; }
+    body.theme-classic .os-win-bar { background: repeating-linear-gradient(0deg, #FFFFFF 0 2px, #000000 2px 3px); border-bottom: 2px solid #000; }
+    body.theme-classic .os-win-title { background: #FFFFFF; padding: 0 6px; }
+    body.theme-classic .os-wl { background: #FFFFFF; border: 1.5px solid #000; border-radius: 0; box-shadow: none; }
+    body.theme-classic .os-folder { background: none !important; border: none !important; box-shadow: none !important; }
+    body.theme-classic .os-folder::before, body.theme-classic .os-folder::after { display: none !important; }
+    body.theme-classic .os-folder .os-glyph { display: none; }
+    body.theme-classic .os-folder { width: 56px; height: 56px; background-repeat: no-repeat !important; background-position: center !important; background-size: contain !important; image-rendering: pixelated; }
+    body.theme-classic .os-icon-sub { display: none; }
+    body.theme-classic .os-icon-name { display: inline-block; background: #FFFFFF; color: #000; border: 1px solid #000; padding: 1px 5px; margin-top: 4px; font-size: 12px; font-weight: 700; line-height: 1.3; text-shadow: none; box-shadow: none; }
+    body.theme-classic .os-hint { background: #FFFFFF; color: #000; border: 1px solid #000; padding: 2px 6px; text-shadow: none; }
+    body.theme-classic .os-icon[data-part="all"] .os-folder { background-image: url(images/classic-icons/classic-01.png) !important; }
+    body.theme-classic .os-icon[data-part="part1"] .os-folder { background-image: url(images/classic-icons/classic-02.png) !important; }
+    body.theme-classic .os-icon[data-part="part2"] .os-folder { background-image: url(images/classic-icons/classic-03.png) !important; }
+    body.theme-classic .os-icon[data-part="part3"] .os-folder { background-image: url(images/classic-icons/classic-04.png) !important; }
+    body.theme-classic .os-icon[data-part="part4"] .os-folder { background-image: url(images/classic-icons/classic-05.png) !important; }
+    body.theme-classic .os-icon[data-part="part5"] .os-folder { background-image: url(images/classic-icons/classic-06.png) !important; }
+    body.theme-classic .os-icon[data-app="wrong"] .os-folder { background-image: url(images/classic-icons/classic-07.png) !important; }
+    body.theme-classic .os-icon[data-app="stats"] .os-folder { background-image: url(images/classic-icons/classic-08.png) !important; }
+    body.theme-classic .os-icon[data-app="settings"] .os-folder { background-image: url(images/classic-icons/classic-09.png) !important; }
+    body.theme-classic .os-icon[data-app="print"] .os-folder { background-image: url(images/classic-icons/classic-10.png) !important; }
+    body.theme-classic .os-icon[data-app="about"] .os-folder { background-image: url(images/classic-icons/classic-11.png) !important; }
+    body.theme-classic .os-icon[data-app="search"] .os-folder { background-image: url(images/classic-icons/classic-12.png) !important; }
+    body.theme-classic .os-dockbtn { background: #FFFFFF !important; color: #000 !important; border: 2px solid #000; border-radius: 0; box-shadow: none; }
+    body.theme-classic .btn, body.theme-classic .os-btn { background: #FFFFFF; color: #000; border: 2px solid #000; border-radius: 0; box-shadow: none; }
+    body.theme-classic .os-btn.cobalt, body.theme-classic .os-btn.gold { background: #000; color: #FFFFFF; }
+    body.theme-classic .os-search-hit { border-color: #000; background: #FFFFFF; }
+    /* 정답·오답 구분: 정답은 검정 바탕+흰 글자+✓, 오답은 빗금 무늬+점선 테두리+✗ */
+    body.theme-classic .choice-btn.correct { background: #000000 !important; color: #FFFFFF !important; border: 3px solid #000000 !important; box-shadow: none !important; }
+    body.theme-classic .choice-btn.correct .opt-num { color: #FFFFFF; }
+    body.theme-classic .choice-btn.correct::after { content: "✓ 정답"; color: #FFFFFF; font-weight: 800; margin-left: auto; }
+    body.theme-classic .choice-btn.wrong { background: repeating-linear-gradient(45deg, #FFFFFF 0 6px, #C8C8C8 6px 8px) !important; color: #000000 !important; border: 2px dashed #000000 !important; box-shadow: none !important; }
+    body.theme-classic .choice-btn.wrong .opt-num { color: #000000; }
+    body.theme-classic .choice-btn.wrong::after { content: "✗ 오답"; color: #000000; font-weight: 800; margin-left: auto; }
+
+    /* ---------- 매트릭스 테마 (body.theme-matrix) ----------
+       검정 바탕에 형광 초록 글자, 글로우 테두리. 배경에는 코드 비(osRainStart)가 떨어집니다.
+       아이콘은 images/classic-icons/matrix-NN.png (초록 픽셀 아이콘). */
+    body.theme-matrix {
+      --bg-canvas: #000000; --bg-pure: #000000; --ink-black: #2EFF6E; --ink-muted: #7CFFA8;
+      --grad-cobalt: #2EFF6E; --grad-gold: #000000; --grad-crimson: #2EFF6E; --grad-ink: #2EFF6E;
+      --shadow-layer-1: 0 0 10px rgba(46,255,110,.3); --shadow-layer-2: 0 0 14px rgba(46,255,110,.35); --shadow-layer-3: 0 0 18px rgba(46,255,110,.4);
+      color: #2EFF6E;
+    }
+    body.theme-matrix .os-bg { background-color: #000000 !important; background-image: none !important; filter: none !important; }
+    body.theme-matrix .os-bg::after { display: none; }
+    body.theme-matrix .os-menubar { background: #000000 !important; border-bottom: 2px solid #2EFF6E !important; box-shadow: none; color: #2EFF6E; }
+    body.theme-matrix .os-mbtn, body.theme-matrix .os-chip, body.theme-matrix .os-apple { background: #000000 !important; color: #2EFF6E !important; border: 1px solid #2EFF6E !important; }
+    body.theme-matrix .os-win { background: #000000 !important; border: 2px solid #2EFF6E !important; border-radius: 0; box-shadow: 0 0 14px rgba(46,255,110,.35) !important; color: #2EFF6E; }
+    body.theme-matrix .os-win-bar { background: repeating-linear-gradient(0deg, #000000 0 2px, #1F5B33 2px 3px) !important; border-bottom: 2px solid #2EFF6E !important; }
+    body.theme-matrix .os-win-title { background: #000000 !important; color: #2EFF6E !important; padding: 0 6px; }
+    body.theme-matrix .os-wl { background: #000000 !important; border: 1.5px solid #2EFF6E !important; border-radius: 0; box-shadow: none; color: #2EFF6E !important; }
+    body.theme-matrix .os-folder { background: none !important; border: none !important; box-shadow: none !important; }
+    body.theme-matrix .os-folder::before, body.theme-matrix .os-folder::after { display: none !important; }
+    body.theme-matrix .os-folder .os-glyph { display: none; }
+    body.theme-matrix .os-folder { width: 56px; height: 56px; background-repeat: no-repeat !important; background-position: center !important; background-size: contain !important; image-rendering: pixelated; }
+    body.theme-matrix .os-icon-sub { display: none; }
+    body.theme-matrix .os-icon-name { display: inline-block; background: #000000 !important; color: #9DFFC0 !important; border: 1px solid #2EFF6E !important; padding: 1px 5px; margin-top: 4px; font-size: 12px; font-weight: 700; line-height: 1.3; text-shadow: none; box-shadow: none; }
+    body.theme-matrix .os-hint { background: #000000 !important; color: #2EFF6E !important; border: 1px solid #2EFF6E !important; padding: 2px 6px; text-shadow: none; }
+    body.theme-matrix .os-dockbtn { background: #000000 !important; color: #2EFF6E !important; border: 2px solid #2EFF6E !important; border-radius: 0; box-shadow: none; }
+    body.theme-matrix .btn, body.theme-matrix .os-btn { background: #000000 !important; color: #2EFF6E !important; border: 2px solid #2EFF6E !important; border-radius: 0; box-shadow: none; }
+    body.theme-matrix .os-btn.cobalt, body.theme-matrix .os-btn.gold { background: #2EFF6E !important; color: #000000 !important; }
+    body.theme-matrix .q-card, body.theme-matrix .quiz-q { background: #030A05 !important; color: #B8FFD0; border-color: #2EFF6E !important; }
+    body.theme-matrix .q-card .q-num, body.theme-matrix .q-card .q-tag, body.theme-matrix .q-card .q-stem { color: #2EFF6E; }
+    body.theme-matrix .choice-btn { background: #050D08 !important; color: #B8FFD0 !important; border: 1.5px solid #2EFF6E !important; box-shadow: none !important; }
+    body.theme-matrix .choice-btn.correct { background: #2EFF6E !important; color: #000000 !important; border: 3px solid #2EFF6E !important; box-shadow: none !important; }
+    body.theme-matrix .choice-btn.correct .opt-num { color: #000000 !important; }
+    body.theme-matrix .choice-btn.correct::after { content: "✓ 정답"; color: #000000 !important; font-weight: 800; margin-left: auto; }
+    body.theme-matrix .choice-btn.wrong { background: repeating-linear-gradient(45deg, #050D08 0 6px, #1F5B33 6px 8px) !important; color: #B8FFD0 !important; border: 2px dashed #2EFF6E !important; box-shadow: none !important; }
+    body.theme-matrix .choice-btn.wrong .opt-num { color: #B8FFD0 !important; }
+    body.theme-matrix .choice-btn.wrong::after { content: "✗ 오답"; color: #B8FFD0 !important; font-weight: 800; margin-left: auto; }
+    body.theme-matrix .os-search-hit { background: #050D08 !important; border-color: #2EFF6E !important; }
+    body.theme-matrix .os-search-head { color: #2EFF6E; }
+    body.theme-matrix .os-search-stem { color: #B8FFD0; }
+    body.theme-matrix .os-search-input, body.theme-matrix .search-input { background: #000000 !important; color: #2EFF6E !important; border-color: #2EFF6E !important; }
+    body.theme-matrix .os-rain { pointer-events: none; }
+    body.theme-matrix .os-icon[data-part="all"] .os-folder { background-image: url(images/classic-icons/matrix-01.png) !important; }
+    body.theme-matrix .os-icon[data-part="part1"] .os-folder { background-image: url(images/classic-icons/matrix-02.png) !important; }
+    body.theme-matrix .os-icon[data-part="part2"] .os-folder { background-image: url(images/classic-icons/matrix-03.png) !important; }
+    body.theme-matrix .os-icon[data-part="part3"] .os-folder { background-image: url(images/classic-icons/matrix-04.png) !important; }
+    body.theme-matrix .os-icon[data-part="part4"] .os-folder { background-image: url(images/classic-icons/matrix-05.png) !important; }
+    body.theme-matrix .os-icon[data-part="part5"] .os-folder { background-image: url(images/classic-icons/matrix-06.png) !important; }
+    body.theme-matrix .os-icon[data-app="wrong"] .os-folder { background-image: url(images/classic-icons/matrix-07.png) !important; }
+    body.theme-matrix .os-icon[data-app="stats"] .os-folder { background-image: url(images/classic-icons/matrix-08.png) !important; }
+    body.theme-matrix .os-icon[data-app="settings"] .os-folder { background-image: url(images/classic-icons/matrix-09.png) !important; }
+    body.theme-matrix .os-icon[data-app="print"] .os-folder { background-image: url(images/classic-icons/matrix-10.png) !important; }
+    body.theme-matrix .os-icon[data-app="about"] .os-folder { background-image: url(images/classic-icons/matrix-11.png) !important; }
+    body.theme-matrix .os-icon[data-app="search"] .os-folder { background-image: url(images/classic-icons/matrix-12.png) !important; }
+    body.theme-matrix .os-icon[data-act="nintendo"] .os-folder { background-image: url(images/classic-icons/matrix-23.png) !important; }
+    body.theme-matrix .os-icon[data-act="classic"] .os-folder { background-image: url(images/classic-icons/matrix-24.png) !important; }
+    body.theme-matrix .os-icon[data-act="theme"] .os-folder { background-image: url(images/classic-icons/matrix-25.png) !important; }
+    body.theme-matrix .os-icon[data-act] .os-folder .os-mini-ds { display: none; }
     .os-mini-ds-dock { display: grid; gap: 1px; }
     .os-mini-ds-dock i { display: block; width: 13px; height: 8px; background: #DFEBC4; border: 1px solid #0D0E12; }
     .os-hint {
@@ -3328,6 +3436,11 @@
         <span class="os-folder cobalt"><span class="os-glyph"><svg class="os-search-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span></span>
         <span class="os-icon-name">문항 검색</span>
         <span class="os-icon-sub">SEARCH.APP</span>
+      </button>
+      <button class="os-icon" data-act="theme" title="테마를 바꿉니다 (기본 → 올드 맥북 → 매트릭스)">
+        <span class="os-folder"><span class="os-glyph">◐</span></span>
+        <span class="os-icon-name">테마 변경</span>
+        <span class="os-icon-sub">THEME.APP</span>
       </button>
       <button class="os-icon" data-app="wrong" title="틀린 문제 모아 보기">
         <span class="os-folder paper"><span class="os-glyph" style="color:#9E0B0F">✕</span></span>
@@ -9880,6 +9993,10 @@
           '</div></div>' +
         '<div class="os-setrow"><div class="info"><b>문제 순서 섞기</b><span>새로 푸는 문제 순서를 무작위로 바꿉니다.</span></div>' +
           '<button class="os-switch ' + (quizState.shuffle ? 'on' : '') + '" onclick="osSetting(\'shuffle\')" aria-label="셔플"><i></i></button></div>' +
+        '<h2 style="margin-top:16px">테마</h2>' +
+        '<div class="os-btn-row"><button class="os-btn' + (osCurrentTheme() === 'default' ? ' gold' : '') + '" onclick="osSetTheme(\'default\')">기본</button>' +
+          '<button class="os-btn' + (osCurrentTheme() === 'classic' ? ' gold' : '') + '" onclick="osSetTheme(\'classic\')">올드 맥북</button>' +
+          '<button class="os-btn' + (osCurrentTheme() === 'matrix' ? ' gold' : '') + '" onclick="osSetTheme(\'matrix\')">매트릭스</button></div>' +
         '<h2 style="margin-top:16px">배경화면</h2>' + osWallpaperHTML() +
         '<div class="os-btn-row">' +
           '<button class="os-btn gold" onclick="osOpenApp(\'stats\')">성적 보기</button>' +
@@ -9893,6 +10010,298 @@
           '<button class="os-btn" onclick="openModeSelect()">모드 선택</button>' +
         '</div>';
     }
+
+    /* ---------- 테마 (기본 / 올드 맥북) ---------- */
+    function osCurrentTheme() {
+      let v = null;
+      try { v = localStorage.getItem('os-theme'); } catch (e) { v = null; }
+      return v === 'classic' || v === 'matrix' ? v : 'default';
+    }
+    function osApplyTheme(t) {
+      document.body.classList.toggle('theme-classic', t === 'classic');
+      document.body.classList.toggle('theme-matrix', t === 'matrix');
+      if (t === 'matrix') osRainStart(); else osRainStop();
+    }
+
+    /* 매트릭스 배경: 여러 문자가 서서히 떨어집니다. 머리 글자는 밝고, 뒤따르는 글자는 점점 어두워집니다. */
+    const OS_RAIN_CHARS = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789ABCDEFZ:.=*+-<>';
+    const osRain = { cv: null, raf: 0, onResize: null };
+    function osRainStart() {
+      const bg = document.querySelector('.os-bg');
+      if (!bg || osRain.cv) return;
+      const cv = document.createElement('canvas');
+      cv.className = 'os-rain';
+      cv.setAttribute('aria-hidden', 'true');
+      cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;';
+      bg.insertBefore(cv, bg.firstChild);
+      osRain.cv = cv;
+      const ctx = cv.getContext('2d');
+      const FS = 18;
+      const rnd = (a, b) => a + Math.random() * (b - a);
+      const pick = () => OS_RAIN_CHARS[Math.floor(Math.random() * OS_RAIN_CHARS.length)];
+      let W = 0, H = 0, cols = 0, rows = 0, bright, glyph, heads, speeds, trails;
+      function resize() {
+        W = cv.width = bg.clientWidth;
+        H = cv.height = bg.clientHeight;
+        cols = Math.ceil(W / FS);
+        rows = Math.ceil(H / FS) + 1;
+        bright = new Float32Array(cols * rows);
+        glyph = Array.from({ length: cols * rows }, pick);
+        heads = Array.from({ length: cols }, () => rnd(-rows, 0));
+        speeds = Array.from({ length: cols }, () => rnd(2.5, 6));   // 행/초 (서서히)
+        trails = Array.from({ length: cols }, () => rnd(8, 24));    // 꼬리 길이 (행)
+        ctx.font = (FS - 2) + 'px monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+      }
+      resize();
+      osRain.onResize = resize;
+      window.addEventListener('resize', resize);
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let last = 0;
+      function draw(ts) {
+        if (!W || !H) resize();   // 바탕화면이 숨겨져 있다가 보일 때 크기를 다시 잡습니다.
+        const dt = last ? Math.min(0.1, (ts - last) / 1000) : 0.016;
+        last = ts;
+        for (let i = 0; i < cols; i++) {
+          heads[i] += speeds[i] * dt;
+          const r = Math.floor(heads[i]);
+          if (r >= 0 && r < rows) { bright[r * cols + i] = 1; glyph[r * cols + i] = pick(); }
+          if (heads[i] - trails[i] > rows) {
+            heads[i] = rnd(-10, -1); speeds[i] = rnd(2.5, 6); trails[i] = rnd(8, 24);
+          }
+        }
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, W, H);
+        const decay = Math.exp(-1.1 * dt);
+        for (let k = 0; k < bright.length; k++) {
+          const b = bright[k] * decay;
+          if (b < 0.02) { bright[k] = 0; continue; }
+          bright[k] = b;
+          if (Math.random() < 0.03) glyph[k] = pick();
+          const x = (k % cols) * FS + FS / 2, y = Math.floor(k / cols) * FS + FS / 2;
+          ctx.globalAlpha = b > 0.9 ? 1 : 0.15 + 0.85 * b;
+          ctx.fillStyle = b > 0.9 ? '#E6FFF0' : '#2EFF6E';
+          ctx.fillText(glyph[k], x, y);
+        }
+        ctx.globalAlpha = 1;
+        if (!reduce) osRain.raf = requestAnimationFrame(draw);
+      }
+      if (reduce) {
+        // 동작 줄이기: 움직이지 않는 한 장면만 그립니다.
+        for (let k = 0; k < bright.length; k++) if (Math.random() < 0.12) bright[k] = rnd(0.2, 1);
+        draw(performance.now());
+      } else {
+        osRain.raf = requestAnimationFrame(draw);
+      }
+    }
+    function osRainStop() {
+      cancelAnimationFrame(osRain.raf);
+      if (osRain.onResize) window.removeEventListener('resize', osRain.onResize);
+      if (osRain.cv) osRain.cv.remove();
+      osRain.cv = null; osRain.onResize = null;
+    }
+    function osSetTheme(t) {
+      if (t === osCurrentTheme()) return;
+      try { localStorage.setItem('os-theme', t); } catch (e) { /* 저장 불가 환경은 무시 */ }
+      osCurtain(function () {
+        osApplyTheme(t);
+        if (osState.wins.settings) osRenderSettings();
+      }, t);
+    }
+
+    /* 픽셀 커튼 전환: 화면 위에서 아래로 픽셀 단위 커튼이 내려와 덮고(전환), 아래로 걷힙니다.
+       onMid는 화면이 완전히 덮인 순간 한 번 호출됩니다. 동작 줄이기를 켠 경우 바로 바꿉니다. */
+    /* target이 현재 맥북(default)이면 깊이감 있는 부드러운 커튼, 올드 맥북·매트릭스는 픽셀 커튼 */
+    function osCurtain(onMid, target) {
+      if (target === 'default') return osCurtainSmooth(onMid);
+      if (target === 'matrix') return osCurtainMatrix(onMid);
+      return osCurtainPixel(onMid);
+    }
+
+    /* 부드러운 커튼: 겹친 3겹의 천이 위에서 내려와 덮고, 그라데이션 그림자와 빛 번짐으로 깊이를 줍니다. */
+    function osCurtainSmooth(onMid) {
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || osCurtain.busy) { onMid(); return; }
+      osCurtain.busy = true;
+      const wrap = document.createElement('div');
+      wrap.setAttribute('aria-hidden', 'true');
+      wrap.style.cssText = 'position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;';
+      const veil = document.createElement('div');
+      veil.style.cssText = 'position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%, rgba(0,0,0,0) 30%, rgba(4,8,20,0.55) 100%);opacity:0;';
+      wrap.appendChild(veil);
+      const specs = [
+        { bg: 'linear-gradient(180deg,#12151D 0%,#0B0D12 100%)', glow: 'rgba(255,255,255,0.04)', delay: 0 },
+        { bg: 'linear-gradient(180deg,#2B3244 0%,#1C2231 100%)', glow: 'rgba(255,255,255,0.07)', delay: 90 },
+        { bg: 'linear-gradient(180deg,#3E4760 0%,#2A3145 55%,#1D2333 100%)', glow: 'rgba(255,255,255,0.11)', delay: 180 }
+      ];
+      const panels = specs.map(s => {
+        const p = document.createElement('div');
+        p.style.cssText = 'position:absolute;left:-2%;right:-2%;top:0;height:100%;transform:translateY(-101%);background:' + s.bg +
+          ';box-shadow:0 28px 60px -12px rgba(0,0,0,0.6),0 10px 22px -6px rgba(0,0,0,0.4);';
+        const sheen = document.createElement('div');
+        sheen.style.cssText = 'position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,' + s.glow + ' 45%,rgba(255,255,255,0) 100%);';
+        const rod = document.createElement('div');
+        rod.style.cssText = 'position:absolute;left:0;right:0;top:calc(100% - 3px);height:3px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,0.22),rgba(255,255,255,0));';
+        const hem = document.createElement('div');
+        hem.style.cssText = 'position:absolute;left:0;right:0;top:100%;height:72px;background:linear-gradient(180deg,rgba(0,0,0,0.45) 0%,rgba(0,0,0,0.18) 40%,rgba(0,0,0,0) 100%);pointer-events:none;';
+        p.append(sheen, rod, hem);
+        wrap.appendChild(p);
+        return p;
+      });
+      document.body.appendChild(wrap);
+      const ease = 'cubic-bezier(.65,0,.35,1)';
+      veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: 'ease-in-out', fill: 'forwards' });
+      const cover = panels.map((p, i) => p.animate(
+        [{ transform: 'translateY(-101%)' }, { transform: 'translateY(0)' }],
+        { duration: 680, delay: specs[i].delay, easing: ease, fill: 'forwards' }));
+      cover[2].finished.then(() => {
+        onMid();
+        veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 720, easing: 'ease-in-out', fill: 'forwards' });
+        const exit = panels.map((p, i) => p.animate(
+          [{ transform: 'translateY(0)' }, { transform: 'translateY(101%)' }],
+          { duration: 720, delay: specs[i].delay, easing: ease, fill: 'forwards' }));
+        return exit[2].finished;
+      }).then(() => {
+        wrap.remove();
+        osCurtain.busy = false;
+      });
+    }
+
+    /* 커튼 공통 실행기: 한 번의 전환을 0~1 진행도 u로 나눠 step(ctx, u)를 부릅니다.
+       앞 절반(u<0.5)은 화면을 덮고, 뒤 절반은 걷힙니다. 덮인 순간 onMid를 한 번 부릅니다. */
+    function osCurtainRun(makeCanvas, step, onMid, DUR) {
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || osCurtain.busy) { onMid(); return; }
+      osCurtain.busy = true;
+      const cv = makeCanvas();
+      const ctx = cv.getContext('2d');
+      let t0 = null, swapped = false;
+      function frame(ts) {
+        if (t0 === null) t0 = ts;
+        const u = Math.min(1, (ts - t0) / DUR);
+        if (u >= 0.5 && !swapped) { swapped = true; onMid(); }
+        step(ctx, u);
+        if (u < 1) requestAnimationFrame(frame);
+        else { cv.remove(); osCurtain.busy = false; }
+      }
+      requestAnimationFrame(frame);
+    }
+    function osCurtainCanvas(extraCss, w, h) {
+      const cv = document.createElement('canvas');
+      cv.setAttribute('aria-hidden', 'true');
+      cv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:2147483000;pointer-events:none;' + extraCss;
+      cv.width = w; cv.height = h;
+      document.body.appendChild(cv);
+      return cv;
+    }
+    const osClamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
+    const osEase = p => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+
+    /* 올드 맥북 커튼: 촘촘한 픽셀 칸(5px)에 세 겹(연회색·회색·검정)을 겹칩니다.
+       각 겹의 가장자리는 베이어 디더링 띠로 번져서, 아스키 아트의 명암처럼 층이 보입니다. */
+    function osCurtainPixel(onMid) {
+      const CELL = 5;
+      const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+      const LEVELS = [0.75, 0.5, 0.25];     // 가장자리에서 멀어질수록 옅어지는 디더 밀도
+      const BAND = 2;                        // 띠 한 단계 높이 (저해상도 칸)
+      const LAYERS = [                       // 뒤 → 앞 순서. lag: 앞 겹보다 뒤처지는 칸 수
+        { color: '#A9ADB8', lag: 12 },
+        { color: '#5B5F6B', lag: 6 },
+        { color: '#0D0E12', lag: 0 }
+      ];
+      let cols = 0, rows = 0, jit = [], pats = [];
+      function tile(color, density) {
+        const c = document.createElement('canvas');
+        c.width = c.height = 4;
+        const g = c.getContext('2d');
+        g.fillStyle = color;
+        for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) if (BAYER[y][x] / 16 < density) g.fillRect(x, y, 1, 1);
+        return c;
+      }
+      function makeCanvas() {
+        cols = Math.ceil(window.innerWidth / CELL);
+        rows = Math.ceil(window.innerHeight / CELL);
+        const cv = osCurtainCanvas('image-rendering:pixelated;', cols, rows);
+        const g = cv.getContext('2d');
+        pats = LAYERS.map(L => LEVELS.map(d => g.createPattern(tile(L.color, d), 'repeat')));
+        jit = Array.from({ length: cols }, () => Math.random() * 0.3);
+        return cv;
+      }
+      // s=+1: [0,e) 가 덮이고 띠는 e 아래 / s=-1: [e,rows) 가 덮이고 띠는 e 위
+      function drawColumn(ctx, c, e, s, li) {
+        ctx.fillStyle = LAYERS[li].color;
+        if (s > 0) { if (e > 0) ctx.fillRect(c, 0, 1, Math.min(rows, e)); }
+        else if (e < rows) ctx.fillRect(c, Math.max(0, e), 1, rows - Math.max(0, e));
+        for (let k = 0; k < LEVELS.length; k++) {
+          const y = s > 0 ? e + k * BAND : e - (k + 1) * BAND;
+          if (y + BAND <= 0 || y >= rows) continue;
+          ctx.fillStyle = pats[li][k];
+          ctx.fillRect(c, y, 1, BAND);
+        }
+      }
+      function step(ctx, u) {
+        ctx.clearRect(0, 0, cols, rows);
+        const cover = u < 0.5;
+        const lp = cover ? u * 2 : (u - 0.5) * 2;
+        const s = cover ? 1 : -1;
+        for (let li = 0; li < LAYERS.length; li++) {
+          for (let c = 0; c < cols; c++) {
+            const p = osClamp01((lp - jit[c]) / 0.7);
+            const base = -2 + (rows + 4) * osEase(p);
+            const e = Math.round(base - LAYERS[li].lag * Math.sin(Math.PI * p));   // 시작·끝에는 겹이 한 줄로 맞음
+            drawColumn(ctx, c, e, s, li);
+          }
+        }
+      }
+      osCurtainRun(makeCanvas, step, onMid, 1600);
+    }
+
+    /* 매트릭스 커튼: 글자 띠가 화면 위에서 서서히 내려오며 검은 막을 밀어 내리고, 같은 방식으로 걷힙니다. */
+    function osCurtainMatrix(onMid) {
+      const FS = 16, T = 9;                  // T: 글자 띠 높이 (행)
+      let W = 0, H = 0, cols = 0, rows = 0, jit = [], glyph = [];
+      const pick = () => OS_RAIN_CHARS[Math.floor(Math.random() * OS_RAIN_CHARS.length)];
+      function makeCanvas() {
+        W = window.innerWidth; H = window.innerHeight;
+        cols = Math.ceil(W / FS); rows = Math.ceil(H / FS) + 2;
+        jit = Array.from({ length: cols }, () => Math.random() * 0.3);
+        glyph = Array.from({ length: cols * rows }, pick);
+        return osCurtainCanvas('', W, H);
+      }
+      function step(ctx, u) {
+        ctx.clearRect(0, 0, W, H);
+        ctx.font = (FS - 2) + 'px monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const cover = u < 0.5;
+        const lp = cover ? u * 2 : (u - 0.5) * 2;
+        for (let c = 0; c < cols; c++) {
+          const p = osClamp01((lp - jit[c]) / 0.7);
+          const e = -T + (rows + 2 * T) * osEase(p);
+          const x = c * FS;
+          ctx.fillStyle = '#000';
+          if (cover) { const top = e - T; if (top > 0) ctx.fillRect(x, 0, FS, Math.min(H, top * FS)); }
+          else { const top = e + T; if (top < rows) ctx.fillRect(x, Math.max(0, top * FS), FS, H); }
+          const r0 = Math.max(0, Math.floor(cover ? e - T : e));
+          const r1 = Math.min(rows - 1, Math.ceil(cover ? e : e + T));
+          for (let r = r0; r <= r1; r++) {
+            const b = Math.min(1, cover ? 1 - (e - r) / T : 1 - (r - e) / T);   // 가장자리에서 가장 밝음
+            if (b <= 0) continue;
+            const idx = r * cols + c, y = r * FS;
+            if (Math.random() < 0.3) glyph[idx] = pick();
+            ctx.fillStyle = 'rgba(0,0,0,0.9)';
+            ctx.fillRect(x, y, FS, FS);
+            ctx.globalAlpha = 0.2 + 0.8 * b;
+            ctx.fillStyle = b > 0.85 ? '#E6FFF0' : '#2EFF6E';
+            ctx.fillText(glyph[idx], x + FS / 2, y + FS / 2);
+          }
+          ctx.globalAlpha = 1;
+        }
+      }
+      osCurtainRun(makeCanvas, step, onMid, 2400);
+    }
+    osApplyTheme(osCurrentTheme());
 
     function osSetting(k) {
       if (k === 'dark') toggleDark();
@@ -10500,6 +10909,7 @@
     document.querySelectorAll('#deskOS .os-icon').forEach(btn => {
       btn.addEventListener('click', () => {
         const act = btn.dataset.act;
+        if (act === 'theme') { const order = ['default', 'classic', 'matrix']; osSetTheme(order[(order.indexOf(osCurrentTheme()) + 1) % order.length]); return; }
         if (act === 'nintendo') { dsOpen(); return; }
         if (act === 'classic') { deskToClassic(); return; }
         if (btn.dataset.app === 'quiz') osOpenApp('quiz', { part: btn.dataset.part || 'all' });
