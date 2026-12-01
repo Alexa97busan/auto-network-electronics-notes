@@ -2768,6 +2768,31 @@
     body.theme-matrix .st { background: #000000 !important; color: #2EFF6E !important; border-color: #2EFF6E !important; }
     body.theme-matrix .nn { color: #B8FFD0 !important; background: #000000 !important; opacity: 1 !important; }
     body.theme-matrix .os-icon-sub, body.theme-matrix .os-hint { color: #B8FFD0 !important; opacity: 1 !important; }
+    /* 매트릭스: 모드 선택 화면 (검은 바탕 + 글자 비, 초록 테두리 카드) */
+    body.theme-matrix .mode-select { background: #000000 !important; isolation: isolate; }
+    body.theme-matrix .mode-select::before { display: none; }
+    body.theme-matrix .ms-frame { background: #000000 !important; border: 2px solid #2EFF6E !important; box-shadow: 0 0 28px rgba(46,255,110,.35) !important; }
+    body.theme-matrix .ms-band i { background: #000000 !important; border-color: #2EFF6E !important; }
+    body.theme-matrix .ms-band i:nth-child(1) { background: #2EFF6E !important; }
+    body.theme-matrix .ms-eyebrow { color: #2EFF6E !important; }
+    body.theme-matrix .ms-title { color: #2EFF6E !important; text-shadow: 0 0 18px rgba(46,255,110,.5); }
+    body.theme-matrix .ms-sub { color: #B8FFD0 !important; }
+    body.theme-matrix .ms-sub strong { color: #2EFF6E !important; }
+    body.theme-matrix .ms-card { background: #000000 !important; border: 2px solid #2EFF6E !important; box-shadow: 0 0 16px rgba(46,255,110,.3) !important; }
+    body.theme-matrix .ms-card:hover, body.theme-matrix .ms-card:focus-visible, body.theme-matrix .ms-card.ms-sel { box-shadow: 0 0 0 3px #2EFF6E, 0 0 28px rgba(46,255,110,.55) !important; }
+    body.theme-matrix .ms-card::after { background: #2EFF6E !important; }
+    body.theme-matrix .ms-art, body.theme-matrix .ms-card-ds .ms-art { background: repeating-linear-gradient(0deg, rgba(46,255,110,.07) 0 1px, transparent 1px 14px), #020804 !important; border-bottom: 2px solid #2EFF6E !important; }
+    body.theme-matrix .ms-name { color: #2EFF6E !important; }
+    body.theme-matrix .ms-en { color: #7CFFA8 !important; }
+    body.theme-matrix .ms-desc { color: #B8FFD0 !important; }
+    body.theme-matrix .ms-tag { background: #000000 !important; color: #2EFF6E !important; border: 1.5px solid #2EFF6E !important; }
+    body.theme-matrix .ms-cta { background: #000000 !important; color: #2EFF6E !important; border-top: 2px solid #2EFF6E !important; }
+    body.theme-matrix .ms-card:hover .ms-cta, body.theme-matrix .ms-card.ms-sel .ms-cta { background: #2EFF6E !important; color: #000000 !important; }
+    body.theme-matrix .ms-foot { color: #B8FFD0 !important; }
+    body.theme-matrix .ms-foot kbd { background: #000000 !important; color: #2EFF6E !important; border: 1.5px solid #2EFF6E !important; }
+    /* 매트릭스: 오답 노트(왜 틀렸을까?) 상자 - 밝은 빨강 글자 + 어두운 빨강 그라데이션 바탕 */
+    body.theme-matrix .wrong-note { color: #FF6B6B !important; font-weight: 700; background: linear-gradient(90deg, #120203 0%, #2E0B0E 100%) !important; border: 1.5px dashed #FF6B6B !important; }
+    body.theme-matrix .wrong-note strong, body.theme-matrix .wrong-note b { color: #FF8F8F !important; }
     body.theme-matrix .os-icon[data-part="all"] .os-folder { background-image: url(images/classic-icons/matrix-01.png) !important; }
     body.theme-matrix .os-icon[data-part="part1"] .os-folder { background-image: url(images/classic-icons/matrix-02.png) !important; }
     body.theme-matrix .os-icon[data-part="part2"] .os-folder { background-image: url(images/classic-icons/matrix-03.png) !important; }
@@ -9269,6 +9294,7 @@
       const ms = document.getElementById('modeSelect');
       if (!ms || ms.hidden) return;
       ms.hidden = true;
+      if (osCurrentTheme() === 'matrix') osRefreshRain();
       document.body.classList.remove('mode-select-open');
       msCards().forEach(c => c.classList.remove('ms-sel'));
       msIndex = 0;
@@ -9301,6 +9327,7 @@
       const ms = document.getElementById('modeSelect');
       if (!ms) return;
       ms.hidden = false;
+      if (osCurrentTheme() === 'matrix') osRefreshRain();
       document.body.classList.add('mode-select-open');
       msIndex = 0;
       dsSfx.pick();
@@ -10029,19 +10056,23 @@
     function osApplyTheme(t) {
       document.body.classList.toggle('theme-classic', t === 'classic');
       document.body.classList.toggle('theme-matrix', t === 'matrix');
-      if (t === 'matrix') osRainStart(); else osRainStop();
+      if (t === 'matrix') osRefreshRain(); else osRainStop();
     }
 
     /* 매트릭스 배경: 여러 문자가 서서히 떨어집니다. 머리 글자는 밝고, 뒤따르는 글자는 점점 어두워집니다. */
     const OS_RAIN_CHARS = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789ABCDEFZ:.=*+-<>';
     const osRain = { cv: null, raf: 0, onResize: null };
+    // 비는 보이는 모드 선택 화면(있으면) 또는 바탕화면 뒤에 깔립니다.
     function osRainStart() {
-      const bg = document.querySelector('.os-bg');
+      const ms = document.querySelector('#modeSelect:not([hidden])');
+      const bg = ms || document.querySelector('.os-bg');
       if (!bg || osRain.cv) return;
       const cv = document.createElement('canvas');
       cv.className = 'os-rain';
       cv.setAttribute('aria-hidden', 'true');
-      cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;';
+      cv.style.cssText = ms
+        ? 'position:fixed;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;'
+        : 'position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;';
       bg.insertBefore(cv, bg.firstChild);
       osRain.cv = cv;
       const ctx = cv.getContext('2d');
@@ -10103,6 +10134,10 @@
       } else {
         osRain.raf = requestAnimationFrame(draw);
       }
+    }
+    function osRefreshRain() {
+      osRainStop();
+      osRainStart();
     }
     function osRainStop() {
       cancelAnimationFrame(osRain.raf);
