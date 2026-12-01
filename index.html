@@ -2346,6 +2346,7 @@
     .os-wall img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .os-wall:hover { border-color: var(--gold-sovereign); }
     .os-wall.on { outline: 3px solid var(--gold-sovereign); outline-offset: 1px; }
+    .os-wall-msg { font-size: 12px; color: #5A6070; margin-top: 6px; min-height: 1em; }
 
     /* ---------- 메뉴바 ---------- */
     .os-menubar {
@@ -9807,6 +9808,7 @@
     function osCurrentWallpaper() {
       let v = null;
       try { v = localStorage.getItem('os-wallpaper'); } catch (e) { v = null; }
+      if (v && v.startsWith('data:image/')) return v; // 첨부한 사진
       return OS_WALLPAPERS.includes(v) ? v : OS_WALL_DEFAULT;
     }
     function osApplyWallpaper(src) {
@@ -9818,11 +9820,45 @@
       osApplyWallpaper(src);
       if (osState.wins.settings) osRenderSettings();
     }
+    /* 사용자가 고른 사진을 바탕화면 배경으로 씁니다.
+       큰 사진은 가로·세로 1920px 이하, JPEG로 줄여서 브라우저 저장 공간에 넣습니다. */
+    function osAttachWallpaper(input) {
+      const file = input.files && input.files[0];
+      const msg = osEl('osWallMsg');
+      if (!file || !msg) return;
+      if (!file.type.startsWith('image/')) { msg.textContent = '이미지 파일만 첨부할 수 있습니다.'; return; }
+      msg.textContent = '사진을 불러오는 중…';
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 1920 / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.naturalWidth * scale);
+        c.height = Math.round(img.naturalHeight * scale);
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        const data = c.toDataURL('image/jpeg', 0.85);
+        let saved = true;
+        try { localStorage.setItem('os-wallpaper', data); } catch (e) { saved = false; }
+        osApplyWallpaper(data);
+        if (osState.wins.settings) osRenderSettings();
+        const m = osEl('osWallMsg');
+        if (m && !saved) m.textContent = '사진이 커서 기기에 저장하지 못했습니다. 이번 화면에서만 적용됩니다.';
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); msg.textContent = '사진을 읽지 못했습니다. 다른 파일을 골라 주세요.'; };
+      img.src = url;
+    }
     function osWallpaperHTML() {
       const cur = osCurrentWallpaper();
-      return '<div class="os-wallgrid">' + OS_WALLPAPERS.map((src, i) =>
+      const mine = cur.startsWith('data:') ? '<button class="os-wall on" aria-label="첨부한 사진" title="첨부한 사진"><img src="' + cur + '" alt=""></button>' : '';
+      return '<div class="os-wallgrid">' + mine + OS_WALLPAPERS.map((src, i) =>
         '<button class="os-wall' + (src === cur ? ' on' : '') + '" onclick="osPickWallpaper(\'' + src + '\')" aria-label="배경화면 ' + (i + 1) + '" title="' + (src === OS_WALL_DEFAULT ? '기본 배경화면' : '배경화면 ' + (i + 1)) + '">' +
-          '<img src="' + src + '" alt="" loading="lazy" decoding="async"></button>').join('') + '</div>';
+          '<img src="' + src + '" alt="" loading="lazy" decoding="async"></button>').join('') + '</div>' +
+        '<div class="os-btn-row" style="margin-top:8px"><label class="os-btn cobalt" style="cursor:pointer">내 사진 첨부<input type="file" accept="image/*" onchange="osAttachWallpaper(this)" style="display:none"></label><button class="os-btn" onclick="osPickWallpaper(OS_WALL_DEFAULT)">기본 배경화면</button></div>' +
+        '<div class="os-wall-msg" id="osWallMsg"></div>';
     }
     osApplyWallpaper(osCurrentWallpaper());
 
