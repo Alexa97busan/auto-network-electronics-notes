@@ -2654,6 +2654,18 @@
     }
     .os-dockbtn.running .os-run { display: block; }
     .os-docksep { width: 1px; align-self: stretch; margin: 4px 3px; background: var(--ink-black); opacity: 0.45; }
+    .os-search-svg { width: 26px; height: 26px; display: block; }
+    .os-dockbtn .os-search-svg { width: 22px; height: 22px; }
+    .os-search { display: flex; flex-direction: column; gap: 10px; height: 100%; box-sizing: border-box; padding: 14px; }
+    .os-search .search-wrap { width: 100%; }
+    .os-search .os-search-input { width: 100%; box-sizing: border-box; }
+    .os-search-meta { font-size: 12px; color: #5A6070; }
+    .os-search-results { list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
+    .os-search-hit { border: 1.5px solid var(--ink-black); background: var(--bg-pure); padding: 8px 10px; cursor: pointer; }
+    .os-search-hit:hover, .os-search-hit:focus-visible { background: #EDF0F6; outline: none; }
+    .os-search-head { font-size: 12px; font-weight: 700; color: var(--ink-black); }
+    .os-search-stem { font-size: 13px; margin-top: 3px; color: var(--ink-black); }
+    .os-search-more { font-size: 12px; color: #5A6070; padding: 4px; list-style: none; }
     .os-mini-ds-dock { display: grid; gap: 1px; }
     .os-mini-ds-dock i { display: block; width: 13px; height: 8px; background: #DFEBC4; border: 1px solid #0D0E12; }
     .os-hint {
@@ -3311,6 +3323,11 @@
         <span class="os-icon-name">5편 배출가스</span>
         <span class="os-icon-sub">PART05</span>
       </button>
+      <button class="os-icon" data-app="search" title="문제·해설 검색">
+        <span class="os-folder cobalt"><span class="os-glyph"><svg class="os-search-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span></span>
+        <span class="os-icon-name">문항 검색</span>
+        <span class="os-icon-sub">SEARCH.APP</span>
+      </button>
       <button class="os-icon" data-app="wrong" title="틀린 문제 모아 보기">
         <span class="os-folder paper"><span class="os-glyph" style="color:#9E0B0F">✕</span></span>
         <span class="os-icon-name">오답노트</span>
@@ -3352,6 +3369,7 @@
 
     <div class="os-dock" id="osDock" role="toolbar" aria-label="독">
       <button class="os-dockbtn gold" data-app="quiz" data-tip="문제 풀기" aria-label="문제 풀기"><span>✓</span><i class="os-run"></i></button>
+      <button class="os-dockbtn cobalt" data-app="search" data-tip="문항 검색" aria-label="문항 검색"><span><svg class="os-search-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span><i class="os-run"></i></button>
       <button class="os-dockbtn crimson os-desk-hide" data-app="wrong" data-tip="오답노트" aria-label="오답노트"><span>✕</span><i class="os-run"></i></button>
       <button class="os-dockbtn os-desk-hide" data-app="stats" data-tip="학습 성적" aria-label="학습 성적"><span>%</span><i class="os-run"></i></button>
       <button class="os-dockbtn" data-app="settings" data-tip="시스템 설정" aria-label="시스템 설정"><span>⚙</span><i class="os-run"></i></button>
@@ -9207,6 +9225,7 @@
       stats:    { title: '학습 성적',             tag: 'STATS.APP',   w: 540, h: 450 },
       settings: { title: '시스템 설정',           tag: 'CONTROL.APP', w: 520, h: 540 },
       print:    { title: '인쇄 · PDF',            tag: 'PRINT.APP',   w: 470, h: 350 },
+      search:   { title: '문항 검색',             tag: 'SEARCH.APP',  w: 560, h: 520 },
       about:    { title: '정비노트 정보',         tag: 'README.TXT',  w: 500, h: 480 }
     };
 
@@ -9885,6 +9904,71 @@
       else if (app === 'settings') osRenderSettings();
       else if (app === 'print') osRenderPrint();
       else if (app === 'about') osRenderAbout();
+      else if (app === 'search') osRenderSearch();
+    }
+
+    /* ---------- 데스크탑 문항 검색 ---------- */
+    function osRenderSearch() {
+      const body = osEl('osBody-search');
+      if (!body) return;
+      if (!body.dataset.ready) {
+        body.dataset.ready = '1';
+        body.innerHTML =
+          '<div class="os-search">' +
+            '<span class="search-wrap">' +
+              '<svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>' +
+              '<input type="text" id="osSearchInput" class="search-input os-search-input" placeholder="키워드·문항 검색..." aria-label="문항 검색" />' +
+            '</span>' +
+            '<div class="os-search-meta" id="osSearchMeta"></div>' +
+            '<ol class="os-search-results" id="osSearchResults"></ol>' +
+          '</div>';
+        osEl('osSearchInput').addEventListener('input', osRunSearch);
+        osEl('osSearchResults').addEventListener('click', e => {
+          const li = e.target.closest('li[data-qid]');
+          if (li) osOpenApp('quiz', { part: li.dataset.part, qid: li.dataset.qid });
+        });
+      }
+      osRunSearch();
+      osEl('osSearchInput').focus();
+    }
+
+    function osRunSearch() {
+      const input = osEl('osSearchInput');
+      const list = osEl('osSearchResults');
+      const meta = osEl('osSearchMeta');
+      if (!input || !list || !meta) return;
+      const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      list.textContent = '';
+      if (!words.length) { meta.textContent = ''; return; }
+      const all = [...document.querySelectorAll('.quiz-q')];
+      // textContent: 정답·해설처럼 아직 숨겨진 글자도 검색합니다.
+      const hits = all.filter(q => {
+        const t = q.textContent.toLowerCase().replace(/\s+/g, ' ');
+        return words.every(w => t.includes(w));
+      });
+      meta.textContent = hits.length + ' / ' + all.length + '문항';
+      const LIMIT = 60;
+      hits.slice(0, LIMIT).forEach(q => {
+        const card = q.closest('.q-card');
+        const li = document.createElement('li');
+        li.className = 'os-search-hit';
+        li.dataset.qid = q.dataset.qid;
+        li.dataset.part = q.closest('section')?.id || 'all';
+        const head = document.createElement('div');
+        head.className = 'os-search-head';
+        head.textContent = (card?.querySelector('.q-num')?.textContent || '문항') + ' · ' + (card?.querySelector('.q-tag')?.textContent || '');
+        const stem = document.createElement('div');
+        stem.className = 'os-search-stem';
+        stem.textContent = (q.querySelector('.q-stem')?.textContent || '').trim().slice(0, 120);
+        li.append(head, stem);
+        list.appendChild(li);
+      });
+      if (hits.length > LIMIT) {
+        const more = document.createElement('li');
+        more.className = 'os-search-more';
+        more.textContent = '외 ' + (hits.length - LIMIT) + '건은 검색어를 더 입력하면 좁혀집니다.';
+        list.appendChild(more);
+      }
     }
 
     /* ---------- 메뉴바 ---------- */
