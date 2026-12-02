@@ -2331,7 +2331,7 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #0A2A61 url('images/wallpapers/EV9JOsdU8AAbfNu.jpg') center center / cover no-repeat;
+      background: #000 url('images/wallpapers/desk-matrix.jpg') center center / cover no-repeat;
     }
     .os-bg::after {
       content: "";
@@ -2568,6 +2568,17 @@
     }
 
     /* ---------- 독 ---------- */
+    /* ---------- 작업표시줄 (가상 PC 스타일) ---------- */
+    .os-taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 0 10px; box-sizing: border-box; background: rgba(6, 12, 22, 0.86); border-top: 1px solid rgba(255, 255, 255, 0.2); color: #E8EEF9; font-size: 12px; }
+    .os-tb-start { border: 1px solid #FECB00; background: #FECB00; color: #111; font: inherit; font-weight: 700; padding: 2px 12px; cursor: pointer; }
+    .os-tb-start:hover { filter: brightness(1.1); }
+    .os-tb-sys { opacity: 0.75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .os-tb-clock { margin-left: auto; font-variant-numeric: tabular-nums; }
+    .os-taskbar + .os-dock { bottom: 46px; }
+    body.theme-classic .os-taskbar { background: #FFFFFF; border-top: 2px solid #000; color: #000; }
+    body.theme-classic .os-tb-start { background: #000; color: #FFFFFF; border: 2px solid #000; border-radius: 0; }
+    body.theme-matrix .os-taskbar { background: #000000; border-top: 2px solid #2EFF6E; color: #2EFF6E; }
+    body.theme-matrix .os-tb-start { background: #2EFF6E; color: #000; border: 1px solid #2EFF6E; border-radius: 0; }
     .os-dock {
       position: absolute;
       left: 50%;
@@ -3515,6 +3526,11 @@
 
     <div class="os-windows" id="osWindows"></div>
 
+    <div class="os-taskbar" role="toolbar" aria-label="작업표시줄">
+      <button class="os-tb-start" type="button" id="osTbStart" title="문제 풀기 열기">시작</button>
+      <span class="os-tb-sys">자동차 네트워크통신 · 정비노트</span>
+      <span class="os-tb-clock" id="osTbClock"></span>
+    </div>
     <div class="os-dock" id="osDock" role="toolbar" aria-label="독">
       <button class="os-dockbtn gold" data-app="quiz" data-tip="문제 풀기" aria-label="문제 풀기"><span>✓</span><i class="os-run"></i></button>
       <button class="os-dockbtn cobalt" data-app="search" data-tip="문항 검색" aria-label="문항 검색"><span><svg class="os-search-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span><i class="os-run"></i></button>
@@ -11051,5 +11067,14 @@
     renderAutoBtn();
 
   </script>
+<script>
+(function () {
+  var clock = document.getElementById('osTbClock');
+  function tick() { if (clock) clock.textContent = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }); }
+  tick(); setInterval(tick, 15000);
+  var start = document.getElementById('osTbStart');
+  if (start) start.addEventListener('click', function () { var b = document.querySelector('#osDock [data-app="quiz"]'); if (b) b.click(); });
+})();
+</script>
 </body>
 </html>
