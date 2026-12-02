@@ -11088,6 +11088,13 @@
   tick(); setInterval(tick, 15000);
   var start = document.getElementById('osTbStart');
   if (start) start.addEventListener('click', function () { var b = document.querySelector('#osDock [data-app="quiz"]'); if (b) b.click(); });
+  // 첫 화면: 모드 선택 없이 바로 데스크탑으로
+  var ms = document.getElementById('modeSelect');
+  if (ms && !ms.hidden) {
+    ms.hidden = true;
+    document.body.classList.remove('mode-select-open');
+    if (typeof deskOpen === 'function') deskOpen();
+  }
 })();
 </script>
 </body>
