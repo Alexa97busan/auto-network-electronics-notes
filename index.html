@@ -3368,77 +3368,7 @@
 
   </style>
 </head>
-<body class="quiz-mode mode-select-open">
-
-  <!-- ============ 시작 화면: 모드 선택 ============ -->
-  <div class="mode-select no-print" id="modeSelect" role="dialog" aria-modal="true" aria-labelledby="modeSelectTitle">
-    <div class="ms-frame">
-      <div class="ms-band" aria-hidden="true"><i></i><i></i><i></i></div>
-      <header class="ms-head">
-        <div class="ms-eyebrow">† AUTO NETWORK · ELECTRONICS NOTES</div>
-        <h1 class="ms-title" id="modeSelectTitle">모드 선택<span class="ms-title-mark">.</span></h1>
-        <p class="ms-sub">어떤 화면으로 공부할까요? 두 모드는 점수·오답 기록을 그대로 함께 씁니다.<br />시작한 뒤에도 상단 <strong>[◈ 모드 선택]</strong>으로 언제든 바꿀 수 있습니다.</p>
-      </header>
-
-      <div class="ms-grid">
-        <button type="button" class="ms-card" data-mode="desktop" onclick="chooseMode('desktop')">
-          <span class="ms-art">
-            <svg viewBox="0 0 132 100" role="img" aria-label="데스크탑 컴퓨터">
-              <rect x="6" y="8" width="120" height="72" rx="2" fill="var(--bg-pure)" stroke="var(--ink-black)" stroke-width="3"/>
-              <rect x="14" y="16" width="104" height="56" fill="#0D0E12"/>
-              <rect x="20" y="23" width="52" height="5" fill="#FECB00"/>
-              <rect x="20" y="33" width="78" height="3" fill="#0D5C8C"/>
-              <rect x="20" y="40" width="66" height="3" fill="#5A606D"/>
-              <rect x="20" y="47" width="72" height="3" fill="#5A606D"/>
-              <rect x="20" y="56" width="30" height="8" fill="#9E0B0F"/>
-              <rect x="55" y="56" width="30" height="8" fill="#002395"/>
-              <circle cx="111" cy="21" r="2.5" fill="#FECB00"/>
-              <path d="M54 80 h24 l6 10 h-36 z" fill="var(--bg-pure)" stroke="var(--ink-black)" stroke-width="3" stroke-linejoin="round"/>
-              <rect x="38" y="90" width="56" height="5" fill="var(--ink-black)"/>
-            </svg>
-          </span>
-          <span class="ms-body">
-            <span class="ms-namerow"><span class="ms-name">데스크탑 모드</span><span class="ms-en">DESKTOP</span></span>
-            <span class="ms-desc">가상 컴퓨터가 켜집니다. 바탕화면 아이콘을 눌러 문제 창을 열고, 창을 끌거나 겹쳐 놓으며 실제 PC처럼 공부합니다.</span>
-            <span class="ms-tags"><span class="ms-tag">가상 데스크탑</span><span class="ms-tag">아이콘 클릭</span><span class="ms-tag">창 · 독</span></span>
-          </span>
-          <span class="ms-cta"><span>데스크탑으로 시작</span><span class="ms-cta-go" aria-hidden="true">→</span></span>
-        </button>
-
-        <button type="button" class="ms-card ms-card-ds" data-mode="nintendo" onclick="chooseMode('nintendo')">
-          <span class="ms-art">
-            <svg viewBox="0 0 132 100" role="img" aria-label="닌텐도 DS 기기">
-              <rect x="33" y="4" width="66" height="92" rx="8" fill="var(--bg-pure)" stroke="var(--ink-black)" stroke-width="3"/>
-              <rect x="42" y="12" width="48" height="31" rx="2" fill="#0D0E12" stroke="var(--ink-black)" stroke-width="2"/>
-              <rect x="47" y="17" width="26" height="4" fill="#FECB00"/>
-              <rect x="47" y="25" width="36" height="2.5" fill="#0D5C8C"/>
-              <rect x="47" y="31" width="30" height="2.5" fill="#5A606D"/>
-              <rect x="47" y="37" width="20" height="2.5" fill="#5A606D"/>
-              <rect x="33" y="47" width="66" height="3" fill="var(--ink-black)"/>
-              <rect x="42" y="55" width="48" height="32" rx="2" fill="#0D0E12" stroke="var(--ink-black)" stroke-width="2"/>
-              <rect x="47" y="60" width="12" height="12" fill="#5A606D"/>
-              <rect x="50.5" y="57" width="5" height="18" fill="#5A606D"/>
-              <rect x="45" y="61.5" width="18" height="5" fill="#5A606D"/>
-              <circle cx="79" cy="63" r="4" fill="#9E0B0F" stroke="#FECB00" stroke-width="1.5"/>
-              <circle cx="68" cy="71" r="4" fill="#FECB00" stroke="var(--ink-black)" stroke-width="1.5"/>
-              <circle cx="41" cy="9.5" r="1.6" fill="#9E0B0F"/>
-              <circle cx="91" cy="9.5" r="1.6" fill="#9E0B0F"/>
-            </svg>
-          </span>
-          <span class="ms-body">
-            <span class="ms-namerow"><span class="ms-name">닌텐도 모드</span><span class="ms-en">NINTENDO DS</span></span>
-            <span class="ms-desc">실제 DS처럼 부팅 로고와 홈 메뉴가 나옵니다. 방향키·A·START로 과목을 고르고, 터치로도 조작합니다.</span>
-            <span class="ms-tags"><span class="ms-tag">DS 홈 메뉴</span><span class="ms-tag">기기 UI</span><span class="ms-tag">터치 · 버튼</span></span>
-          </span>
-          <span class="ms-cta"><span>닌텐도로 시작</span><span class="ms-cta-go" aria-hidden="true">→</span></span>
-        </button>
-      </div>
-
-      <footer class="ms-foot">
-        <kbd>←</kbd> <kbd>→</kbd> 로 고르고 <kbd>Enter</kbd> &nbsp;·&nbsp; <kbd>1</kbd> 데스크탑 &nbsp;/&nbsp; <kbd>2</kbd> 닌텐도
-      </footer>
-    </div>
-  </div>
+<body class="quiz-mode">
 
   <div class="os-boot" id="osBoot" role="status" aria-label="정비노트를 시작하는 중" hidden>
     <svg class="os-boot-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="5" y="9" width="54" height="38" rx="3" fill="#FECB00" stroke="#FFFFFF" stroke-width="3"/><rect x="12" y="16" width="40" height="24" fill="#0D0E12"/><path d="M22 56h20M32 47v9" stroke="#FFFFFF" stroke-width="3" stroke-linecap="square"/><rect x="8" y="58" width="48" height="3" fill="#FFFFFF"/></svg>
@@ -3460,7 +3390,6 @@
       <div class="os-menuright">
         <span class="os-chip" id="osScoreChip">SCORE 0/89</span>
         <span class="os-chip os-date" id="osDate">--</span>
-        <button class="os-mbtn os-mode" onclick="openModeSelect()" title="시작 화면으로 돌아갑니다">◈ 모드 선택</button>
       </div>
       <div class="os-menu-pop" id="osMenuPop" hidden></div>
     </div>
@@ -3555,7 +3484,6 @@
       <span class="os-docksep" aria-hidden="true"></span>
       <button class="os-dockbtn" data-act="nintendo" data-tip="닌텐도 모드" aria-label="닌텐도 모드"><span class="os-mini-ds-dock"><i></i><i></i></span></button>
       <button class="os-dockbtn os-desk-hide" data-act="classic" data-tip="클래식 화면" aria-label="클래식 화면"><span>▤</span></button>
-      <button class="os-dockbtn" data-act="modesel" data-tip="모드 선택" aria-label="모드 선택"><span>◈</span></button>
     </div>
 
     <div class="os-hint">† 정비노트 OS — 아이콘을 누르면 열립니다 · 창은 제목 부분을 끌어 옮깁니다</div>
@@ -3595,7 +3523,6 @@
       <button class="btn btn-pdf" onclick="window.print()" title="인쇄 창에서 'PDF로 저장'을 고르면 문제·정답·해설이 A4로 저장됩니다.">🖨️ PDF 저장 / 인쇄하기</button>
       <button class="btn" id="usageBtn" onclick="toggleUsage()" aria-controls="usageGuide" aria-expanded="false" title="이 상단바의 버튼들이 무슨 일을 하는지 쉬운 말로 설명해 줍니다.">❓ 사용법</button>
       <button class="btn" id="deskModeBtn" onclick="deskOpen()" title="가상 컴퓨터 데스크탑을 엽니다. 아이콘을 눌러 문제를 풉니다.">🖥 데스크탑</button>
-      <button class="btn" id="modeSelectBtn" onclick="openModeSelect()" title="시작 화면으로 돌아가 데스크탑 모드와 닌텐도 모드 중에서 고릅니다.">◈ 모드 선택</button>
       <button class="btn" id="dsModeBtn" onclick="dsOpen()" title="닌텐도 DS처럼 생긴 기기 화면에서 문제를 풉니다. 점수·오답 기록은 그대로 이어집니다.">🎮 닌텐도 모드</button>
     </div>
     <button class="btn toolbar-toggle" id="toolbarToggle" onclick="toggleToolbar()" title="상단바를 접거나 펼칩니다.">▲ 접기</button>
@@ -3615,7 +3542,6 @@
       <button class="tool-btn" title="암기모드 토글" onclick="toggleBlindMode()">🙈</button>
       <button class="tool-btn" title="닌텐도 모드" onclick="dsOpen()">🎮</button>
       <button class="tool-btn" title="데스크탑 OS" onclick="deskOpen()">🖥</button>
-      <button class="tool-btn" title="모드 선택" onclick="openModeSelect()">◈</button>
       <button class="tool-btn" title="PDF 저장 / 인쇄" onclick="window.print()">🖨</button>
     </div>
     <div class="palette-pattern-box">
@@ -3649,7 +3575,6 @@
       <div class="ug-row"><span class="ug-btn">◀ 이전 문제 / 다음 문제 ▶</span><span>한 문제씩 볼 때 화면 아래 막대에서 앞 문제·뒤 문제로 넘깁니다. 키보드 <strong>← →</strong> 키도 됩니다.</span></div>
       <div class="ug-row"><span class="ug-btn">⚡ 자동 넘김 · 켜짐/꺼짐</span><span>켜짐이면 정답을 맞힌 뒤 잠시 후 다음 문제로 저절로 넘어갑니다. 꺼짐(수동)이면 직접 <strong>[다음 문제 ▶]</strong>를 눌러야 넘어갑니다.</span></div>
       <div class="ug-row"><span class="ug-btn">🖥 데스크탑</span><span>가상 컴퓨터 바탕화면을 엽니다. 아이콘을 눌러 문제 창·오답노트·성적·설정을 열고, 창을 끌어 옮기며 실제 PC처럼 씁니다.</span></div>
-      <div class="ug-row"><span class="ug-btn">◈ 모드 선택</span><span>시작할 때 나오는 <strong>모드 선택 화면</strong>을 다시 엽니다. 데스크탑 모드와 닌텐도 모드 중에서 고릅니다.</span></div>
       <div class="ug-row"><span class="ug-btn">🎮 닌텐도 모드</span><span>실제 <strong>DS 기기</strong>처럼 부팅 로고가 나오고 <strong>홈 메뉴</strong>에서 1편·2편·3편·4편·오답 복습·데스크탑을 고릅니다. <strong>방향키·A·START</strong> 또는 터치로 조작하고, <strong>MENU</strong> 버튼으로 언제든 홈으로 돌아옵니다. 부팅 로고는 <strong>POWER</strong>로 다시 볼 수 있고, <strong>Esc</strong>나 [✕ 일반 화면]으로 나갑니다. 해설이 길면 <strong>[해설 크게]</strong>를 누릅니다. 화면에는 유리 반사·픽셀 그리드 필터가 입혀지며, 기기 아래 <strong>LCD</strong> 버튼으로 끌 수 있습니다.</span></div>
       <div class="ug-row"><span class="ug-btn">🌙 1-BIT 인버트</span><span>화면 색을 어둡게 바꾸는 <strong>다크 모드</strong>입니다. 밤에 눈이 편합니다.</span></div>
       <div class="ug-row"><span class="ug-btn">A− / A+</span><span>글자를 작게 / 크게 합니다.</span></div>
@@ -8069,7 +7994,7 @@
       <span class="ds-brand">NINTENDO MODE · 정비노트 DS</span>
       <span class="ds-topbar-actions">
         <button class="btn" onclick="dsShowHome()" title="홈 메뉴로 돌아갑니다">⌂ 홈</button>
-        <button class="btn" onclick="openModeSelect()" title="모드 선택 화면으로 돌아갑니다">◈ 모드 선택</button>
+        <button class="btn" onclick="dsToDesktop()" title="데스크탑으로 돌아갑니다">🖥 데스크탑</button>
         <button class="btn" onclick="dsClose()" title="일반 화면으로 돌아갑니다 (Esc)">✕ 일반 화면</button>
       </span>
     </div>
@@ -9355,7 +9280,7 @@
     function openModeSelect() {
       if (document.body.classList.contains('ds-mode')) dsClose();
       const ms = document.getElementById('modeSelect');
-      if (!ms) return;
+      if (!ms) { if (typeof deskOpen === 'function') deskOpen(); return; }
       ms.hidden = false;
       if (osCurrentTheme() === 'matrix') osRefreshRain();
       document.body.classList.add('mode-select-open');
@@ -10073,7 +9998,6 @@
         '<div class="os-btn-row">' +
           '<button class="os-btn cobalt" onclick="dsOpen()">닌텐도 모드</button>' +
           '<button class="os-btn" onclick="deskToClassic()">클래식 화면</button>' +
-          '<button class="os-btn" onclick="openModeSelect()">모드 선택</button>' +
         '</div>';
     }
 
@@ -10499,8 +10423,7 @@
         { t: '인쇄 · PDF', a: 'print', k: '⌘P' },
         { sep: true },
         { t: '클래식 문서 화면', a: 'classic' },
-        { t: '닌텐도 모드', a: 'nintendo' },
-        { t: '모드 선택 화면', a: 'modesel' }
+        { t: '닌텐도 모드', a: 'nintendo' }
       ],
       view: [
         { t: '다크 모드 전환', a: 'dark' },
@@ -10522,8 +10445,7 @@
       ],
       help: [
         { t: '사용법 · 정보', a: 'about' },
-        { t: '인쇄 안내', a: 'print' },
-        { t: '모드 선택 화면', a: 'modesel' }
+        { t: '인쇄 안내', a: 'print' }
       ]
     };
 
@@ -11088,13 +11010,8 @@
   tick(); setInterval(tick, 15000);
   var start = document.getElementById('osTbStart');
   if (start) start.addEventListener('click', function () { var b = document.querySelector('#osDock [data-app="quiz"]'); if (b) b.click(); });
-  // 첫 화면: 모드 선택 없이 바로 데스크탑으로
-  var ms = document.getElementById('modeSelect');
-  if (ms && !ms.hidden) {
-    ms.hidden = true;
-    document.body.classList.remove('mode-select-open');
-    if (typeof deskOpen === 'function') deskOpen();
-  }
+  // 첫 화면: 바로 데스크탑으로
+  if (typeof deskOpen === 'function') deskOpen();
 })();
 </script>
 </body>
